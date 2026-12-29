@@ -103,6 +103,8 @@ export const monSchema = z
     quyenThietKe: z.enum(["tu-ve", "giay-phep-ban"]),
     thietKe: thietKeSchema.optional(),
     ngayInThu: ngaySchema.optional(),
+    /** Món có điện, kể cả chạy pin. ketLuan: có phải hợp quy không, căn cứ nào, xem ngày nào. Chưa có thì chưa mở bán. */
+    dien: z.object({ ketLuan: z.string().min(10).optional() }).optional(),
     demo: z.boolean().default(false),
   })
   .superRefine((m, ctx) => {
@@ -121,6 +123,8 @@ export const monSchema = z
       if (m.anh.some((a) => a.loai === "tam" || a.loai === "tac-gia"))
         loi("anh", "còn ảnh của người khác, phải thay bằng ảnh món shop in");
       if (!m.ngayInThu) loi("ngayInThu", "chưa ghi ngày in thử");
+      if (m.dien && !m.dien.ketLuan && m.trangThai === "nhan-dat")
+        loi("dien", "món có điện chưa có kết luận hợp quy, chưa được mở bán");
     }
   });
 export type Mon = z.infer<typeof monSchema>;

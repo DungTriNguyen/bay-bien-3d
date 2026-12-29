@@ -54,6 +54,7 @@ Mẫu đều là CC0, CC BY hoặc CC BY-SA. Số đo và giá là số tạm �
 - **In thử trước tiên: P4-04, chậu sáu cạnh liền đĩa.** Thử được nước, tách nền và chiều cao có cây trong một lần.
 - Giấy phép và số phiên bản lấy từ trang mẫu trên Printables, xem ngày 29/12/2026. Lưu ảnh chụp trang mẫu trước khi in để bán.
 - **Phải kiểm trước khi bán:** nguồn gốc mẫu P4-06 và P4-12, xem tác giả có tự vẽ hay không.
+- **Đồng hồ P4-10 chưa có kết luận hợp quy.** Nó chạy một viên pin AA. [QCVN 4:2009/BKHCN](https://tcvn.gov.vn/wp-content/uploads/2017/12/QCVN-4-2009-BKHCN.pdf) chỉ tính thiết bị nối điện từ 50 V trở lên, và danh mục 13 loại không có đồng hồ. Chưa tra các quy chuẩn khác và bản sửa đổi. Bản xem thử vẫn bày nó, nhưng bỏ nhãn mẫu mà chưa ghi kết luận vào `dien.ketLuan` thì web không build được.
 - Bản xem thử dùng ảnh của tác giả, có nhãn "Ảnh tác giả". Bốn món P4-03, P4-05, P4-08, P4-12 dùng hình dựng từ mẫu, có nhãn "Hình xem thử". Mở bán thì thay hết bằng ảnh shop tự chụp.
 - **Chưa bán:** đèn, thú nhỏ, món có khớp cử động.
 - Trang Noel và Tết 2028 lên từ tháng 10/2027.

@@ -62,8 +62,10 @@ function moiNhat(tu: TuKe, macDinh: Ke): TrangThai {
 
 function luu(ke: Ke): boolean {
   try {
-    daBiet = ghiKe(ke);
-    localStorage.setItem(KHOA, daBiet);
+    const tho = ghiKe(ke);
+    localStorage.setItem(KHOA, tho);
+    // Ghi xong mới nhớ. Nhớ trước mà ghi hỏng thì lần sửa sau tưởng bản cũ trong máy là của thẻ khác.
+    daBiet = tho;
     return true;
   } catch {
     return false;

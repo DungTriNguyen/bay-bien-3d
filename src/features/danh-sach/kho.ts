@@ -16,20 +16,25 @@ function docMay(): Ds | undefined {
   }
 }
 
+/** Lần ghi gần nhất hỏng, nên bản trong máy cũ hơn bản đang hiện. */
+let ghiHong = false;
+
 const kho = taoKhoNho<Ds>(
   () => docMay() ?? [],
   (moi) => {
     try {
       localStorage.setItem(KHOA, JSON.stringify(moi));
+      ghiHong = false;
     } catch {
       // Không lưu được thì danh sách chỉ còn tới khi đóng trang.
+      ghiHong = true;
     }
   },
 );
 
 /** Đọc lại từ máy trước khi sửa, vì khách có thể đang mở món ở nhiều thẻ. */
 export function suaDanhSach(sua: (ds: Ds) => Ds): void {
-  kho.ghi(sua(docMay() ?? kho.doc()));
+  kho.ghi(sua((ghiHong ? undefined : docMay()) ?? kho.doc()));
 }
 
 function nghe(goi: () => void): () => void {

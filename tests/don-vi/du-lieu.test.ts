@@ -41,6 +41,13 @@ describe("dữ liệu sai thì dừng", () => {
     expect(suaMon("binh-mau", { ...that, anh: anhThat, ke: undefined })).toThrow(/ảnh tách nền/);
     expect(suaMon("hop-khac", { ...that, anh: anhThat })).not.toThrow();
   });
+  it("món có điện chưa có kết luận hợp quy thì chỉ được là món mẫu hoặc sắp có", () => {
+    const monThat = { ...that, anh: anhThat, dien: {} };
+    expect(suaMon("hop-khac", monThat)).toThrow(/hợp quy/);
+    expect(suaMon("sap-co-mau", monThat)).not.toThrow();
+    expect(suaMon("hop-khac", { ...monThat, dien: { ketLuan: "Không thuộc diện, xem 10/01/2027" } })).not.toThrow();
+    expect(suaMon("hop-khac", { dien: {} })).not.toThrow();
+  });
   it("thiếu tiêu đề, thiếu lời tả ảnh, thiếu ảnh, sai nhóm, sai màu, trùng địa chỉ, trùng mã", () => {
     expect(suaMon("hop-khac", { seo: { ...monKhac.seo, tieuDe: "" } })).toThrow();
     expect(suaMon("hop-khac", { anh: [{ ...monKhac.anh[0], ta: "" }] })).toThrow();

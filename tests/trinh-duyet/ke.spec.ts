@@ -359,6 +359,22 @@ test.describe("máy tính", () => {
     await expect(page.getByText("Trình duyệt đang chặn lưu.")).toBeVisible();
   });
 
+  test("bộ nhớ đầy giữa chừng thì kệ vẫn giữ các món vừa thêm", async ({ page }) => {
+    await moKe(page);
+    const so = await dsMon(page).count();
+    await page.locator(".khay-o").first().click();
+    await expect(dsMon(page)).toHaveCount(so + 1);
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException("đầy", "QuotaExceededError");
+      };
+    });
+    await page.locator("input[name=ten-ke]").fill("An");
+    await page.locator(".khay-o").nth(1).click();
+    await expect(dsMon(page)).toHaveCount(so + 2);
+    await expect(page.locator(".ke-dau h1")).toContainText("của An");
+  });
+
   test("bày thử một kệ khác giữ tên khách, hoàn tác được", async ({ page }) => {
     await moKe(page);
     await page.locator("input[name=ten-ke]").fill("Trưởng Ẩn");

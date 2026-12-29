@@ -103,3 +103,22 @@ test.describe("tắt JavaScript", () => {
     await expect(page.locator("main")).toContainText("cần bật JavaScript");
   });
 });
+
+test("bộ nhớ đầy giữa chừng thì danh sách vẫn giữ số vừa sửa", async ({ page }) => {
+  for (const m of [mot, hai]) {
+    await page.goto(`/mon/${m.slug}`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Lưu vào danh sách" }).click();
+  }
+  await page.getByRole("link", { name: "Xem danh sách" }).click();
+  const dong = (m: typeof mot) => page.locator("main li").filter({ hasText: m.ten });
+  await expect(dong(hai).locator("output")).toHaveText("1");
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("đầy", "QuotaExceededError");
+    };
+  });
+  await dong(mot).getByRole("button", { name: "Thêm một" }).click();
+  await dong(hai).getByRole("button", { name: "Thêm một" }).click();
+  await expect(dong(hai).locator("output")).toHaveText("2");
+  await expect(dong(mot).locator("output")).toHaveText("2");
+});
