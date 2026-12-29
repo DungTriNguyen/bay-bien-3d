@@ -1,0 +1,143 @@
+# BÀY BIỆN: KẾ HOẠCH WEB (v0.2)
+
+> Cập nhật: 29/12/2026. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
+>
+> ❓ chỉ dung trả lời được. 🧪 số tạm, phải thay trước khi bán.
+>
+> Repo này công khai. Giá vốn, so giá đối thủ và rủi ro kinh doanh nằm ở thư mục `rieng/` trên máy dung, đã chặn trong `.gitignore`, không đưa lên GitHub.
+
+## 1. Tóm tắt
+
+- **Làm gì:** web trưng bày đồ in 3D để bày kệ, bày bàn. Khách tự xếp món lên một cái kệ, đổi màu tường, rồi nhắn shop đặt cả kệ. Không giỏ hàng, không thanh toán.
+- **Repo:** https://github.com/DungTriNguyen/bay-bien-3d, công khai. Thư mục trên máy: `D:\bay-bien-3d`.
+- **Cách làm:** lấy khung web Khắc, thay nhận diện, viết mới phần cái kệ và trang chủ.
+- **Mở web:** sau Khắc, khi đủ 12 món thật có ảnh. Mốc tạm là cuối tháng 4/2027.
+
+## 2. Đã chốt
+
+| Việc | Chốt | Vì sao |
+|---|---|---|
+| Cách bán | Bán theo kệ, món lẻ vẫn mua được | Khách trả cho công phối, không phải cho từng cái bình |
+| Giảm giá khi mua cả kệ | Không. Tổng luôn bằng cộng từng món. Đổi màu cho hợp nhau thì miễn phí | Khách tự thêm bớt món, có giảm giá thì phải giải thích lúc nào mất |
+| Chia hàng với Khắc | Một mẫu in và một từ khóa chính chỉ ở một web | Hai web không giành khách của nhau |
+| Khắc chữ | Để sẵn trong web, chưa mở cho món nào | Chưa in thử nên chưa biết chữ nhỏ nhất đọc được |
+| Tầng của kệ | Luôn hai tầng để món | Một link mở ở máy nào cũng ra cùng một kệ |
+| Vị trí món | Tỉ lệ trong vùng để món của tầng, không phải cả bề ngang | Trên máy tính, chữ chiếm nửa tầng |
+| Tên trên kệ | Tối đa 16 ký tự | "Nguyễn Phượng" dài 13 |
+| Điện thoại | Vuốt dọc luôn cuộn trang. Kéo ngang thì dời. Giữ 200 ms thì nhấc sang tầng khác. Có nút dời cho người không kéo được | Món phủ khoảng nửa cái kệ, vuốt để đọc tiếp rất dễ trúng món |
+| Xóa hết | "Dọn trống" chạy ngay, có "Hoàn tác" | Nhanh hơn hỏi lại |
+| Mở link kệ của người khác | Chỉ xem. Bấm "Sửa kệ này" mới chép sang, và hoàn tác được | Không làm mất kệ của người nhận |
+| Màu tường | Không đổi theo sáng tối | Hai người mở cùng link phải thấy cùng cái kệ |
+| Màu hồng | Chỉ ở tường của kệ. Nền trang là kem hồng, ô món một màu trung tính | Tránh nhìn như shop đồ chơi |
+| Nhật ký máy chủ | Không ghi địa chỉ trang khách mở | Link kệ có tên khách |
+| Mã món, id màu, id tường | Không bao giờ dùng lại mã cũ cho món khác | Link khách đã gửi phải còn đúng |
+
+## 3. Mười hai món mở web
+
+Mẫu đều là CC0, CC BY hoặc CC BY-SA. Số đo và giá là số tạm 🧪 cho tới khi in thử. Chưa món nào được shop in.
+
+| Mã | Món | Mẫu gốc | Giấy phép | Giá 🧪 |
+|---|---|---|---|---|
+| P4-01 | Ống bút mây đan | [JamesThePrinter](https://www.printables.com/model/202588-woven-pencil-holder) | CC0 | 149.000đ |
+| P4-02 | Ống bút gân xoắn | [DonaldSayers](https://www.printables.com/model/198024-tactile-spiral-vase-pen-cup) | CC BY-SA | 99.000đ |
+| P4-03 | Hộp bút vuông bo góc | [GuideHarbour Studio](https://www.printables.com/model/1962702-rounded-square-pen-pot-desk-organiser) | CC BY | 79.000đ |
+| P4-04 | Chậu sáu cạnh liền đĩa | [Catdad Workshop](https://www.printables.com/model/225682-hexagonal-planter-v2-vase-mode) | CC BY-SA | 129.000đ |
+| P4-05 | Chậu sáu cạnh gân sóng | [hitchhiker4200](https://www.printables.com/model/230192-a-self-watering-planter-one-print-in-spiral-vase) | CC0 | 109.000đ |
+| P4-06 | Chậu sen đá có khay | [justbuchanan](https://www.printables.com/model/157629-succulent-planter-with-drainage-tray) | CC BY | 139.000đ |
+| P4-07 | Bình xoáy bầu | [KPV](https://www.printables.com/model/195315-twisted-vase) | CC BY | 189.000đ |
+| P4-08 | Bình xoắn sáu cạnh | [Steve DeGroof](https://www.printables.com/model/283152-centerpiece-vase-bud-vase-7-variations) | CC0 | 119.000đ |
+| P4-09 | Lọ gân nhỏ | [MARGRAF ITALY](https://www.printables.com/model/1892778-reedarc-small-fluted-vase-for-dried-stems-110-mm) | CC BY | 89.000đ |
+| P4-10 | Đồng hồ để bàn kiểu xưa | [gleonard3](https://www.printables.com/model/334766-mid-century-modern-desk-clock-scaled-to-56) | CC BY | 279.000đ |
+| P4-11 | Khối vòng Mobius | [roman_hegglin](https://www.printables.com/model/256082-interlocking-3d-moebius-sculpture) | CC BY | 149.000đ |
+| P4-12 | Bục kê chữ U | [Hotend](https://www.printables.com/model/378020-customisable-display-shelf-riser) | CC0 | 79.000đ |
+
+- **In thử trước tiên: P4-04, chậu sáu cạnh liền đĩa.** Thử được nước, tách nền và chiều cao có cây trong một lần.
+- **Phải kiểm trước khi bán:** số phiên bản giấy phép của P4-04, 06, 07, 10, 11 và nguồn gốc mẫu P4-06, P4-12.
+- Bản xem thử dùng ảnh của tác giả, có nhãn "Ảnh tác giả". Mở bán thì thay bằng ảnh shop tự chụp.
+- **Chưa bán:** đèn, thú nhỏ, món có khớp cử động.
+- Trang Noel và Tết 2028 lên từ tháng 10/2027.
+
+**Sáu kệ bày sẵn:** bàn làm việc, góc cây, phòng khách, kệ tivi, phòng ngủ, kệ sách. Mỗi kệ một màu tường.
+
+**Ảnh mỗi món:** chụp ngang tầm món, nền trắng hoặc xám trơn, bóng đổ sang phải, cùng tầm máy, cạnh dài từ 1.000 px. Thêm ảnh trên tay, cận chất nhựa, trong phòng thật. Đo bằng thước, ghi milimét.
+
+## 4. Trang và từ khóa
+
+Lượt tìm trung bình mỗi tháng ở Việt Nam, Google Ads qua DataForSEO, tra 29/12/2026, đã làm tròn. Bảng đầy đủ ở `docs/tu-khoa-decor-2026-12-29.csv`.
+
+| Trang | Từ khóa chính | Lượt tìm | Từ đi kèm |
+|---|---|---|---|
+| `/` | Bày Biện (tên shop) | 90 | đồ bày kệ in 3D |
+| `/mon` | đồ decor | 1.900 | đồ trang trí 1.000 |
+| `/ke/ban-lam-viec` | decor bàn làm việc | 1.300 | trang trí bàn làm việc 880, đồ decor bàn làm việc 320 |
+| `/ke/phong-khach` | đồ decor phòng khách | 390 | decor phòng khách 1.600, đồ trang trí phòng khách 210 |
+| `/ke/phong-ngu` | đồ decor phòng ngủ | 390 | decor phòng ngủ 5.400 |
+| `/ke/ke-tivi` | trang trí kệ tivi | 320 | decor kệ tivi 110 |
+| `/ke/ke-sach` | trang trí kệ sách | 170 | |
+| `/ke/nha-moi` | đồ trang trí nhà cửa | 110 | Không nhắm "quà tân gia", từ đó của Khắc |
+| `/chu-de/hop-dung-but` | hộp đựng bút | 1.900 | ống đựng bút 390, hộp đựng bút để bàn 320 |
+| `/chu-de/chau-cay` | chậu cây để bàn | 880 | chậu cây nhựa 590, chậu cây mini 320 |
+| `/mon/chau-sen-da` | chậu sen đá | 720 | |
+| `/chu-de/dong-ho` | đồng hồ decor | 480 | đồng hồ trang trí 390, đồng hồ để bàn 1.900 |
+| `/chu-de/binh-hoa` | bình hoa để bàn | 260 | lọ hoa để bàn 210, bình hoa decor 140 |
+| `/chu-de/tuong` | tượng decor | 320 | tượng trang trí 210 |
+| `/chu-de/noel`, từ 10/2027 | đồ trang trí Noel | 720, tháng 12: 5.400 | cây thông mini 390 |
+| `/chu-de/tet`, từ 10/2027 | đồ trang trí Tết | 3.600, tháng 1: 18.100 | trang trí Tết 22.200 |
+
+Tôi đã xem trang kết quả của 11 từ khóa. Điều nên biết trước:
+
+- Shopee có mặt ở hầu hết từ khóa về món. Sau đó là các shop decor và shop văn phòng phẩm.
+- "Chậu cây để bàn" và "chậu cây mini" ra nhiều trang bán **cây**, không phải chậu. Lượt tìm thật cho chậu thấp hơn con số.
+- "Đồng hồ để bàn" ra nhiều shop chuyên đồng hồ với hàng trăm mẫu, khó chen. Vì vậy trang đồng hồ nhắm "đồng hồ decor".
+- "Decor bàn làm việc" và "trang trí kệ tivi" chủ yếu ra **bài gợi ý**. Trang kệ bày sẵn phải có đoạn hướng dẫn cách bày viết riêng, không chỉ liệt kê món.
+- Tên miền mới cần nhiều tháng để lên. Thời gian đầu khách đến từ Zalo và mạng xã hội là chính.
+
+**Trang khác, không nhắm từ khóa:** `/lam-rieng`, `/cach-dat`, `/hoi-dap`, `/lien-he`, `/nguon-mau`, `/chinh-sach/[slug]`. **Không lên Google:** `/xem-ke`, `/danh-sach`. Mỗi trang có bản tiếng Anh ở `/en`, như Khắc.
+
+Nhóm nào dưới 3 món thì trang nhóm tự ẩn. Với 12 món ở mục 3, lúc mở web có đủ trang hộp đựng bút, chậu cây và bình hoa.
+
+## 5. Trang chủ
+
+Cái kệ, ba kệ bày sẵn, ảnh thật cạnh hình xem thử (ẩn cho tới khi có ảnh shop chụp), từng món, thước đo kệ nhà bạn, cách đặt và khi nào nhận, hỏi đáp.
+
+Màn đầu trên điện thoại phải thấy đủ cái kệ, khay món, tổng tiền và nút "Nhắn shop cả kệ" ở cỡ 390 × 664. Chi tiết ở `docs/trai-nghiem.md`.
+
+## 6. Kỹ thuật
+
+- Next.js 16.5.3, React 19.3.1, OpenNext 1.21.2, Wrangler 4.177. Worker tên `shelf-3d`, không trùng web khác.
+- `src/domain/ke.ts` giữ mọi phép tính của kệ và link. `src/features/ke` chỉ vẽ và bắt thao tác. Không thêm thư viện kéo thả.
+- Màu đặt tên theo việc, có bài thử tương phản cho cả sáng và tối.
+- Thêm một món hay một kệ chỉ là thêm dữ liệu và ảnh.
+- Chỉ tiêu: LCP dưới 2,5 giây, INP dưới 200 ms, CLS dưới 0,1, ảnh màn đầu trên điện thoại dưới 300 KB.
+
+## 7. Thứ tự làm
+
+| PR | Nội dung | Chờ |
+|---|---|---|
+| 1. Khung | Nhận diện, sáng tối, 12 món mẫu, câu chữ, chính sách, hai ngôn ngữ, luật xếp kệ | |
+| 2. Cái kệ | Kéo thả, bàn phím, khay, hoàn tác, trang chủ, `/ke`, `/xem-ke`, lời nhắn cả kệ | 1 |
+| 3. Trang món | "Bày thử lên kệ", thước đo kệ nhà bạn, soát tốc độ và SEO | 2 |
+| 4. Hàng thật | Ảnh shop chụp, số đo thật, giá thật | dung in và chụp |
+
+dung tự gộp từng PR. Chưa đưa lên tên miền thật và chưa mở cho Google khi còn dữ liệu mẫu.
+
+## 8. Cần dung ❓
+
+Không câu nào chặn việc viết code.
+
+| Câu hỏi | Đang làm theo | Cần trước |
+|---|---|---|
+| Tự in hay đặt xưởng, máy gì, khổ, mấy màu? | Tự in, FDM, khổ 256 mm | In thử |
+| Link Zalo, Messenger, Instagram, Telegram? | Để trống, có nút chép lời nhắn | Mở web |
+| Cọc, đổi trả, giao hàng? | Nháp: cọc 50%, báo lỗi trong 7 ngày, sửa hình 2 lần, giao 1 đến 3 ngày. Trang ghi rõ là nháp | Mở web |
+| Gửi hình cho khách duyệt trước khi in? | Có | Mở web |
+| Khi nào mở? | Cuối tháng 4/2027 | Hẹn lịch chụp |
+
+## 9. Chưa làm ở bản đầu
+
+Trang quản trị, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel, thú nhỏ, đèn, giảm giá theo bộ, bài gợi ý ngoài trang kệ.
+
+## Nhật ký
+
+- **v0.2 (29/12/2026):** dung giao tự quyết. Chốt 12 món, giá tạm, cách kéo trên điện thoại, repo công khai, thứ tự PR.
+- **v0.1 (29/12/2026):** bản đầu.
