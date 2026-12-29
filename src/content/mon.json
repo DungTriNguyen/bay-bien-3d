@@ -1,0 +1,944 @@
+[
+  {
+    "slug": "ong-but-may-dan",
+    "ma": "P4-01",
+    "ten": "Ống bút mây đan",
+    "cauTa": "Vân đan như giỏ mây, cao 9,5 cm, cắm vừa một nắm bút.",
+    "moTa": [
+      "Nhìn xa giống giỏ mây nhỏ, lại gần mới thấy từng lớp nhựa. Các nan đan chồng lên nhau thật, không phải hoa văn in nổi, nên bóng đổ trong khe đổi theo giờ trong ngày.",
+      "Cỡ 9,5 cm vừa bút bi, bút chì và một cây kéo nhỏ. Thước 20 cm sẽ nhô hơn nửa. Đứng cạnh món trơn như hộp bút vuông thì vân đan nổi rõ hơn."
+    ],
+    "deLamGi": "Bàn làm việc, bàn học, kệ sách. Đựng bút, cọ vẽ, đũa đan hoặc cọ trang điểm.",
+    "cachLam": "In một khối, mỗi lớp 0,2 mm, không dán. Phần lớn thời gian máy chạy theo từng nan đan, nên món này in lâu hơn ống bút trơn.",
+    "luuY": [
+      "Có khe hở giữa các nan, đầu bút chưa đậy nắp có thể chạm ra ngoài",
+      "Bụi vào khe thì dùng cọ khô quét",
+      "Tránh để trong xe hoặc chỗ nắng gắt, nhựa PLA mềm khi nóng"
+    ],
+    "seo": {
+      "tieuDe": "Ống đựng bút mây đan cao 9,5 cm, in 3D",
+      "moTa": "Ống đựng bút in 3D vân đan như giỏ mây, cao 9,5 cm, ba màu be, xám đá, nâu đất. Bày thử lên kệ cùng món khác rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "hop-dung-but"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 149000,
+    "mau": [
+      "be",
+      "xam-da",
+      "nau-dat"
+    ],
+    "soDo": {
+      "ngangMm": 75,
+      "sauMm": 75,
+      "caoMm": 95
+    },
+    "ke": {
+      "be": {
+        "tep": "ke-ong-but-may-dan-be",
+        "caoAnhMm": 95
+      },
+      "xam-da": {
+        "tep": "ke-ong-but-may-dan-xam-da",
+        "caoAnhMm": 95
+      },
+      "nau-dat": {
+        "tep": "ke-ong-but-may-dan-nau-dat",
+        "caoAnhMm": 95
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      2,
+      4
+    ],
+    "anh": [
+      {
+        "tep": "ong-but-may-dan-1",
+        "ta": "Ống bút màu be, vân đan như giỏ mây, đứng trên sàn gỗ xám",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "ong-but-may-dan-2",
+        "ta": "Hai ống bút mây đan cỡ thấp và cỡ thường cắm đầy bút, bên cạnh là chậu và khay cùng kiểu vân",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Woven Pencil Holder",
+      "tacGia": "JamesThePrinter",
+      "link": "https://www.printables.com/model/202588-woven-pencil-holder",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "ong-but-gan-xoan",
+    "ma": "P4-02",
+    "ten": "Ống bút gân xoắn",
+    "cauTa": "Thân tròn, gân chéo mảnh chạy quanh. Cầm lên thấy nhám tay.",
+    "moTa": [
+      "Cả thân là một đường nhựa xoắn liên tục từ đáy lên miệng. Gân nhô ra đều nên cầm chắc tay, và che được dấu lớp in.",
+      "Cao 10 cm, miệng rộng khoảng 8 cm, để được chừng 20 cây bút. Màu kem hợp bàn gỗ sáng, xám đá hợp bàn trắng hoặc bàn kính."
+    ],
+    "deLamGi": "Bàn làm việc, bàn học, bàn trang điểm. Đựng bút, cọ, thìa cà phê khô.",
+    "cachLam": "In kiểu một đường liền không nhấc đầu in, lớp 0,2 đến 0,28 mm, đáy 3 đến 4 lớp. Cách in này không để lại đường nối dọc thân.",
+    "luuY": [
+      "Nhẹ, cắm nhiều bút dài về một phía thì dễ nghiêng",
+      "Không dùng đựng nước uống hay đồ ăn",
+      "Lau bằng khăn ẩm, không cho vào máy rửa chén"
+    ],
+    "seo": {
+      "tieuDe": "Ống đựng bút gân xoắn 10 cm, ba màu trầm",
+      "moTa": "Ống đựng bút để bàn cao 10 cm, thân tròn gân chéo, màu kem, xám đá, xanh rêu. Xem cỡ thật bằng cm và bày thử lên kệ trước khi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "hop-dung-but"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 99000,
+    "mau": [
+      "kem",
+      "xam-da",
+      "reu"
+    ],
+    "soDo": {
+      "ngangMm": 85,
+      "sauMm": 85,
+      "caoMm": 100
+    },
+    "ke": {
+      "kem": {
+        "tep": "ke-ong-but-gan-xoan-kem",
+        "caoAnhMm": 100
+      },
+      "xam-da": {
+        "tep": "ke-ong-but-gan-xoan-xam-da",
+        "caoAnhMm": 100
+      },
+      "reu": {
+        "tep": "ke-ong-but-gan-xoan-reu",
+        "caoAnhMm": 100
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      1,
+      3
+    ],
+    "anh": [
+      {
+        "tep": "ong-but-gan-xoan-1",
+        "ta": "Ống bút trắng thân tròn, gân chéo chạy đều từ đáy lên miệng",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "ong-but-gan-xoan-2",
+        "ta": "Ống bút trắng gân chéo đang cắm nhiều bút, đặt trên mặt bàn màu xám",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Tactile Spiral Vase Pen Cup",
+      "tacGia": "DonaldSayers",
+      "link": "https://www.printables.com/model/198024-tactile-spiral-vase-pen-cup",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "hop-dung-but-vuong",
+    "ma": "P4-03",
+    "ten": "Hộp bút vuông bo góc",
+    "cauTa": "Hộp vuông 7,2 cm, bốn góc bo tròn, thành dày 2,4 mm.",
+    "moTa": [
+      "Không vân, không gân, chỉ có bốn mặt phẳng và góc bo. Đặt sát góc tường hay sát màn hình đều không phí chỗ như ống tròn.",
+      "Cao 8,5 cm nên bút bi nhô lên khoảng 5 cm, dễ rút. Hai hộp đứng cạnh nhau dài 14,4 cm, bằng bề ngang một cuốn sổ A5."
+    ],
+    "deLamGi": "Bàn làm việc, quầy thu ngân, bàn học. Đựng bút, dao rọc giấy, thước ngắn.",
+    "cachLam": "In đứng, đáy phẳng 3,2 mm, thành 4 đường nhựa, lớp 0,2 mm, không cần chống đỡ.",
+    "luuY": [
+      "Không kèm bút trong ảnh",
+      "Màu đen dễ thấy bụi, lau bằng khăn ẩm",
+      "Đáy chưa dán đệm, kéo trên mặt bàn kính có thể kêu"
+    ],
+    "seo": {
+      "tieuDe": "Hộp đựng bút vuông bo góc 7,2 cm để bàn",
+      "moTa": "Hộp đựng bút để bàn hình vuông 7,2 cm, cao 8,5 cm, thành dày 2,4 mm, bốn màu đen, xám đá, rêu, kem. Xem cỡ thật rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "hop-dung-but"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 79000,
+    "mau": [
+      "den",
+      "xam-da",
+      "reu",
+      "kem"
+    ],
+    "soDo": {
+      "ngangMm": 72,
+      "sauMm": 72,
+      "caoMm": 85
+    },
+    "khongKem": "bút",
+    "ke": {
+      "den": {
+        "tep": "ke-hop-dung-but-vuong-den",
+        "caoAnhMm": 158
+      },
+      "xam-da": {
+        "tep": "ke-hop-dung-but-vuong-xam-da",
+        "caoAnhMm": 158
+      },
+      "reu": {
+        "tep": "ke-hop-dung-but-vuong-reu",
+        "caoAnhMm": 158
+      },
+      "kem": {
+        "tep": "ke-hop-dung-but-vuong-kem",
+        "caoAnhMm": 158
+      }
+    },
+    "nhua": "Nhựa PETG hoặc PLA mờ",
+    "soNgay": [
+      1,
+      2
+    ],
+    "anh": [
+      {
+        "tep": "hop-dung-but-vuong-1",
+        "ta": "Hình dựng hai hộp bút vuông bo góc, một màu xanh rêu, một màu xám đá, mỗi hộp cắm ba cây bút chì",
+        "loai": "xem-thu"
+      },
+      {
+        "tep": "hop-dung-but-vuong-2",
+        "ta": "Hộp bút vuông màu đen cắm bút lông nhiều màu, nhìn từ góc trên",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "hop-dung-but-vuong-3",
+        "ta": "Hộp bút vuông màu đen để trống, thấy thành dày và đáy trong",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Rounded-Square Pen Pot – Desk Organiser",
+      "tacGia": "GuideHarbour Studio",
+      "link": "https://www.printables.com/model/1962702-rounded-square-pen-pot-desk-organiser",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chau-cay-sau-canh",
+    "ma": "P4-04",
+    "ten": "Chậu sáu cạnh liền đĩa",
+    "cauTa": "Chậu và đĩa hứng in liền một khối, thân có gân dọc mảnh.",
+    "moTa": [
+      "Đĩa hứng dính liền dưới đáy nên nhấc chậu là nhấc cả đĩa. Nước dư chảy qua khe ở chân chậu ra đĩa, bạn nhìn thấy để đổ đi.",
+      "Cỡ khoảng 10 cm, vừa bầu cây nhỏ mua ở tiệm. Sáu cạnh nên xếp hai ba chậu sát nhau thành hàng được, không hở nhiều như chậu tròn."
+    ],
+    "deLamGi": "Bàn làm việc, bệ cửa sổ, kệ sách gần sáng. Hợp sen đá, xương rồng, cây con thân gỗ.",
+    "cachLam": "In một đường nhựa liền từ đĩa lên miệng chậu, lớp 0,3 mm, đường nhựa rộng 0,8 mm cho thành dày hơn.",
+    "luuY": [
+      "Shop chưa thử nước qua đêm, nên lót thêm khi để trên gỗ hoặc giấy",
+      "Tưới ít, đổ nước trong đĩa sau khoảng 15 phút",
+      "Không kèm cây và đất"
+    ],
+    "seo": {
+      "tieuDe": "Chậu cây để bàn sáu cạnh, liền đĩa hứng, 10 cm",
+      "moTa": "Chậu cây để bàn in 3D sáu cạnh, đĩa hứng liền đáy, cỡ khoảng 10 cm, màu xám đá, kem, nâu đất. Bày thử cạnh món khác rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "chau-cay"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 129000,
+    "mau": [
+      "xam-da",
+      "kem",
+      "nau-dat"
+    ],
+    "soDo": {
+      "ngangMm": 108,
+      "sauMm": 100,
+      "caoMm": 100
+    },
+    "khongKem": "cây",
+    "ke": {
+      "xam-da": {
+        "tep": "ke-chau-cay-sau-canh-xam-da",
+        "caoAnhMm": 230
+      },
+      "kem": {
+        "tep": "ke-chau-cay-sau-canh-kem",
+        "caoAnhMm": 230
+      },
+      "nau-dat": {
+        "tep": "ke-chau-cay-sau-canh-nau-dat",
+        "caoAnhMm": 230
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      2,
+      3
+    ],
+    "anh": [
+      {
+        "tep": "chau-cay-sau-canh-1",
+        "ta": "Chậu sáu cạnh màu tím xám trồng một cây thân gỗ nhỏ, đĩa hứng liền dưới đáy",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chau-cay-sau-canh-2",
+        "ta": "Chậu sáu cạnh xanh nhạt trồng sen đá lá nhọn, phía sau là chậu xanh dương cùng dáng",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chau-cay-sau-canh-3",
+        "ta": "Chậu sáu cạnh xanh nhạt trồng sen đá lá xoăn đang ra hoa trên bàn gỗ",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "hexagonal planter v2 (vase mode)",
+      "tacGia": "Catdad Workshop",
+      "link": "https://www.printables.com/model/225682-hexagonal-planter-v2-vase-mode",
+      "giayPhep": "CC BY-SA 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chau-cay-gan-song",
+    "ma": "P4-05",
+    "ten": "Chậu sáu cạnh gân sóng",
+    "cauTa": "Gân sóng chạy dọc thân, đáy có khoang giữ nước riêng.",
+    "moTa": [
+      "Trong chậu có một khoang nước ở đáy, đất chạm nước qua các khe nhỏ và hút lên dần. Hai lỗ nhỏ trên mỗi mặt là chỗ nước tràn ra khi bạn đổ quá tay.",
+      "Cỡ 10 cm, thành mỏng nên chậu nhẹ. Gân sóng bắt sáng một bên và tối một bên, nên màu kem nhìn vẫn có khối chứ không phẳng."
+    ],
+    "deLamGi": "Bệ cửa sổ, bàn làm việc, góc cây trong nhà. Hợp cây ưa ẩm vừa phải, cây lá nhỏ.",
+    "cachLam": "In một đường nhựa liền từ đáy lên miệng, đáy 5 lớp, lớp 0,2 mm, đường nhựa rộng 0,6 mm.",
+    "luuY": [
+      "Shop chưa thử giữ nước qua đêm, thử trên khay trước khi để lên gỗ",
+      "Sen đá và xương rồng ưa khô, chỉ cho rất ít nước vào khoang",
+      "Không kèm cây và đất"
+    ],
+    "seo": {
+      "tieuDe": "Chậu cây mini gân sóng 10 cm, có khoang nước",
+      "moTa": "Chậu cây mini in 3D dáng sáu cạnh gân sóng, cỡ 10 cm, đáy có khoang nước và lỗ tràn. Màu kem, xám đá, nâu đất. Xem thử trên kệ."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "chau-cay"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 109000,
+    "mau": [
+      "kem",
+      "xam-da",
+      "nau-dat"
+    ],
+    "soDo": {
+      "ngangMm": 100,
+      "sauMm": 100,
+      "caoMm": 100
+    },
+    "khongKem": "cây",
+    "ke": {
+      "kem": {
+        "tep": "ke-chau-cay-gan-song-kem",
+        "caoAnhMm": 145
+      },
+      "xam-da": {
+        "tep": "ke-chau-cay-gan-song-xam-da",
+        "caoAnhMm": 145
+      },
+      "nau-dat": {
+        "tep": "ke-chau-cay-gan-song-nau-dat",
+        "caoAnhMm": 145
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      1,
+      3
+    ],
+    "anh": [
+      {
+        "tep": "chau-cay-gan-song-1",
+        "ta": "Hình dựng chậu sáu cạnh gân sóng màu xám đá, trong chậu có một cây sen đá",
+        "loai": "xem-thu"
+      },
+      {
+        "tep": "chau-cay-gan-song-2",
+        "ta": "Ba chậu gân sóng màu trắng, xanh đậm và vàng đồng trên bàn gỗ, hai chậu trước trồng sen đá",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chau-cay-gan-song-3",
+        "ta": "Nhiều chậu gân sóng đủ màu xếp sát nhau, chậu nào cũng trồng sen đá",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "A Self Watering Planter (One Print in Spiral Vase)",
+      "tacGia": "hitchhiker4200",
+      "link": "https://www.printables.com/model/230192-a-self-watering-planter-one-print-in-spiral-vase",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "chau-sen-da-co-khay",
+    "ma": "P4-06",
+    "ten": "Chậu sen đá có khay",
+    "cauTa": "Chậu bầu dục dài khoảng 18 cm, kèm khay hứng nước rời.",
+    "moTa": [
+      "Trồng được bốn năm cây sen đá thành một vườn nhỏ thay vì mỗi cây một chậu. Đáy có năm lỗ thoát nước, khay bên dưới có gờ kê chậu lên để rễ không ngâm nước.",
+      "Hai phần rời nhau, nhấc chậu ra là rửa được khay. Rải sỏi vào khay thì nước bốc hơi chậm và nhìn đỡ trống."
+    ],
+    "deLamGi": "Bệ cửa sổ, giữa bàn trà, kệ thấp có nắng. Dùng cho sen đá, xương rồng nhỏ.",
+    "cachLam": "In chậu và khay thành hai phần riêng, không dán. Lót một miếng lưới nhỏ ở đáy để đất không rơi qua lỗ.",
+    "luuY": [
+      "Shop chưa thử nước qua đêm, nên kiểm khay trước khi để trên gỗ",
+      "Không kèm cây, đất, sỏi và lưới",
+      "Chậu nông, không hợp cây rễ dài"
+    ],
+    "seo": {
+      "tieuDe": "Chậu sen đá bầu dục 18 cm, có khay hứng nước",
+      "moTa": "Chậu sen đá in 3D dáng bầu dục dài khoảng 18 cm, năm lỗ thoát nước, khay hứng rời. Trồng được bốn năm cây chung một chậu."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "chau-cay"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 139000,
+    "mau": [
+      "trang-da"
+    ],
+    "soDo": {
+      "ngangMm": 180,
+      "sauMm": 110,
+      "caoMm": 55
+    },
+    "khongKem": "cây và sỏi",
+    "ke": {
+      "trang-da": {
+        "tep": "ke-chau-sen-da-co-khay-trang-da",
+        "caoAnhMm": 130
+      }
+    },
+    "nhua": "Nhựa PLA trắng lốm đốm như đá",
+    "soNgay": [
+      2,
+      4
+    ],
+    "anh": [
+      {
+        "tep": "chau-sen-da-co-khay-1",
+        "ta": "Chậu bầu dục màu trắng đá trồng nhiều loại sen đá, đặt trên khay cùng dáng rải sỏi",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chau-sen-da-co-khay-2",
+        "ta": "Chậu để trống thấy lưới lót đáy và năm lỗ thoát nước, bên dưới là khay",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "chau-sen-da-co-khay-3",
+        "ta": "Chậu bầu dục phủ sỏi nâu, sen đá mọc tràn ra một bên",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Succulent planter with drainage tray",
+      "tacGia": "justbuchanan",
+      "link": "https://www.printables.com/model/157629-succulent-planter-with-drainage-tray",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "binh-hoa-xoay-bau",
+    "ma": "P4-07",
+    "ten": "Bình xoáy bầu",
+    "cauTa": "Bình cao 20 cm, bụng phình, tám múi xoáy từ đáy lên miệng.",
+    "moTa": [
+      "Món cao nhất trong nhóm bình. Múi xoáy sâu nên ánh sáng gãy thành từng dải, để một mình trên kệ cũng đủ đầy, không cần cắm gì.",
+      "Bụng rộng khoảng 14 cm, cổ thắt lại, miệng loe. Cắm vài cành hoa khô cao 30 đến 40 cm là vừa tỉ lệ."
+    ],
+    "deLamGi": "Kệ tivi, tủ giày, kệ sách tầng rộng. Bày trống hoặc cắm hoa khô.",
+    "cachLam": "In một đường nhựa liền, thành một lớp, lớp 0,2 mm. Thành mỏng nên bình nhẹ so với cỡ của nó.",
+    "luuY": [
+      "Chỉ cắm hoa khô, không đổ nước",
+      "Bình nhẹ, bỏ một nắm sỏi vào đáy khi cắm cành cao",
+      "Để xa mép kệ và chỗ quạt thổi thẳng"
+    ],
+    "seo": {
+      "tieuDe": "Bình hoa decor xoáy bầu cao 20 cm, in 3D",
+      "moTa": "Bình hoa decor in 3D cao 20 cm, bụng phình, múi xoáy sâu, bốn màu kem, nâu đất, ánh đồng, rêu. Dùng bày kệ hoặc cắm hoa khô."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "binh-hoa"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 189000,
+    "mau": [
+      "kem",
+      "nau-dat",
+      "dong",
+      "reu"
+    ],
+    "soDo": {
+      "ngangMm": 139,
+      "sauMm": 139,
+      "caoMm": 200
+    },
+    "ke": {
+      "kem": {
+        "tep": "ke-binh-hoa-xoay-bau-kem",
+        "caoAnhMm": 200
+      },
+      "nau-dat": {
+        "tep": "ke-binh-hoa-xoay-bau-nau-dat",
+        "caoAnhMm": 200
+      },
+      "dong": {
+        "tep": "ke-binh-hoa-xoay-bau-dong",
+        "caoAnhMm": 200
+      },
+      "reu": {
+        "tep": "ke-binh-hoa-xoay-bau-reu",
+        "caoAnhMm": 200
+      }
+    },
+    "nhua": "Nhựa PLA, mặt hơi bóng",
+    "soNgay": [
+      2,
+      4
+    ],
+    "anh": [
+      {
+        "tep": "binh-hoa-xoay-bau-1",
+        "ta": "Bình bụng tròn màu ánh đồng, các múi xoáy từ miệng xuống đáy, nền xám",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Twisted Vase",
+      "tacGia": "KPV",
+      "link": "https://www.printables.com/model/195315-twisted-vase",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "binh-hoa-xoan-sau-canh",
+    "ma": "P4-08",
+    "ten": "Bình xoắn sáu cạnh",
+    "cauTa": "Bình cao 15 cm, sáu cạnh xoắn dần từ đáy lên miệng.",
+    "moTa": [
+      "Sáu mặt phẳng xoắn quanh thân, nên đi ngang qua sẽ thấy cạnh sáng cạnh tối đổi chỗ. Dáng thon, bụng rộng 7 cm, chen được vào giữa các món khác.",
+      "Miệng rộng khoảng 5 cm, vừa ba đến năm cành hoa khô nhỏ. Mẫu gốc có bảy dáng, shop chọn dáng sáu cạnh thắt cổ."
+    ],
+    "deLamGi": "Bàn trà, đầu giường, kệ sách, bàn làm việc. Cắm hoa khô, cành lúa mạch, cỏ lau.",
+    "cachLam": "In một đường nhựa liền từ đáy lên, đáy 3 đến 4 lớp. Muốn thành dày hơn thì nhắn shop, in hai ba đường nhựa.",
+    "luuY": [
+      "Chỉ cắm hoa khô, không đổ nước",
+      "Cành dài hơn 30 cm thì thêm sỏi vào đáy cho khỏi đổ",
+      "Cạnh bình hơi sắc nét, lau nhẹ tay"
+    ],
+    "seo": {
+      "tieuDe": "Bình hoa để bàn xoắn sáu cạnh cao 15 cm",
+      "moTa": "Bình hoa để bàn in 3D cao 15 cm, sáu cạnh xoắn, rộng 7 cm nên vừa kệ hẹp. Bốn màu kem, xám đá, rêu, cam đất. Cắm hoa khô."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "binh-hoa"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 119000,
+    "mau": [
+      "kem",
+      "xam-da",
+      "reu",
+      "cam-dat"
+    ],
+    "soDo": {
+      "ngangMm": 70,
+      "sauMm": 66,
+      "caoMm": 150
+    },
+    "ke": {
+      "kem": {
+        "tep": "ke-binh-hoa-xoan-sau-canh-kem",
+        "caoAnhMm": 150
+      },
+      "xam-da": {
+        "tep": "ke-binh-hoa-xoan-sau-canh-xam-da",
+        "caoAnhMm": 150
+      },
+      "reu": {
+        "tep": "ke-binh-hoa-xoan-sau-canh-reu",
+        "caoAnhMm": 150
+      },
+      "cam-dat": {
+        "tep": "ke-binh-hoa-xoan-sau-canh-cam-dat",
+        "caoAnhMm": 150
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      1,
+      3
+    ],
+    "anh": [
+      {
+        "tep": "binh-hoa-xoan-sau-canh-1",
+        "ta": "Hình dựng hai bình xoắn sáu cạnh, bình kem cao và bình xám đá nhỏ hơn đứng cạnh",
+        "loai": "xem-thu"
+      },
+      {
+        "tep": "binh-hoa-xoan-sau-canh-2",
+        "ta": "Bảy bình in nhựa bóng nhiều màu, bình sáu cạnh thắt cổ đứng ở hàng trước",
+        "loai": "tac-gia"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Centerpiece Vase / Bud Vase (7 variations)",
+      "tacGia": "Steve DeGroof",
+      "link": "https://www.printables.com/model/283152-centerpiece-vase-bud-vase-7-variations",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "lo-hoa-gan-nho",
+    "ma": "P4-09",
+    "ten": "Lọ gân nhỏ",
+    "cauTa": "Lọ cao 11 cm, tám gân mềm uốn nhẹ quanh thân.",
+    "moTa": [
+      "Lọ nhỏ để chen vào chỗ trống trên kệ. Miệng và đáy tròn đều 4,6 cm, giữa thân phình ra khoảng 6 cm với tám gân mềm.",
+      "Lòng lọ rộng 4 cm, sâu 10,7 cm, vừa một nhánh hoa khô hoặc vài cây bút. Đặt cạnh một món cao khoảng 20 cm thì hai món tôn nhau lên."
+    ],
+    "deLamGi": "Đầu giường, kệ phòng tắm khô, bàn làm việc. Cắm một hai cành hoa khô.",
+    "cachLam": "In thường với thành nhiều đường nhựa, đáy dày 3 mm, lớp 0,2 mm. Thành dày nên lọ đằm hơn bình một lớp.",
+    "luuY": [
+      "Mới có hình dựng, chưa có ảnh bản in",
+      "Chỉ cắm hoa khô, không đổ nước",
+      "Cành dài quá 25 cm thì cắt bớt cho cân"
+    ],
+    "seo": {
+      "tieuDe": "Lọ hoa để bàn nhỏ 11 cm, thân gân mềm",
+      "moTa": "Lọ hoa để bàn in 3D cao 11 cm, rộng 6 cm, tám gân mềm uốn chéo, màu nâu đất, kem, xám đá. Hợp cắm một hai cành hoa khô."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "binh-hoa"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 89000,
+    "mau": [
+      "nau-dat",
+      "kem",
+      "xam-da"
+    ],
+    "soDo": {
+      "ngangMm": 60,
+      "sauMm": 60,
+      "caoMm": 110
+    },
+    "ke": {
+      "nau-dat": {
+        "tep": "ke-lo-hoa-gan-nho-nau-dat",
+        "caoAnhMm": 110
+      },
+      "kem": {
+        "tep": "ke-lo-hoa-gan-nho-kem",
+        "caoAnhMm": 110
+      },
+      "xam-da": {
+        "tep": "ke-lo-hoa-gan-nho-xam-da",
+        "caoAnhMm": 110
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      1,
+      2
+    ],
+    "anh": [
+      {
+        "tep": "lo-hoa-gan-nho-1",
+        "ta": "Hình dựng lọ nhỏ màu nâu nhạt, thân hơi phình với gân mềm uốn chéo",
+        "loai": "xem-thu"
+      },
+      {
+        "tep": "lo-hoa-gan-nho-2",
+        "ta": "Hình dựng lọ nhìn từ trên xuống, thấy lòng lọ tròn và đáy phẳng",
+        "loai": "xem-thu"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "ReedArc - Small Fluted Vase for Dried Stems",
+      "tacGia": "MARGRAF ITALY",
+      "link": "https://www.printables.com/model/1892778-reedarc-small-fluted-vase-for-dried-stems-110-mm",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "dong-ho-de-ban-kieu-xua",
+    "ma": "P4-10",
+    "ten": "Đồng hồ để bàn kiểu xưa",
+    "cauTa": "Vỏ bo tròn như tivi đời cũ, mặt số lõm, bốn chân thấp.",
+    "moTa": [
+      "Dáng lấy từ đồ nội thất giữa thế kỷ trước: khung dày, góc tròn, mặt số nằm sâu bên trong. Không có số, chỉ có chấm giờ, nên nhìn từ xa vẫn đọc được giờ theo góc kim.",
+      "Bản này nhỏ bằng 56% mẫu gốc, cao khoảng 11 cm, vừa kệ và bàn làm việc. Vỏ, vành, mặt và kim in rời rồi lắp tay, nên mỗi phần một màu mà không cần sơn."
+    ],
+    "deLamGi": "Bàn làm việc, kệ tivi, tủ đầu giường. Vừa xem giờ vừa làm điểm màu cho cả kệ.",
+    "cachLam": "In rời từng phần rồi lắp bằng tay. Bên trong là máy kim rời trục dài khoảng 20 mm, chạy một pin AA.",
+    "luuY": [
+      "Máy kim chạy pin AA, có tiếng tích tắc tùy loại máy",
+      "Không kèm pin",
+      "Không chống nước, không để trong phòng tắm"
+    ],
+    "seo": {
+      "tieuDe": "Đồng hồ decor để bàn kiểu xưa, cao 11 cm",
+      "moTa": "Đồng hồ decor in 3D dáng tivi đời cũ, cao khoảng 11 cm, máy kim chạy pin AA, vỏ cam đất, kem hoặc rêu. Bày thử lên kệ rồi nhắn shop."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "dong-ho"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 279000,
+    "mau": [
+      "cam-dat",
+      "kem",
+      "reu"
+    ],
+    "soDo": {
+      "ngangMm": 105,
+      "sauMm": 75,
+      "caoMm": 107
+    },
+    "ke": {
+      "cam-dat": {
+        "tep": "ke-dong-ho-de-ban-kieu-xua-cam-dat",
+        "caoAnhMm": 107
+      },
+      "kem": {
+        "tep": "ke-dong-ho-de-ban-kieu-xua-kem",
+        "caoAnhMm": 107
+      },
+      "reu": {
+        "tep": "ke-dong-ho-de-ban-kieu-xua-reu",
+        "caoAnhMm": 107
+      }
+    },
+    "nhua": "Nhựa PLA mờ, máy kim rời",
+    "soNgay": [
+      3,
+      6
+    ],
+    "anh": [
+      {
+        "tep": "dong-ho-de-ban-kieu-xua-1",
+        "ta": "Đồng hồ vỏ cam góc bo, mặt đen, viền trắng hoa văn tổ ong, đặt trên bàn",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "dong-ho-de-ban-kieu-xua-2",
+        "ta": "Hình dựng đồng hồ vỏ cam có ba chân nhỏ, mặt số lõm màu đen, kim trắng và cam",
+        "loai": "xem-thu"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Mid-Century Modern Desk Clock - Scaled to 56%",
+      "tacGia": "gleonard3",
+      "link": "https://www.printables.com/model/334766-mid-century-modern-desk-clock-scaled-to-56",
+      "giayPhep": "CC BY 4.0",
+      "goc": [
+        {
+          "ten": "Mid-Century Modern Desk Clock",
+          "tacGia": "davemoneysign",
+          "link": "https://www.printables.com/model/88170-mid-century-modern-desk-clock",
+          "giayPhep": "CC BY 4.0"
+        }
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "khoi-vong-mobius",
+    "ma": "P4-11",
+    "ten": "Khối vòng Mobius",
+    "cauTa": "Một dải xoắn nối đầu vào đuôi, rộng 12 cm, nằm thấp trên kệ.",
+    "moTa": [
+      "Lần ngón tay theo mép, bạn sẽ đi hết cả vòng rồi về lại chỗ cũ. Dải Mobius chỉ có một mặt và một mép, ở đây hai vòng lồng vào nhau, nối bằng các thanh nhỏ.",
+      "Món nằm thấp, cao chưa tới 6 cm, nên hợp đứng trước một món cao. Nhìn từ mỗi hướng ra một dáng khác, đặt giữa bàn trà thì ai ngồi phía nào cũng có cái để nhìn."
+    ],
+    "deLamGi": "Bàn trà, kệ tivi, chồng sách nằm ngang. Chặn giấy cũng được.",
+    "cachLam": "In có chống đỡ, sau đó gỡ và làm sạch bằng tay. Mặt dưới vì vậy nhám hơn mặt trên một chút.",
+    "luuY": [
+      "Mặt dưới còn dấu chống đỡ nhẹ",
+      "Có khe nhỏ, quét bụi bằng cọ mềm",
+      "Rơi từ trên cao có thể gãy thanh nối"
+    ],
+    "seo": {
+      "tieuDe": "Tượng decor khối vòng Mobius rộng 12 cm",
+      "moTa": "Tượng decor in 3D hình vòng Mobius lồng nhau, rộng 12 cm, cao gần 6 cm, bốn màu trầm. Hợp bàn trà, kệ tivi, đặt trên chồng sách."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [
+      "tuong"
+    ],
+    "trangThai": "nhan-dat",
+    "gia": 149000,
+    "mau": [
+      "kem",
+      "xam-da",
+      "den",
+      "cam-dat"
+    ],
+    "soDo": {
+      "ngangMm": 120,
+      "sauMm": 120,
+      "caoMm": 58
+    },
+    "ke": {
+      "kem": {
+        "tep": "ke-khoi-vong-mobius-kem",
+        "caoAnhMm": 66
+      },
+      "xam-da": {
+        "tep": "ke-khoi-vong-mobius-xam-da",
+        "caoAnhMm": 66
+      },
+      "den": {
+        "tep": "ke-khoi-vong-mobius-den",
+        "caoAnhMm": 66
+      },
+      "cam-dat": {
+        "tep": "ke-khoi-vong-mobius-cam-dat",
+        "caoAnhMm": 66
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      2,
+      4
+    ],
+    "anh": [
+      {
+        "tep": "khoi-vong-mobius-1",
+        "ta": "Khối vòng xoắn màu kem đặt trong lòng bàn tay, nhìn từ trên xuống",
+        "loai": "tac-gia"
+      },
+      {
+        "tep": "khoi-vong-mobius-2",
+        "ta": "Hình dựng khối vòng xoắn màu xám nhạt, thấy các thanh nối bên trong",
+        "loai": "xem-thu"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Interlocking 3D Moebius Sculpture",
+      "tacGia": "roman_hegglin",
+      "link": "https://www.printables.com/model/256082-interlocking-3d-moebius-sculpture",
+      "giayPhep": "CC BY 4.0"
+    },
+    "demo": true
+  },
+  {
+    "slug": "buc-ke-chu-u",
+    "ma": "P4-12",
+    "ten": "Bục kê chữ U",
+    "cauTa": "Bục dài 20 cm, cao 5 cm, nâng món phía sau lên cho dễ thấy.",
+    "moTa": [
+      "Kệ nhìn phẳng thường vì món nào cũng đứng ngang nhau. Bục nâng hàng sau lên 5 cm, và bên dưới vẫn còn khoảng trống để sổ tay, kính hoặc chìa khóa.",
+      "Mặt bục 20 × 10 cm, đủ cho hai món nhỏ. Mẫu này chỉnh được mọi chiều, cần dài hay cao hơn thì nhắn số đo cho shop."
+    ],
+    "deLamGi": "Kệ sách, tủ kính, bàn làm việc. Nâng bình, chậu nhỏ, hộp loa.",
+    "cachLam": "In nằm nghiêng một cạnh cho lớp nhựa chạy dọc theo chữ U, chịu lực tốt hơn in đứng. Dày 5 mm.",
+    "luuY": [
+      "Mới có hình dựng, chưa thử tải, chỉ kê món nhẹ",
+      "Không dùng làm ghế kê chân hay bục đứng",
+      "Bốn mép dưới chưa dán đệm chống trượt"
+    ],
+    "seo": {
+      "tieuDe": "Bục kê trưng bày chữ U 20 cm, nâng món trên kệ",
+      "moTa": "Bục kê trưng bày in 3D dài 20 cm, sâu 10 cm, cao 5 cm, giúp món phía sau không bị che. Màu nâu đất, kem, đen, làm theo số đo được."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [],
+    "trangThai": "nhan-dat",
+    "gia": 79000,
+    "mau": [
+      "nau-dat",
+      "kem",
+      "den"
+    ],
+    "soDo": {
+      "ngangMm": 200,
+      "sauMm": 100,
+      "caoMm": 50
+    },
+    "ke": {
+      "nau-dat": {
+        "tep": "ke-buc-ke-chu-u-nau-dat",
+        "caoAnhMm": 77
+      },
+      "kem": {
+        "tep": "ke-buc-ke-chu-u-kem",
+        "caoAnhMm": 77
+      },
+      "den": {
+        "tep": "ke-buc-ke-chu-u-den",
+        "caoAnhMm": 77
+      }
+    },
+    "nhua": "Nhựa PLA mờ",
+    "soNgay": [
+      2,
+      3
+    ],
+    "anh": [
+      {
+        "tep": "buc-ke-chu-u-1",
+        "ta": "Hình dựng bục chữ U màu nâu đất kê một bình xoắn màu kem, hộp bút xám đứng bên cạnh",
+        "loai": "xem-thu"
+      }
+    ],
+    "quyenThietKe": "giay-phep-ban",
+    "thietKe": {
+      "ten": "Customisable Display Shelf Riser",
+      "tacGia": "Hotend",
+      "link": "https://www.printables.com/model/378020-customisable-display-shelf-riser",
+      "giayPhep": "CC0"
+    },
+    "demo": true
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "hop-dung-but",
+    "ten": "Hộp đựng bút",
+    "tieuDe": "Hộp đựng bút để bàn",
+    "cauTa": "Ba kiểu, cao từ 8,5 đến 10 cm.",
+    "moDau": [
+      "Hộp đựng bút là món đứng trên bàn cả ngày, nên vừa phải dễ rút bút vừa phải hợp với những thứ quanh nó. Shop có ba kiểu: vân mây đan, gân xoắn và hộp vuông trơn.",
+      "Cả ba đều thấp hơn cây bút bi, bút nhô lên từ 4 đến 6 cm nên không phải thò tay vào tìm. Bạn chọn màu, bày thử cạnh đồng hồ hay chậu cây trên web rồi nhắn shop."
+    ],
+    "goiY": [
+      {
+        "de": "Chọn kiểu nào",
+        "ta": "Bàn hẹp hoặc sát tường thì chọn hộp vuông 7,2 cm. Bàn gỗ, nhiều đồ mộc thì chọn vân mây đan. Bàn trắng, ít đồ thì chọn gân xoắn cho có chút bóng đổ."
+      },
+      {
+        "de": "Đếm bút trước khi đặt",
+        "ta": "Dưới 15 cây thì một ống là đủ. Nhiều hơn thì tách làm hai: một ống cho bút dùng mỗi ngày, một ống cho kéo, thước và bút lông."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Hộp đựng bút để bàn in 3D, ba kiểu",
+      "moTa": "Hộp đựng bút và ống đựng bút in 3D: vân mây đan, gân xoắn, hộp vuông bo góc, cao 8,5 đến 10 cm. Có giá, số đo và bày thử lên kệ."
+    },
+    "capNhat": "2026-12-29",
+    "anhBia": {
+      "tep": "ong-but-may-dan-1",
+      "ta": "Ống bút màu be, vân đan như giỏ mây, đứng trên sàn gỗ xám",
+      "loai": "tac-gia"
+    },
+    "monDau": [
+      "ong-but-may-dan",
+      "hop-dung-but-vuong",
+      "ong-but-gan-xoan"
+    ],
+    "thuTu": 1
+  },
+  {
+    "slug": "chau-cay",
+    "ten": "Chậu cây",
+    "tieuDe": "Chậu cây để bàn",
+    "cauTa": "Ba dáng chậu cho cây nhỏ, có chỗ hứng nước.",
+    "moDau": [
+      "Chậu cây để bàn khác chậu ngoài sân ở chỗ nước: tưới dư một chút là ướt bàn. Cả ba chậu ở đây đều có chỗ cho nước dư, hoặc đĩa liền, hoặc khoang đáy, hoặc khay rời.",
+      "Shop chỉ làm chậu, không bán cây. Ảnh có cây để bạn hình dung chiều cao khi trồng xong. Khi tính chỗ trên kệ, nhớ cộng thêm phần cây, thường từ 5 đến 13 cm."
+    ],
+    "goiY": [
+      {
+        "de": "Đo bầu cây trước",
+        "ta": "Bầu cây nhỏ ở tiệm thường rộng 7 đến 9 cm, vừa chậu 10 cm. Nếu trồng nhiều sen đá chung thì chọn chậu bầu dục dài 18 cm."
+      },
+      {
+        "de": "Để trên gỗ thì lót thêm",
+        "ta": "Shop chưa thử nước qua đêm cho các chậu này. Mấy lần tưới đầu, đặt chậu trên đĩa hoặc khay rồi xem có ẩm dưới đáy không."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Chậu cây để bàn in 3D, có đĩa hoặc khay",
+      "moTa": "Chậu cây để bàn in 3D cho sen đá, xương rồng, cây nhỏ: chậu sáu cạnh liền đĩa, chậu gân sóng, chậu bầu dục có khay. Ghi rõ cm và giá."
+    },
+    "capNhat": "2026-12-29",
+    "anhBia": {
+      "tep": "chau-cay-sau-canh-1",
+      "ta": "Chậu sáu cạnh màu tím xám trồng một cây thân gỗ nhỏ, đĩa hứng liền dưới đáy",
+      "loai": "tac-gia"
+    },
+    "monDau": [
+      "chau-sen-da-co-khay",
+      "chau-cay-sau-canh",
+      "chau-cay-gan-song"
+    ],
+    "thuTu": 2
+  },
+  {
+    "slug": "binh-hoa",
+    "ten": "Bình hoa",
+    "tieuDe": "Bình hoa để bàn",
+    "cauTa": "Ba cỡ 11, 15 và 20 cm, cắm hoa khô.",
+    "moDau": [
+      "Ba chiếc bình cao thấp khác nhau, để riêng cũng được mà đứng chung cũng thành bộ: lọ gân 11 cm, bình sáu cạnh 15 cm, bình xoáy bầu 20 cm.",
+      "Các bình này dùng để bày trống hoặc cắm hoa khô, không đổ nước. Hoa khô để được nhiều tháng, không phải thay nước, hợp với kệ cao hay góc ít khi đụng tới."
+    ],
+    "goiY": [
+      {
+        "de": "Hoa cao bao nhiêu thì vừa",
+        "ta": "Cành hoa nên cao gấp rưỡi tới gấp đôi bình. Bình 15 cm thì cắt cành còn 25 đến 30 cm, tính cả phần nằm trong bình."
+      },
+      {
+        "de": "Đặt ba bình cạnh nhau",
+        "ta": "Xếp cao, thấp, vừa thay vì bậc thang đều. Cách nhau 3 đến 5 cm, và chọn hai bình cùng màu, bình còn lại khác màu."
+      },
+      {
+        "de": "Giữ cho bình khỏi đổ",
+        "ta": "Bình in 3D nhẹ. Bỏ một nắm sỏi hoặc cát khô vào đáy trước khi cắm cành dài, nhất là ở chỗ có quạt."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Bình hoa để bàn in 3D, cắm hoa khô",
+      "moTa": "Bình hoa để bàn và lọ hoa nhỏ in 3D cao 11, 15, 20 cm, nhiều màu trầm, dùng cắm hoa khô hoặc bày trống. Xem ba bình đứng chung trên kệ."
+    },
+    "capNhat": "2026-12-29",
+    "anhBia": {
+      "tep": "binh-hoa-xoay-bau-1",
+      "ta": "Bình bụng tròn màu ánh đồng, các múi xoáy từ miệng xuống đáy, nền xám",
+      "loai": "tac-gia"
+    },
+    "monDau": [
+      "binh-hoa-xoay-bau",
+      "binh-hoa-xoan-sau-canh",
+      "lo-hoa-gan-nho"
+    ],
+    "thuTu": 3
+  },
+  {
+    "slug": "dong-ho",
+    "ten": "Đồng hồ",
+    "tieuDe": "Đồng hồ decor để bàn",
+    "cauTa": "Vừa xem giờ vừa làm điểm màu cho kệ.",
+    "moDau": [
+      "Một chiếc đồng hồ kim nhỏ trên kệ giúp bạn khỏi mở điện thoại chỉ để xem giờ. Shop đang có một kiểu dáng xưa, cao khoảng 11 cm, chạy pin AA."
+    ],
+    "goiY": [
+      {
+        "de": "Đặt ở đâu dễ nhìn",
+        "ta": "Ngang tầm mắt khi ngồi, cách chỗ ngồi 1 đến 2 m. Chừa phía sau vài cm để thay pin."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Đồng hồ decor để bàn in 3D",
+      "moTa": "Đồng hồ decor để bàn in 3D dáng xưa, máy kim chạy pin AA, cao khoảng 11 cm, ba màu vỏ. Xem số đo, giá và bày thử cùng món khác."
+    },
+    "capNhat": "2026-12-29",
+    "anhBia": {
+      "tep": "dong-ho-de-ban-kieu-xua-1",
+      "ta": "Đồng hồ vỏ cam góc bo, mặt đen, viền trắng hoa văn tổ ong, đặt trên bàn",
+      "loai": "tac-gia"
+    },
+    "monDau": [
+      "dong-ho-de-ban-kieu-xua"
+    ],
+    "thuTu": 4
+  },
+  {
+    "slug": "tuong",
+    "ten": "Tượng",
+    "tieuDe": "Tượng decor để kệ",
+    "cauTa": "Khối để ngắm, không cần cắm gì vào.",
+    "moDau": [
+      "Tượng khối dành cho chỗ bạn muốn có một điểm dừng mắt mà không cần công dụng gì. Shop đang có khối vòng Mobius rộng 12 cm, nằm thấp, hợp đặt trước một món cao."
+    ],
+    "goiY": [
+      {
+        "de": "Chọn chỗ cho tượng",
+        "ta": "Đặt trên hai ba cuốn sách nằm ngang hoặc giữa bàn trà. Chừa trống mỗi bên khoảng 10 cm để thấy hết dáng."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Tượng decor để kệ in 3D",
+      "moTa": "Tượng decor in 3D dạng khối, màu trầm, hợp kệ tivi, bàn trà và kệ sách. Ghi rõ số đo từng món, bày thử trên kệ rồi nhắn shop đặt."
+    },
+    "capNhat": "2026-12-29",
+    "anhBia": {
+      "tep": "khoi-vong-mobius-1",
+      "ta": "Khối vòng xoắn màu kem đặt trong lòng bàn tay, nhìn từ trên xuống",
+      "loai": "tac-gia"
+    },
+    "monDau": [
+      "khoi-vong-mobius"
+    ],
+    "thuTu": 5
+  }
+]

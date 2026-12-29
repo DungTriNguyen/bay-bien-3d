@@ -1,0 +1,175 @@
+[
+  {
+    "slug": "dat-hang",
+    "ten": "Đặt hàng và thanh toán",
+    "tieuDe": "Đặt hàng và thanh toán",
+    "moDau": "Web này không thu tiền. Bạn chốt món, giá và ngày giao với shop trong khung chat, rồi mới chuyển khoản.",
+    "seo": {
+      "tieuDe": "Chính sách đặt hàng và thanh toán",
+      "moTa": "Cách chốt đơn cả kệ hoặc một món: xem hình duyệt trước, cọc {datCocPhanTram}%, sửa hình {suaHinhLan} lần không tính thêm tiền, hủy đơn khi nào thì được."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Khi nào thì tính là đã đặt",
+        "doan": [
+          "Đơn được chốt khi đủ ba việc: bạn đã duyệt hình, shop đã báo giá và ngày giao, và bạn đã đặt cọc. Trước đó bạn đổi hay thôi lúc nào cũng được."
+        ]
+      },
+      {
+        "de": "Giá",
+        "doan": [
+          "Giá trên web chưa gồm phí giao hàng. Giá cả kệ bằng giá từng món cộng lại, không giảm và cũng không cộng thêm. Món ghi chữ “từ” thì giá đổi theo cỡ, shop báo con số cuối trước khi bạn cọc."
+        ],
+        "y": [
+          "Đổi sang màu nhựa khác shop đang có thì không tính thêm tiền.",
+          "Shop không thu thêm khoản nào ngoài giá đã chốt và phí giao đã báo.",
+          "Bạn cần hóa đơn thì nói trước khi cọc để shop báo có xuất được không."
+        ]
+      },
+      {
+        "de": "Đặt cọc",
+        "doan": ["Bạn cọc {datCocPhanTram}% trước khi in. Phần còn lại trả theo cách hai bên thống nhất lúc chốt đơn."]
+      },
+      {
+        "de": "Sửa hình và hủy đơn",
+        "y": [
+          "Hình duyệt sửa {suaHinhLan} lần không tính thêm tiền.",
+          "Máy chưa chạy mà bạn hủy thì shop trả lại tiền cọc.",
+          "Máy đã chạy thì không hủy được món đang in. Món nào trong kệ chưa in thì vẫn bỏ được."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "giao-hang",
+    "ten": "Giao hàng",
+    "tieuDe": "Giao hàng",
+    "moDau": "Shop gửi hàng toàn quốc qua đơn vị vận chuyển. Trước khi gửi, bạn được xem ảnh món thật của mình.",
+    "seo": {
+      "tieuDe": "Chính sách giao hàng toàn quốc",
+      "moTa": "Giao đồ bày kệ toàn quốc, {giaoHangNgay} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền, món được chụp ảnh gửi bạn xem trước khi gửi đi."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Bao lâu thì tới",
+        "doan": [
+          "Thời gian làm ghi ở từng món, tính từ lúc bạn duyệt hình và đặt cọc. Làm xong shop gửi đi, thường {giaoHangNgay} là tới. Vùng xa và mấy ngày sát lễ có thể lâu hơn."
+        ],
+        "dan": {
+          "ten": "Số ngày làm từng món",
+          "duong": "/cach-dat"
+        }
+      },
+      {
+        "de": "Đặt cả kệ",
+        "doan": [
+          "Shop chờ in đủ các món rồi gửi chung, để bạn trả phí giao một lần. Cần món nào sớm thì nói lúc chốt đơn, shop báo phí gửi riêng."
+        ]
+      },
+      {
+        "de": "Phí giao",
+        "doan": ["Phí tính theo nơi nhận và cỡ hộp. Shop báo con số cụ thể trước khi bạn chuyển tiền."]
+      },
+      {
+        "de": "Lúc nhận hàng",
+        "y": [
+          "Hộp móp hay ướt thì chụp ảnh trước khi mở.",
+          "Quay một đoạn ngắn lúc mở hộp, có gì hỏng thì hai bên dễ đối chiếu.",
+          "Người nhận đi vắng thì báo shop để hẹn lại, đừng để hàng ngoài nắng."
+        ]
+      },
+      {
+        "de": "Cần trước một ngày cụ thể",
+        "doan": ["Bạn nhắn ngày cần có ngay từ đầu. Không kịp thì shop nói luôn, không nhận rồi để lỡ."]
+      }
+    ]
+  },
+  {
+    "slug": "doi-tra",
+    "ten": "Đổi trả và làm lại",
+    "tieuDe": "Đổi trả và làm lại",
+    "moDau": "Lỗi do shop hoặc do vận chuyển thì shop chịu. Món đã in đúng hình bạn duyệt thì không nhận trả vì đổi ý.",
+    "seo": {
+      "tieuDe": "Chính sách đổi trả và làm lại",
+      "moTa": "Món gãy, sai màu, sai cỡ so với hình đã duyệt: báo trong {baoLoiNgay} ngày, shop làm lại hoặc hoàn tiền và trả phí gửi. Không nhận trả vì đổi ý."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Shop làm lại hoặc hoàn tiền khi",
+        "y": [
+          "Món gãy, nứt hoặc thiếu phần lúc bạn nhận.",
+          "Sai màu, sai cỡ hoặc sai món so với hình bạn đã duyệt.",
+          "Món thật khác hẳn ảnh shop đã gửi trước khi giao."
+        ]
+      },
+      {
+        "de": "Cách báo lỗi",
+        "doan": [
+          "Nhắn shop trong {baoLoiNgay} ngày từ lúc nhận, kèm ảnh chỗ lỗi và mã đối chiếu. Bạn chọn làm lại hoặc hoàn tiền. Phí gửi qua gửi lại do shop trả.",
+          "Đặt cả kệ mà chỉ một món lỗi thì shop làm lại hoặc hoàn tiền món đó, các món khác bạn giữ."
+        ]
+      },
+      {
+        "de": "Không đổi được khi",
+        "y": [
+          "Bạn đổi ý sau khi máy đã chạy.",
+          "Món không vừa chỗ đặt dù đúng số đo ghi trên web hoặc số đo bạn gửi. Vì vậy đo kỹ trước khi đồng ý.",
+          "Món cong, chảy vì để trong xe nóng, gần bếp hoặc ngoài nắng gắt."
+        ]
+      },
+      {
+        "de": "Những điều bình thường của món in 3D",
+        "doan": [
+          "Vân lớp mảnh, chấm nhỏ nơi lớp in bắt đầu, màu chênh nhẹ giữa hai cuộn nhựa là chuyện thường của cách làm này, không tính là lỗi."
+        ]
+      },
+      {
+        "de": "Chậu và bình đựng nước",
+        "doan": [
+          "Shop đang thử khả năng giữ nước nên chưa cam kết món nào kín nước. Trang món sẽ ghi rõ khi có kết quả. Cần chắc thì hỏi shop trước khi đặt."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "du-lieu",
+    "ten": "Dữ liệu của bạn",
+    "tieuDe": "Dữ liệu của bạn",
+    "moDau": "Web không có tài khoản, không hỏi số điện thoại. Cái kệ và tên bạn gõ nằm trong máy của bạn cho tới khi bạn tự gửi cho shop.",
+    "seo": {
+      "tieuDe": "Tên và ảnh bạn gửi được dùng ra sao",
+      "moTa": "Web không có tài khoản và không lưu cái kệ của bạn trên máy chủ. Tên, ảnh bạn gửi qua khung chat chỉ dùng để làm và giao món, muốn đăng ảnh thì shop hỏi."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Trên web",
+        "y": [
+          "Cái kệ đang xếp, tên trên kệ và danh sách món đã lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.",
+          "Link kệ chứa tên trên kệ, các món, màu và vị trí. Ai có link thì xem được, nên chỉ gửi cho người bạn muốn.",
+          "Vì link kệ có thể có tên bạn, shop đã tắt phần ghi lại địa chỉ trang trong nhật ký của web.",
+          "Web không gắn công cụ quảng cáo và không theo dõi bạn sang trang khác."
+        ]
+      },
+      {
+        "de": "Trong khung chat",
+        "doan": [
+          "Tên, ảnh, địa chỉ nhận hàng bạn gửi qua Zalo, Messenger, Instagram hay Telegram thì shop dùng để làm và giao món. Địa chỉ và số điện thoại được đưa cho bên giao hàng, ngoài ra không đưa cho ai."
+        ]
+      },
+      {
+        "de": "Ảnh kệ nhà bạn",
+        "doan": ["Shop hỏi trước khi đăng ảnh kệ hay món của bạn lên mạng. Bạn không đồng ý thì shop không đăng."]
+      },
+      {
+        "de": "Muốn xóa",
+        "doan": [
+          "Nhắn shop, shop xóa ảnh và tệp bạn đã gửi. Thông tin giao hàng của đơn đã xong có thể phải giữ lại một thời gian để đối chiếu với bên vận chuyển."
+        ]
+      }
+    ]
+  }
+]

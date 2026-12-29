@@ -1,4 +1,4 @@
-# BÀY BIỆN: KẾ HOẠCH WEB (v0.2)
+# BÀY BIỆN: KẾ HOẠCH WEB (v0.3)
 
 > Cập nhật: 29/12/2026. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
 >
@@ -39,25 +39,26 @@ Mẫu đều là CC0, CC BY hoặc CC BY-SA. Số đo và giá là số tạm �
 | Mã | Món | Mẫu gốc | Giấy phép | Giá 🧪 |
 |---|---|---|---|---|
 | P4-01 | Ống bút mây đan | [JamesThePrinter](https://www.printables.com/model/202588-woven-pencil-holder) | CC0 | 149.000đ |
-| P4-02 | Ống bút gân xoắn | [DonaldSayers](https://www.printables.com/model/198024-tactile-spiral-vase-pen-cup) | CC BY-SA | 99.000đ |
-| P4-03 | Hộp bút vuông bo góc | [GuideHarbour Studio](https://www.printables.com/model/1962702-rounded-square-pen-pot-desk-organiser) | CC BY | 79.000đ |
-| P4-04 | Chậu sáu cạnh liền đĩa | [Catdad Workshop](https://www.printables.com/model/225682-hexagonal-planter-v2-vase-mode) | CC BY-SA | 129.000đ |
+| P4-02 | Ống bút gân xoắn | [DonaldSayers](https://www.printables.com/model/198024-tactile-spiral-vase-pen-cup) | CC BY-SA 4.0 | 99.000đ |
+| P4-03 | Hộp bút vuông bo góc | [GuideHarbour Studio](https://www.printables.com/model/1962702-rounded-square-pen-pot-desk-organiser) | CC BY 4.0 | 79.000đ |
+| P4-04 | Chậu sáu cạnh liền đĩa | [Catdad Workshop](https://www.printables.com/model/225682-hexagonal-planter-v2-vase-mode) | CC BY-SA 4.0 | 129.000đ |
 | P4-05 | Chậu sáu cạnh gân sóng | [hitchhiker4200](https://www.printables.com/model/230192-a-self-watering-planter-one-print-in-spiral-vase) | CC0 | 109.000đ |
-| P4-06 | Chậu sen đá có khay | [justbuchanan](https://www.printables.com/model/157629-succulent-planter-with-drainage-tray) | CC BY | 139.000đ |
-| P4-07 | Bình xoáy bầu | [KPV](https://www.printables.com/model/195315-twisted-vase) | CC BY | 189.000đ |
+| P4-06 | Chậu sen đá có khay | [justbuchanan](https://www.printables.com/model/157629-succulent-planter-with-drainage-tray) | CC BY 4.0 | 139.000đ |
+| P4-07 | Bình xoáy bầu | [KPV](https://www.printables.com/model/195315-twisted-vase) | CC BY 4.0 | 189.000đ |
 | P4-08 | Bình xoắn sáu cạnh | [Steve DeGroof](https://www.printables.com/model/283152-centerpiece-vase-bud-vase-7-variations) | CC0 | 119.000đ |
-| P4-09 | Lọ gân nhỏ | [MARGRAF ITALY](https://www.printables.com/model/1892778-reedarc-small-fluted-vase-for-dried-stems-110-mm) | CC BY | 89.000đ |
-| P4-10 | Đồng hồ để bàn kiểu xưa | [gleonard3](https://www.printables.com/model/334766-mid-century-modern-desk-clock-scaled-to-56) | CC BY | 279.000đ |
-| P4-11 | Khối vòng Mobius | [roman_hegglin](https://www.printables.com/model/256082-interlocking-3d-moebius-sculpture) | CC BY | 149.000đ |
+| P4-09 | Lọ gân nhỏ | [MARGRAF ITALY](https://www.printables.com/model/1892778-reedarc-small-fluted-vase-for-dried-stems-110-mm) | CC BY 4.0 | 89.000đ |
+| P4-10 | Đồng hồ để bàn kiểu xưa | [gleonard3](https://www.printables.com/model/334766-mid-century-modern-desk-clock-scaled-to-56) | CC BY 4.0 | 279.000đ |
+| P4-11 | Khối vòng Mobius | [roman_hegglin](https://www.printables.com/model/256082-interlocking-3d-moebius-sculpture) | CC BY 4.0 | 149.000đ |
 | P4-12 | Bục kê chữ U | [Hotend](https://www.printables.com/model/378020-customisable-display-shelf-riser) | CC0 | 79.000đ |
 
 - **In thử trước tiên: P4-04, chậu sáu cạnh liền đĩa.** Thử được nước, tách nền và chiều cao có cây trong một lần.
-- **Phải kiểm trước khi bán:** số phiên bản giấy phép của P4-04, 06, 07, 10, 11 và nguồn gốc mẫu P4-06, P4-12.
-- Bản xem thử dùng ảnh của tác giả, có nhãn "Ảnh tác giả". Mở bán thì thay bằng ảnh shop tự chụp.
+- Giấy phép và số phiên bản lấy từ trang mẫu trên Printables, xem ngày 29/12/2026. Lưu ảnh chụp trang mẫu trước khi in để bán.
+- **Phải kiểm trước khi bán:** nguồn gốc mẫu P4-06 và P4-12, xem tác giả có tự vẽ hay không.
+- Bản xem thử dùng ảnh của tác giả, có nhãn "Ảnh tác giả". Bốn món P4-03, P4-05, P4-08, P4-12 dùng hình dựng từ mẫu, có nhãn "Hình xem thử". Mở bán thì thay hết bằng ảnh shop tự chụp.
 - **Chưa bán:** đèn, thú nhỏ, món có khớp cử động.
 - Trang Noel và Tết 2028 lên từ tháng 10/2027.
 
-**Sáu kệ bày sẵn:** bàn làm việc, góc cây, phòng khách, kệ tivi, phòng ngủ, kệ sách. Mỗi kệ một màu tường.
+**Sáu kệ bày sẵn:** bàn làm việc, bệ cửa sổ, phòng khách, kệ tivi, phòng ngủ, kệ sách. Mỗi kệ một màu tường.
 
 **Ảnh mỗi món:** chụp ngang tầm món, nền trắng hoặc xám trơn, bóng đổ sang phải, cùng tầm máy, cạnh dài từ 1.000 px. Thêm ảnh trên tay, cận chất nhựa, trong phòng thật. Đo bằng thước, ghi milimét.
 
@@ -74,7 +75,8 @@ Lượt tìm trung bình mỗi tháng ở Việt Nam, Google Ads qua DataForSEO,
 | `/ke/phong-ngu` | đồ decor phòng ngủ | 390 | decor phòng ngủ 5.400 |
 | `/ke/ke-tivi` | trang trí kệ tivi | 320 | decor kệ tivi 110 |
 | `/ke/ke-sach` | trang trí kệ sách | 170 | |
-| `/ke/nha-moi` | đồ trang trí nhà cửa | 110 | Không nhắm "quà tân gia", từ đó của Khắc |
+| `/ke/goc-cay` | góc chậu cây trong nhà | chưa tra | Tên trên kệ là "Bệ cửa sổ" |
+| `/ke/nha-moi`, chưa làm | đồ trang trí nhà cửa | 110 | Không nhắm "quà tân gia", từ đó của Khắc |
 | `/chu-de/hop-dung-but` | hộp đựng bút | 1.900 | ống đựng bút 390, hộp đựng bút để bàn 320 |
 | `/chu-de/chau-cay` | chậu cây để bàn | 880 | chậu cây nhựa 590, chậu cây mini 320 |
 | `/mon/chau-sen-da` | chậu sen đá | 720 | |
@@ -114,10 +116,9 @@ Màn đầu trên điện thoại phải thấy đủ cái kệ, khay món, tổ
 
 | PR | Nội dung | Chờ |
 |---|---|---|
-| 1. Khung | Nhận diện, sáng tối, 12 món mẫu, câu chữ, chính sách, hai ngôn ngữ, luật xếp kệ | |
-| 2. Cái kệ | Kéo thả, bàn phím, khay, hoàn tác, trang chủ, `/ke`, `/xem-ke`, lời nhắn cả kệ | 1 |
-| 3. Trang món | "Bày thử lên kệ", thước đo kệ nhà bạn, soát tốc độ và SEO | 2 |
-| 4. Hàng thật | Ảnh shop chụp, số đo thật, giá thật | dung in và chụp |
+| 1. Bản đầu | Nhận diện, sáng tối, 12 món mẫu, 6 kệ bày sẵn, cái kệ kéo thả, `/xem-ke`, lời nhắn cả kệ, "Bày thử lên kệ", thước đo kệ nhà bạn, chính sách nháp, hai ngôn ngữ | |
+| 2. Soát | Đo tốc độ trên địa chỉ xem thử, thử trên điện thoại thật, Safari và trình duyệt trong Zalo | Địa chỉ xem thử trên Cloudflare |
+| 3. Hàng thật | Ảnh shop chụp, số đo thật, giá thật | dung in và chụp |
 
 dung tự gộp từng PR. Chưa đưa lên tên miền thật và chưa mở cho Google khi còn dữ liệu mẫu.
 
@@ -139,5 +140,6 @@ Trang quản trị, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel,
 
 ## Nhật ký
 
+- **v0.3 (29/12/2026):** gộp ba PR đầu thành một bản đầu, vì tách ra thì PR nào cũng chỉ có nửa web. Đối chiếu giấy phép trên trang mẫu. Kệ "Góc cây" đổi tên thành "Bệ cửa sổ", địa chỉ giữ nguyên.
 - **v0.2 (29/12/2026):** dung giao tự quyết. Chốt 12 món, giá tạm, cách kéo trên điện thoại, repo công khai, thứ tự PR.
 - **v0.1 (29/12/2026):** bản đầu.
