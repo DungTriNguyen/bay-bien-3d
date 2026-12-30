@@ -137,7 +137,8 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     return t;
   };
   const anh = (a: AnhMon): AnhDayDu => ({ ...a, ...thongSo(a.tep) });
-  const monDayDu = dsMon.map((m): MonDayDu => {
+  const monDayDu = dsMon.map(({ dien, ...m }): MonDayDu => {
+    void dien; // Ghi chú nội bộ, không đem lên trang.
     for (const d of m.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${m.slug}: không có nhóm ${d}`);
     return {
       ...m,

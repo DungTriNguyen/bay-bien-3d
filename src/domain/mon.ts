@@ -186,7 +186,8 @@ export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 /** Ảnh sẵn sàng để hiện: lời tả đi kèm thông số. */
 export type AnhDayDu = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
 
-export type MonDayDu = Omit<Mon, "mau" | "anh" | "ke"> & {
+/** Món đem lên trang. Không có dien, vì đó là ghi chú nội bộ. */
+export type MonDayDu = Omit<Mon, "mau" | "anh" | "ke" | "dien"> & {
   mau: MauNhua[];
   anh: AnhDayDu[];
   ke?: Record<string, ThongSoAnh & { tep: string; caoAnhMm: number }>;

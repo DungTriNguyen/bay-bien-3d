@@ -789,7 +789,9 @@
         }
       ]
     },
-    "dien": {},
+    "dien": {
+      "ketLuan": "Không thuộc danh mục phải hợp quy ở Thông tư 36/2026/TT-BKHCN: mục 4 và mục 9 loại thiết bị chỉ chạy pin, danh mục không có đồng hồ. Xem 30/12/2026. Chỉ đúng với máy kim thường, không thu phát sóng."
+    },
     "demo": true
   },
   {

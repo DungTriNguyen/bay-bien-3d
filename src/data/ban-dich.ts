@@ -7,8 +7,8 @@ import { laChuViet } from "@/domain/ngon-ngu";
 type Nhanh = Record<string, unknown>;
 const laNhanh = (x: unknown): x is Nhanh => typeof x === "object" && x !== null && !Array.isArray(x);
 
-/** Chỗ này để tên người và ví dụ chữ khắc tiếng Việt cũng được. */
-const GIU_NGUYEN = new Set(["goiY", "nguoiChup", "tacGia", "thietKe"]);
+/** Chỗ này để tên người và ví dụ chữ khắc tiếng Việt cũng được. dien là ghi chú nội bộ, không hiện trên web. */
+const GIU_NGUYEN = new Set(["goiY", "nguoiChup", "tacGia", "thietKe", "dien"]);
 
 function gop(goc: unknown, dich: unknown, noi: string): unknown {
   if (dich === undefined) return goc;
