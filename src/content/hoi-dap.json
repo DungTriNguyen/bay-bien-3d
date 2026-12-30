@@ -1,0 +1,136 @@
+[
+  {
+    "hoi": "Xếp kệ xong thì đặt thế nào?",
+    "dap": "Bạn bấm “Nhắn shop cả kệ”. Web soạn sẵn lời nhắn có từng món, màu, giá và link mở lại đúng cái kệ đó. Bạn gửi qua Zalo, Messenger, Instagram hoặc Telegram, shop trả lời trong khung chat.",
+    "nhom": "dat-hang",
+    "trangChu": true
+  },
+  {
+    "hoi": "Bao lâu thì nhận được hàng?",
+    "dap": "Mỗi món ghi sẵn số ngày làm, tính từ lúc bạn duyệt hình và cọc. Cộng thêm {giaoHangNgay} giao hàng tùy nơi bạn ở. Đặt cả kệ thì shop báo một ngày xong cho cả bộ.",
+    "nhom": "dat-hang",
+    "trangChu": true
+  },
+  {
+    "hoi": "Mua cả kệ có được giảm giá không?",
+    "dap": "Không. Tổng tiền luôn bằng giá từng món cộng lại, nên bạn thêm hay bớt món nào thì giá các món còn lại vẫn vậy. Đổi màu cho hợp cả kệ thì shop không tính thêm.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Mua một món lẻ được không?",
+    "dap": "Được. Shop in từng món một nên không có số lượng tối thiểu.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Đặt trên web có phải trả tiền ngay không?",
+    "dap": "Không. Web chỉ giúp bạn xem thử và soạn lời nhắn. Tiền bạc bàn trong khung chat, sau khi bạn đã thấy hình duyệt.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Có phải đặt cọc không?",
+    "dap": "Có. Bạn cọc {datCocPhanTram}% trước khi in, vì shop in riêng theo màu và cỡ bạn chọn.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Hình duyệt là gì, sửa được mấy lần?",
+    "dap": "Trước khi in, shop gửi hình các món đúng màu, đúng cỡ để bạn xem. Sửa {suaHinhLan} lần không tính thêm tiền. Nên gom hết chỗ cần sửa vào một lần nhắn cho nhanh.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Kệ mình xếp có được lưu lại không?",
+    "dap": "Có, lưu trong trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất. Muốn giữ lâu hoặc cho người khác xem thì chép link kệ rồi gửi.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Màu trên màn hình có giống món thật không?",
+    "dap": "Gần giống, không giống hẳn. Mỗi màn hình hiện màu một khác, và cùng một tên màu thì hai cuộn nhựa cũng chênh nhẹ. In xong shop chụp món thật gửi bạn xem trước khi giao.",
+    "nhom": "mon",
+    "trangChu": true
+  },
+  {
+    "hoi": "Có kèm cây, hoa hay bút trong ảnh không?",
+    "dap": "Không. Shop chỉ bán món in 3D. Cây, hoa, bút trong ảnh là để bạn dễ hình dung cỡ. Chiều cao ghi ở từng món cũng không tính phần cây hay hoa.",
+    "nhom": "mon",
+    "trangChu": true
+  },
+  {
+    "hoi": "Đổi màu được không?",
+    "dap": "Được, và không tính thêm tiền. Bạn chọn trong các màu nhựa shop đang có, đổi tới khi hợp cả kệ thì thôi. Máy đã chạy thì không đổi được nữa.",
+    "nhom": "mon"
+  },
+  {
+    "hoi": "Làm cỡ khác được không?",
+    "dap": "Tùy món. Bạn gửi số đo dài, sâu, cao của chỗ đặt ở trang Làm riêng. Shop xem mẫu đó phóng to hay thu nhỏ có còn dùng tốt không, rồi báo giá.",
+    "nhom": "mon"
+  },
+  {
+    "hoi": "Cỡ món trên kệ có đúng tỉ lệ không?",
+    "dap": "Kệ ở trang chủ đã chỉnh cỡ món cho dễ nhìn: món nhỏ vẽ to lên một chút, món cao vẽ thấp xuống. Muốn biết có vừa kệ nhà bạn không thì xem số đo ghi ở từng món.",
+    "nhom": "mon"
+  },
+  {
+    "hoi": "Có khắc chữ lên món được không?",
+    "dap": "Hiện chưa. Shop còn phải in thử để biết chữ nhỏ cỡ nào thì vẫn đọc rõ. Món nào khắc được, trang món sẽ có ô để gõ chữ.",
+    "nhom": "mon"
+  },
+  {
+    "hoi": "Mẫu trên web do ai vẽ?",
+    "dap": "Các tác giả đăng mẫu trên Printables, theo loại giấy phép cho in bán và cho sửa. Trang Nguồn mẫu và ảnh ghi tên từng người và link tới bản gốc.",
+    "nhom": "mon"
+  },
+  {
+    "hoi": "Shop có in nhân vật hoạt hình hay logo không?",
+    "dap": "Shop không in nhân vật hay logo của người khác khi chưa được phép. Bạn gửi hình tự vẽ hoặc logo của chính bạn thì shop xem rồi báo.",
+    "nhom": "mon"
+  },
+  {
+    "hoi": "Chậu có giữ nước không?",
+    "dap": "Shop đang thử nên chưa dám chắc. Giữa các lớp in có khe rất nhỏ, nước có thể rịn ra mặt kệ. Bạn định trồng cây thẳng vào chậu thì hỏi shop trước khi đặt. Trong lúc chờ, để cây trong chậu nhựa nhỏ rồi đặt vào là chắc nhất.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Bình cắm hoa tươi được không?",
+    "dap": "Nên đặt một ống thủy tinh bên trong rồi mới đổ nước, vì thành bình có thể rịn nước. Hoa khô, hoa lụa thì cắm thẳng vào.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Nhìn gần có thấy vân lớp không?",
+    "dap": "Có. Máy đắp từng lớp mỏng nên nhìn gần sẽ thấy vân mảnh chạy ngang.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Để chỗ nắng hay trong xe hơi được không?",
+    "dap": "Món bằng nhựa PLA nên để trong nhà, tránh nắng gắt. PLA bắt đầu mềm ở khoảng 60°C, xe đóng kín giữa trưa có thể nóng gần tới đó. Cần để ngoài hiên thì nhắn shop đổi sang PETG.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Lau chùi thế nào?",
+    "dap": "Lau bằng khăn mềm hơi ẩm rồi để khô. Đừng dùng cồn mạnh hay nước nóng, mặt nhựa sẽ mờ hoặc cong.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Đựng đồ ăn được không?",
+    "dap": "Không nên, vì khe giữa các lớp in khó rửa sạch. Các món trên web để bày và đựng đồ khô, không phải đồ dùng cho bếp.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Rơi có vỡ không?",
+    "dap": "Có thể. Rơi từ mặt kệ xuống nền gạch thì dễ mẻ góc hoặc nứt theo lớp in. Kệ cao hoặc hay bị va thì đặt món nặng ở tầng dưới.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Món bị gãy hay sai màu thì làm sao?",
+    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì shop làm lại hoặc hoàn tiền, và trả phí gửi.",
+    "nhom": "giao-doi"
+  },
+  {
+    "hoi": "Đổi ý sau khi in xong có trả lại được không?",
+    "dap": "Không, vì shop in riêng theo màu và cỡ bạn chọn. Vì vậy shop luôn gửi hình duyệt trước, bạn đồng ý rồi máy mới chạy.",
+    "nhom": "giao-doi"
+  },
+  {
+    "hoi": "Tên và ảnh mình gửi có bị đăng lên mạng không?",
+    "dap": "Không. Shop chỉ dùng để làm và giao đơn của bạn. Muốn đăng ảnh kệ nhà bạn thì shop hỏi trước.",
+    "nhom": "giao-doi"
+  }
+]

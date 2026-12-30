@@ -1,0 +1,106 @@
+{
+  "Xếp kệ xong thì đặt thế nào?": {
+    "hoi": "How do I order once my shelf is ready?",
+    "dap": "Tap the button that sends us the whole shelf. The site writes a message with each item, its colour, its price and a link that opens the same shelf. Send it on Zalo, Messenger, Instagram or Telegram and we reply in the chat."
+  },
+  "Bao lâu thì nhận được hàng?": {
+    "hoi": "How long until I receive my order?",
+    "dap": "Each item shows how many days it takes to make, counted from when you approve the image and pay the deposit. Add {giaoHangNgay} for delivery, depending on where you live. For a whole shelf we give you one finish date."
+  },
+  "Mua cả kệ có được giảm giá không?": {
+    "hoi": "Is there a discount for a whole shelf?",
+    "dap": "No. The total is always the sum of the item prices, so adding or removing one never changes the price of the others. Changing colours to suit the shelf is free."
+  },
+  "Mua một món lẻ được không?": {
+    "hoi": "Can I buy just one piece?",
+    "dap": "Yes. We print one item at a time, so there is no minimum order."
+  },
+  "Đặt trên web có phải trả tiền ngay không?": {
+    "hoi": "Do I pay on the website?",
+    "dap": "No. The website only shows you a preview and writes the message for you. Payment is arranged in the chat, after you have seen the approval image."
+  },
+  "Có phải đặt cọc không?": {
+    "hoi": "Is there a deposit?",
+    "dap": "Yes, {datCocPhanTram}% before printing, because we print in the colours and sizes you chose."
+  },
+  "Hình duyệt là gì, sửa được mấy lần?": {
+    "hoi": "What is the approval image, and can I change it?",
+    "dap": "Before printing we send an image of the items in the right colours and sizes. {suaHinhLan} rounds of changes are free. It is quickest to send all your changes in one message."
+  },
+  "Kệ mình xếp có được lưu lại không?": {
+    "hoi": "Is my shelf saved?",
+    "dap": "Yes, in the browser on your device. Clear your browser data and it is gone. To keep it or show it to someone, copy the shelf link and send it."
+  },
+  "Màu trên màn hình có giống món thật không?": {
+    "hoi": "Will the real colours match the screen?",
+    "dap": "Close, but not exact. Every screen shows colour differently, and two spools with the same colour name can differ slightly. When your items are done we send you a photo before delivery."
+  },
+  "Có kèm cây, hoa hay bút trong ảnh không?": {
+    "hoi": "Are the plants, flowers or pens included?",
+    "dap": "No. We only sell the printed item. Plants, flowers and pens are in the photos to give you a sense of size. The height we list does not count them either."
+  },
+  "Đổi màu được không?": {
+    "hoi": "Can I change the colours?",
+    "dap": "Yes, at no extra cost. Pick from the plastic colours we have and change them until the shelf looks right. Once the machine has started we can no longer switch."
+  },
+  "Làm cỡ khác được không?": {
+    "hoi": "Can you make another size?",
+    "dap": "It depends on the item. Send the length, depth and height of the spot from the Custom orders page. We check whether the design still works at that size, then quote a price."
+  },
+  "Cỡ món trên kệ có đúng tỉ lệ không?": {
+    "hoi": "Is the shelf on the site drawn to scale?",
+    "dap": "Not exactly. On the home page small items are drawn a little larger and tall ones a little shorter, so everything is easy to see. To know what fits at home, use the measurements on each item."
+  },
+  "Có khắc chữ lên món được không?": {
+    "hoi": "Can you engrave text on an item?",
+    "dap": "Not yet. We still need test prints to learn how small text can be and stay readable. When an item can be engraved, its page will have a box for the text."
+  },
+  "Mẫu trên web do ai vẽ?": {
+    "hoi": "Who designed the items on this site?",
+    "dap": "Designers who share their work on Printables under licences that allow selling prints and making changes. The credits page names each one and links to the original."
+  },
+  "Shop có in nhân vật hoạt hình hay logo không?": {
+    "hoi": "Do you print cartoon characters or logos?",
+    "dap": "We do not print other people's characters or logos without permission. Send us your own drawing or your own logo and we will tell you what we can do."
+  },
+  "Chậu có giữ nước không?": {
+    "hoi": "Do the planters hold water?",
+    "dap": "We are still testing, so we cannot promise it. There are tiny gaps between print layers and water may seep onto the shelf. If you want to plant straight into one, ask us before you order. For now, keeping the plant in a small plastic pot inside is the safest way."
+  },
+  "Bình cắm hoa tươi được không?": {
+    "hoi": "Can I put fresh flowers in the vases?",
+    "dap": "Put a glass tube inside and pour the water into that, as printed walls can seep. Dried or silk flowers can go straight in."
+  },
+  "Nhìn gần có thấy vân lớp không?": {
+    "hoi": "Can I see the print layers up close?",
+    "dap": "Yes. The machine builds up thin layers, so up close you will see fine horizontal lines."
+  },
+  "Để chỗ nắng hay trong xe hơi được không?": {
+    "hoi": "Can I leave it in the sun or in a car?",
+    "dap": "PLA items belong indoors, away from strong sun. PLA starts to soften at around 60°C, and a closed car at midday can get close to that. For a porch, ask us to switch to PETG."
+  },
+  "Lau chùi thế nào?": {
+    "hoi": "How do I clean it?",
+    "dap": "Wipe with a soft damp cloth and let it dry. Avoid strong alcohol and hot water, which can dull or warp the plastic."
+  },
+  "Đựng đồ ăn được không?": {
+    "hoi": "Can it hold food?",
+    "dap": "We do not recommend it, because the gaps between layers are hard to clean. Our items are for display and dry things, not for the kitchen."
+  },
+  "Rơi có vỡ không?": {
+    "hoi": "Will it break if I drop it?",
+    "dap": "It can. A fall from a shelf onto tiles may chip a corner or crack it along a layer. If the shelf is high or gets bumped, keep heavier items on the lower level."
+  },
+  "Món bị gãy hay sai màu thì làm sao?": {
+    "hoi": "What if an item arrives broken or in the wrong colour?",
+    "dap": "Send us a photo within {baoLoiNgay} days of delivery. If the fault is ours or the courier's, we remake the item or refund you, and we pay the shipping."
+  },
+  "Đổi ý sau khi in xong có trả lại được không?": {
+    "hoi": "Can I return it if I change my mind?",
+    "dap": "No, because we print in the colours and sizes you chose. That is why we always send an approval image first and only print after you agree."
+  },
+  "Tên và ảnh mình gửi có bị đăng lên mạng không?": {
+    "hoi": "Will you post my name or photos online?",
+    "dap": "No. We only use them to make and deliver your order. If we want to share a photo of your shelf, we ask you first."
+  }
+}

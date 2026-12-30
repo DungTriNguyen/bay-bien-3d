@@ -1,0 +1,77 @@
+/* Màu của Bày Biện, đặt tên theo việc. Sáng là mặc định. Giao diện tối đặt data-giao-dien="toi" ở thẻ html.
+   data-mau="dam": mảng luôn đậm ở cả hai giao diện (thông báo, tủ của shop, chân trang).
+   Bảng tối là phần thêm vào bộ nhận diện, giữ nguyên hai màu gốc là mận và son. */
+:root {
+  --nen: #fdf4f2;
+  --o: #ffffff;
+  --hop: #fff8f6;
+  --chu: #3a1026;
+  --phu: #7a5265;
+  --vien: #ecd3d5;
+  --vien-dam: #a1727f;
+  --nhan: #b92015;
+  --nut: #d9291c;
+  --tren-nut: #ffffff;
+  --dam: #3a1026;
+  --tren-dam: #fbe9ea;
+  --vien-focus: #3a1026;
+  --man: rgba(40, 10, 26, 0.6);
+  --do-bong: 58, 16, 38;
+}
+
+[data-giao-dien="toi"] {
+  --nen: #1c0a14;
+  --o: #241019;
+  --hop: #2c1320;
+  --chu: #fbe9ea;
+  --phu: #cda9b6;
+  --vien: #47263a;
+  --vien-dam: #94697c;
+  --nhan: #ff8f7d;
+  --dam: #3a1026;
+  --vien-focus: #f4c6cf;
+  --man: rgba(10, 2, 6, 0.72);
+  --do-bong: 10, 2, 6;
+}
+
+[data-mau="dam"] {
+  --nen: var(--dam);
+  --o: color-mix(in srgb, var(--dam) 88%, white);
+  --chu: var(--tren-dam);
+  --phu: #d0a9b8;
+  --vien: #5f3149;
+  --vien-dam: #94657c;
+  --nhan: #ff8f7d;
+  --vien-focus: #f4c6cf;
+}
+
+/* Tường sau kệ, khách đổi được. Giữ nguyên màu ở cả hai giao diện, vì đó là lựa chọn của khách và nằm trong mã. */
+[data-tuong] {
+  --tuong: #f4c6cf;
+  --tren-tuong: #3a1026;
+  --nhan-tuong: #d9291c;
+  --vien-focus: var(--tren-tuong);
+}
+[data-tuong="troi"] {
+  --tuong: #cfe0ef;
+  --tren-tuong: #12264f;
+  --nhan-tuong: #d63c20;
+}
+[data-tuong="bo"] {
+  --tuong: #f6d98a;
+}
+[data-tuong="la"] {
+  --tuong: #b9cfc0;
+  --tren-tuong: #0c3b33;
+  --nhan-tuong: #c22a17;
+}
+[data-tuong="reu"] {
+  --tuong: #0f4a40;
+  --tren-tuong: #f7efe2;
+  --nhan-tuong: #ffb42e;
+}
+[data-tuong="man"] {
+  --tuong: #5b1a33;
+  --tren-tuong: #fbe3e4;
+  --nhan-tuong: #ff9d8c;
+}

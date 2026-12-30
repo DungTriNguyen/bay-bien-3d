@@ -1,0 +1,29 @@
+{
+  "be": {
+    "ten": "Beige"
+  },
+  "kem": {
+    "ten": "Cream"
+  },
+  "trang-da": {
+    "ten": "Speckled white"
+  },
+  "xam-da": {
+    "ten": "Stone grey"
+  },
+  "nau-dat": {
+    "ten": "Earth brown"
+  },
+  "reu": {
+    "ten": "Moss green"
+  },
+  "cam-dat": {
+    "ten": "Terracotta"
+  },
+  "dong": {
+    "ten": "Copper"
+  },
+  "den": {
+    "ten": "Black"
+  }
+}

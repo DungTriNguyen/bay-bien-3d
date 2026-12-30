@@ -1,0 +1,169 @@
+{
+  "id": "bay-bien",
+  "status": "reserved",
+  "name": "Bày Biện",
+  "tagline": "Bày một góc cho riêng mình",
+  "positioning": "Tự xếp cái kệ của mình rồi đặt cả kệ",
+  "meaning": "Bày biện là sắp đồ trong nhà cho đẹp mắt. Cả cái tên đứng trên một nét ngang, nét đó là mặt kệ. Các dấu màu đỏ là món đang bày.",
+  "symbol": "Ba cái dấu trong tên, dấu huyền, dấu mũ và dấu nặng, xếp thành ba món đứng trên một tấm kệ.",
+  "colors": [
+    {
+      "name": "Hồng tường",
+      "use": "Tường sau kệ, khách đổi được",
+      "hex": "#f4c6cf",
+      "text": "#3a1026"
+    },
+    {
+      "name": "Mận",
+      "use": "Chữ, chân trang",
+      "hex": "#3a1026",
+      "text": "#fbe9ea"
+    },
+    {
+      "name": "Kem hồng",
+      "use": "Nền trang",
+      "hex": "#fdf4f2",
+      "text": "#3a1026"
+    },
+    {
+      "name": "Son",
+      "use": "Dấu trên logo, nút chính",
+      "hex": "#d9291c",
+      "text": "#ffffff"
+    }
+  ],
+  "defaultTheme": "sang",
+  "themes": {
+    "sang": {
+      "label": "Hồng",
+      "scheme": "light",
+      "tokens": {
+        "nen": "#fdf4f2",
+        "o": "#ffffff",
+        "hop": "#fff8f6",
+        "chu": "#3a1026",
+        "phu": "#7a5265",
+        "vien": "#ecd3d5",
+        "vien-dam": "#a1727f",
+        "nhan": "#b92015",
+        "nut": "#d9291c",
+        "tren-nut": "#ffffff",
+        "dam": "#3a1026",
+        "tren-dam": "#fbe9ea",
+        "vien-focus": "#3a1026",
+        "man": "rgba(40, 10, 26, 0.6)",
+        "do-bong": "58, 16, 38"
+      }
+    },
+    "toi": {
+      "label": "Mận tối",
+      "scheme": "dark",
+      "tokens": {
+        "nen": "#1c0a14",
+        "o": "#241019",
+        "hop": "#2c1320",
+        "chu": "#fbe9ea",
+        "phu": "#cda9b6",
+        "vien": "#47263a",
+        "vien-dam": "#94697c",
+        "nhan": "#ff8f7d",
+        "dam": "#3a1026",
+        "vien-focus": "#f4c6cf",
+        "man": "rgba(10, 2, 6, 0.72)",
+        "do-bong": "10, 2, 6"
+      }
+    }
+  },
+  "fonts": {
+    "display": {
+      "family": "Phudu",
+      "weight": 700,
+      "file": [
+        "phudu.woff2"
+      ]
+    },
+    "body": {
+      "family": "SN Pro",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "file": [
+        "snpro.woff2"
+      ]
+    },
+    "license": "SIL Open Font License 1.1",
+    "engraving": {
+      "note": "SỐ TẠM, CHƯA IN THỬ. Phải in thử rồi đo.",
+      "demo": true,
+      "minStrokeMm": 0.8,
+      "large": {
+        "family": "Phudu",
+        "weight": 700,
+        "addStrokeEm": 0,
+        "minCapHeightMm": 8
+      },
+      "small": {
+        "family": "SN Pro",
+        "weight": 700,
+        "addStrokeEm": 0,
+        "minCapHeightMm": 7
+      }
+    }
+  },
+  "logo": {
+    "main": {
+      "minWidthPx": 140,
+      "minWidthMm": 36,
+      "file": "logo/svg/logo-bay-bien-<nen>.svg"
+    },
+    "small": {
+      "minWidthPx": 72,
+      "minWidthMm": 18,
+      "file": "logo/svg/logo-bay-bien-ban-nho-<nen>.svg"
+    }
+  },
+  "logoBackgrounds": {
+    "nen-toi": {
+      "text": "#f4c6cf",
+      "accent": "#f0523c",
+      "sample": "#3a1026"
+    },
+    "nen-sang": {
+      "text": "#3a1026",
+      "accent": "#d9291c",
+      "sample": "#fdf4f2"
+    },
+    "nen-hong": {
+      "text": "#3a1026",
+      "accent": "#d9291c",
+      "sample": "#f4c6cf"
+    }
+  },
+  "voice": {
+    "rules": [
+      "Cụ thể, như người đang kê đồ giúp bạn.",
+      "Có số đo: dài, sâu, cao.",
+      "Gợi cách bày, không ra lệnh."
+    ],
+    "examples": {
+      "Đầu trang": "Bày một góc cho riêng mình",
+      "Tả món": "Chậu cao 16 cm, đứng vừa mép kệ hẹp.",
+      "Dặn khách": "Đo giúp shop chỗ định bày: dài, sâu, cao. Ba con số đó quyết định món to hay nhỏ.",
+      "Nút bấm": "Bày thử lên kệ"
+    },
+    "avoid": [
+      "xinh xỉu",
+      "phải có",
+      "nâng tầm không gian sống"
+    ]
+  },
+  "photography": "Chụp ngang tầm món, nền trắng hoặc xám trơn, bóng đổ nhẹ, để còn tách được nền. Đo và ghi chiều cao thật của từng món, vì web xếp lên kệ theo đúng tỉ lệ đó.",
+  "packaging": [
+    "Túi giấy hồng tường, quai đỏ.",
+    "Một cạnh hộp in thước centimet, khách đo kệ được luôn.",
+    "Thẻ ghi tên món và chiều cao."
+  ]
+}

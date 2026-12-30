@@ -1,0 +1,47 @@
+[
+  {
+    "id": "be",
+    "ten": "Be",
+    "hex": "#c9aa98"
+  },
+  {
+    "id": "kem",
+    "ten": "Kem",
+    "hex": "#e6decf"
+  },
+  {
+    "id": "trang-da",
+    "ten": "Trắng vân đá",
+    "hex": "#dcd9d2"
+  },
+  {
+    "id": "xam-da",
+    "ten": "Xám đá",
+    "hex": "#8d908d"
+  },
+  {
+    "id": "nau-dat",
+    "ten": "Nâu đất",
+    "hex": "#7d5845"
+  },
+  {
+    "id": "reu",
+    "ten": "Xanh rêu",
+    "hex": "#69704f"
+  },
+  {
+    "id": "cam-dat",
+    "ten": "Cam đất",
+    "hex": "#b5684c"
+  },
+  {
+    "id": "dong",
+    "ten": "Ánh đồng",
+    "hex": "#a5553a"
+  },
+  {
+    "id": "den",
+    "ten": "Đen",
+    "hex": "#2f2e30"
+  }
+]
