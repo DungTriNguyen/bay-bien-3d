@@ -1,4 +1,4 @@
-# BÀY BIỆN: KẾ HOẠCH WEB (v0.3)
+# BÀY BIỆN: KẾ HOẠCH WEB (v0.4)
 
 > Cập nhật: 29/12/2026. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
 >
@@ -53,8 +53,8 @@ Mẫu đều là CC0, CC BY hoặc CC BY-SA. Số đo và giá là số tạm �
 
 - **In thử trước tiên: P4-04, chậu sáu cạnh liền đĩa.** Thử được nước, tách nền và chiều cao có cây trong một lần.
 - Giấy phép và số phiên bản lấy từ trang mẫu trên Printables, xem ngày 29/12/2026. Lưu ảnh chụp trang mẫu trước khi in để bán.
-- **Phải kiểm trước khi bán:** nguồn gốc mẫu P4-06 và P4-12, xem tác giả có tự vẽ hay không.
-- **Đồng hồ P4-10 chưa có kết luận hợp quy.** Nó chạy một viên pin AA. [QCVN 4:2009/BKHCN](https://tcvn.gov.vn/wp-content/uploads/2017/12/QCVN-4-2009-BKHCN.pdf) chỉ tính thiết bị nối điện từ 50 V trở lên, và danh mục 13 loại không có đồng hồ. Chưa tra các quy chuẩn khác và bản sửa đổi. Bản xem thử vẫn bày nó, nhưng bỏ nhãn mẫu mà chưa ghi kết luận vào `dien.ketLuan` thì web không build được.
+- Mẫu P4-06 và P4-12 đều ghi là tác giả tự vẽ, xem ngày 30/12/2026. Với P4-06 có người báo tệp bị lỗi khi cắt lớp bằng PrusaSlicer, phải mở tệp kiểm trước khi in.
+- **Đồng hồ P4-10 không phải hợp quy**, theo cách đọc của Claude, chưa hỏi luật sư. [Thông tư 36/2026/TT-BKHCN](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/36-bkhcn.signed.pdf) có hiệu lực từ 01/07/2026. Hai mục về thiết bị điện (mục 4 và mục 9) loại thiết bị chỉ chạy pin, và cả danh mục không có đồng hồ. Chỉ đúng khi dùng máy kim thường, không thu phát sóng.
 - Bản xem thử dùng ảnh của tác giả, có nhãn "Ảnh tác giả". Bốn món P4-03, P4-05, P4-08, P4-12 dùng hình dựng từ mẫu, có nhãn "Hình xem thử". Mở bán thì thay hết bằng ảnh shop tự chụp.
 - **Chưa bán:** đèn, thú nhỏ, món có khớp cử động.
 - Trang Noel và Tết 2028 lên từ tháng 10/2027.
@@ -118,8 +118,9 @@ Màn đầu trên điện thoại phải thấy đủ cái kệ, khay món, tổ
 | PR | Nội dung | Chờ |
 |---|---|---|
 | 1. Bản đầu | Nhận diện, sáng tối, 12 món mẫu, 6 kệ bày sẵn, cái kệ kéo thả, `/xem-ke`, lời nhắn cả kệ, "Bày thử lên kệ", thước đo kệ nhà bạn, chính sách nháp, hai ngôn ngữ | |
-| 2. Soát | Đo tốc độ trên địa chỉ xem thử, thử trên điện thoại thật, Safari và trình duyệt trong Zalo | Địa chỉ xem thử trên Cloudflare |
-| 3. Hàng thật | Ảnh shop chụp, số đo thật, giá thật | dung in và chụp |
+| 2. Soát trên máy | Tốc độ, giấy phép, hợp quy. Đang làm | |
+| 3. Hàng thật | In thử P4-04, thay ảnh, số đo, giá. Ổn thì làm 11 món còn lại | dung in và chụp |
+| 4. Soát trên mạng | Tốc độ thật, Safari, trình duyệt trong Zalo | dung đồng ý đưa bản xem thử lên |
 
 dung tự gộp từng PR. Chưa đưa lên tên miền thật và chưa mở cho Google khi còn dữ liệu mẫu.
 
@@ -141,6 +142,7 @@ Trang quản trị, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel,
 
 ## Nhật ký
 
+- **v0.4 (30/12/2026):** dung chưa muốn đưa web lên mạng, nên phần soát trên mạng lùi xuống sau in thử. Chốt nguồn gốc hai mẫu và kết luận hợp quy của đồng hồ.
 - **v0.3 (29/12/2026):** gộp ba PR đầu thành một bản đầu, vì tách ra thì PR nào cũng chỉ có nửa web. Đối chiếu giấy phép trên trang mẫu. Kệ "Góc cây" đổi tên thành "Bệ cửa sổ", địa chỉ giữ nguyên.
 - **v0.2 (29/12/2026):** dung giao tự quyết. Chốt 12 món, giá tạm, cách kéo trên điện thoại, repo công khai, thứ tự PR.
 - **v0.1 (29/12/2026):** bản đầu.
