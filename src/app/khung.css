@@ -141,9 +141,9 @@
     aspect-ratio: 1 / 1.04;
     background: var(--tuong);
     box-shadow:
-      inset 0 30px 34px -22px rgba(30, 8, 20, 0.5),
-      inset 16px 0 26px -18px rgba(30, 8, 20, 0.36),
-      inset -16px 0 26px -18px rgba(30, 8, 20, 0.36);
+      inset 0 30px 34px -22px rgba(var(--do-bong-mon), 0.5),
+      inset 16px 0 26px -18px rgba(var(--do-bong-mon), 0.36),
+      inset -16px 0 26px -18px rgba(var(--do-bong-mon), 0.36);
   }
   .o-tu-trong::after {
     position: absolute;
@@ -151,7 +151,7 @@
     bottom: 0;
     left: 0;
     height: 9%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.24));
+    background: linear-gradient(180deg, rgba(var(--do-nang), 0.03), rgba(var(--do-nang), 0.24));
     content: "";
   }
   .o-tu-trong img:not(.o-tu-anh) {
@@ -288,7 +288,7 @@
   .mon-dung-mep span {
     padding: 7px 20px;
     background: var(--tren-dam);
-    box-shadow: 0 2px 0 rgba(30, 8, 20, 0.25);
+    box-shadow: 0 2px 0 rgba(var(--do-bong-mon), 0.25);
     color: var(--dam);
     font: 700 clamp(1.1rem, 1.7vw, 1.5rem) / 1.2 var(--f-d);
     text-transform: uppercase;
