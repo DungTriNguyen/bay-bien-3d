@@ -69,7 +69,6 @@
         "tang": 1
       }
     ],
-    "trangChu": true,
     "macDinh": true,
     "thuTu": 1,
     "seo": {
@@ -134,7 +133,7 @@
       }
     ],
     "trangChu": true,
-    "thuTu": 2,
+    "thuTu": 6,
     "seo": {
       "tieuDe": "Đồ decor phòng khách: kệ 5 món, cách bày",
       "moTa": "Đồ decor phòng khách cho tủ thấp, bàn trà, kệ treo: 5 món in 3D màu kem và nâu đất. Có khoảng cách, chiều cao và tổng tiền cả kệ."
@@ -197,7 +196,7 @@
       }
     ],
     "trangChu": true,
-    "thuTu": 3,
+    "thuTu": 4,
     "seo": {
       "tieuDe": "Trang trí kệ sách với 5 món nhỏ, có số đo",
       "moTa": "Trang trí kệ sách sao cho thoáng: chừa bao nhiêu chỗ trống, món cao bao nhiêu thì vừa ô, dùng sách làm bệ. Kèm kệ mẫu 5 món và tổng tiền."
@@ -259,7 +258,8 @@
         "tang": 1
       }
     ],
-    "thuTu": 4,
+    "trangChu": true,
+    "thuTu": 5,
     "seo": {
       "tieuDe": "Trang trí kệ tivi: 5 món, không che màn hình",
       "moTa": "Trang trí kệ tivi bằng 5 món in 3D: cách màn hình bao nhiêu cm, chia hai bên thế nào, che dây ra sao. Có số đo từng món và tổng tiền."
@@ -321,7 +321,8 @@
         "tang": 1
       }
     ],
-    "thuTu": 5,
+    "trangChu": true,
+    "thuTu": 3,
     "seo": {
       "tieuDe": "Đồ decor phòng ngủ: 5 món cho đầu giường",
       "moTa": "Đồ decor phòng ngủ màu kem và nâu đất: đồng hồ, lọ hoa khô, chậu sen đá, ống cọ. Cách đặt trên tủ đầu giường 40 cm và bàn trang điểm."
@@ -383,7 +384,8 @@
         "tang": 1
       }
     ],
-    "thuTu": 6,
+    "trangChu": true,
+    "thuTu": 2,
     "seo": {
       "tieuDe": "Góc chậu cây mini trong nhà, cách bày 5 món",
       "moTa": "Bày chậu cây mini và chậu sen đá thành một góc gọn: cách cửa sổ bao xa, chậu nào đứng trước, tưới sao cho không ướt kệ. Kèm tổng tiền."

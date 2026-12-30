@@ -307,9 +307,7 @@ export function KeTuXep({ mon, macDinh, chu, soMon, neo, giu }: Props) {
       chu={chu.the}
       vao={chon!.vao}
       ben={manRong ? benMon(cho.get(dangChon.id)!, dangChon.tang) : undefined}
-      doiMau={(mau) =>
-        kho.sua((k) => suaMon(k, dangChon.id, { mau }), { theoMon: true, bao: baoChat })
-      }
+      doiMau={(mau) => kho.sua((k) => suaMon(k, dangChon.id, { mau }), { theoMon: true, bao: baoChat })}
       doiKhac={(khac, dau) => kho.sua((k) => suaMon(k, dangChon.id, { khac }), { theoMon: true, nho: dau })}
       nhich={(b) => nhich(dangChon.id, b)}
       doiTang={() => doiTang(dangChon.id, dangChon.tang ? 0 : 1)}
@@ -321,126 +319,140 @@ export function KeTuXep({ mon, macDinh, chu, soMon, neo, giu }: Props) {
 
   return (
     <>
-    <section
-      ref={khu}
-      className="ke-khu ke-dau"
-      data-tuong={ke.tuong}
-      data-mo-the={dangChon ? "" : undefined}
-      tabIndex={-1}
-      aria-label={c.khuKe}
-      suppressHydrationWarning
-      onPointerDown={(e) => {
-        if (chon && !(e.target as Element).closest("[data-id], .the-ke, .ke-bao")) dong();
-      }}
-    >
-      {giu}
-      <a href="#sau-ke" className="nut-ke nut-ke-chinh ke-bo-qua">
-        {c.boQua}
-      </a>
-      <KhungKe
-        ref={khung}
-        chu={<ChuKeTo cap="h1" dong={[c.dong1, ke.ten ? dien(c.dong2Ten, { ten: ke.ten }) : c.dong2]} />}
+      <section
+        ref={khu}
+        className="ke-khu ke-dau"
+        data-tuong={ke.tuong}
+        data-mo-the={dangChon ? "" : undefined}
+        tabIndex={-1}
+        aria-label={c.khuKe}
+        suppressHydrationWarning
+        onPointerDown={(e) => {
+          if (chon && !(e.target as Element).closest("[data-id], .the-ke, .ke-bao")) dong();
+        }}
       >
-        <p id="ke-huong-dan" className="sr-only">
-          {c.huongDan}
-        </p>
-        <ul className="ke-ds" aria-describedby="ke-huong-dan" aria-label={c.khuKe} onKeyDown={phim}>
-          {ke.mon.map((m) => {
-            const ban = banCua(m);
-            const v = viTri(ke, m.id)!;
-            const o = cho.get(m.id)!;
-            const gia = hienGia(ban, nn);
-            // Trước khi mã chạy thì đây là link thật tới trang món. Chạy rồi thì bỏ href, thành nút, để giữ lâu
-            // trên điện thoại không bật menu của link.
-            const nut = may
-              ? { href: duongTheo(nn, `/mon/${ban.slug}`), "aria-label": `${ban.ten}, ${gia}` }
-              : {
-                  role: "button",
-                  tabIndex: 0,
-                  "aria-expanded": dangChon?.id === m.id,
-                  "aria-label": dien(c.monTa, { ten: ban.ten, gia, tang: c.tang[v.tang]!, thu: v.thu, trong: v.trong }),
-                };
-            return (
-              <li key={`${dot}-${m.id}`} className="mon-ke" data-tang={m.tang} style={kieuMon(o)}>
-                <a className="mon-ke-than" data-id={m.id} data-chon={dangChon?.id === m.id || undefined} {...nut}>
-                  <AnhKe mau={ban.mau.find((x) => x.id === m.mau)!} sizes={coAnh(o)} />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        {trong && (
-          <div className="ke-trong">
-            <p>{c.trong}</p>
-            <a href={neo.sanh} className="nut-ke">
-              {c.layKe}
-            </a>
-          </div>
-        )}
-        {manRong && the}
-        <ThongBao bao={tt.bao} chu={c} hoanTac={hoanTac} tat={tatBao} />
-      </KhungKe>
-
-      <div className="ke-bang">
-        <p className="ke-ghi">
-          <span>{c.ghiChu}</span> <span className="ke-ghi-them">{c.ghiChuCm} </span>
-          <a href={neo.thuoc} className="ke-ghi-them">
-            {c.dungTiLe}
-          </a>
-          <span className="ke-goi-y" data-may="chuot">
-            {c.goiYChuot}
-          </span>
-        </p>
-        {!manRong && the}
-        {(manRong || !dangChon) && (
-          <Khay ref={khay} mon={mon} ke={ke} chu={c} soMon={soMon} them={(m) => them({ ma: m.ma, mau: m.mau[0]!.id })} />
-        )}
-        <div ref={hangTong} className="ke-tong" hidden={!manRong && Boolean(dangChon)}>
-          <p>
-            {trong ? (
-              <b>{c.chuaCo}</b>
-            ) : (
-              <>
-                {dem}, <b>{tien}</b>
-                <small>{c.chuaPhi}</small>
-              </>
-            )}
+        {giu}
+        <a href="#sau-ke" className="nut-ke nut-ke-chinh ke-bo-qua">
+          {c.boQua}
+        </a>
+        <KhungKe
+          ref={khung}
+          chu={<ChuKeTo cap="h1" dong={[c.dong1, ke.ten ? dien(c.dong2Ten, { ten: ke.ten }) : c.dong2]} />}
+        >
+          <p id="ke-huong-dan" className="sr-only">
+            {c.huongDan}
           </p>
-          <button type="button" className="nut-ke nut-ke-chinh" onClick={nhanShop}>
-            {trong ? c.hoiShop : c.nhanCaKe}
-          </button>
+          <ul className="ke-ds" aria-describedby="ke-huong-dan" aria-label={c.khuKe} onKeyDown={phim}>
+            {ke.mon.map((m) => {
+              const ban = banCua(m);
+              const v = viTri(ke, m.id)!;
+              const o = cho.get(m.id)!;
+              const gia = hienGia(ban, nn);
+              // Trước khi mã chạy thì đây là link thật tới trang món. Chạy rồi thì bỏ href, thành nút, để giữ lâu
+              // trên điện thoại không bật menu của link.
+              const nut = may
+                ? { href: duongTheo(nn, `/mon/${ban.slug}`), "aria-label": `${ban.ten}, ${gia}` }
+                : {
+                    role: "button",
+                    tabIndex: 0,
+                    "aria-expanded": dangChon?.id === m.id,
+                    "aria-label": dien(c.monTa, {
+                      ten: ban.ten,
+                      gia,
+                      tang: c.tang[v.tang]!,
+                      thu: v.thu,
+                      trong: v.trong,
+                    }),
+                  };
+              return (
+                <li key={`${dot}-${m.id}`} className="mon-ke" data-tang={m.tang} style={kieuMon(o)}>
+                  <a className="mon-ke-than" data-id={m.id} data-chon={dangChon?.id === m.id || undefined} {...nut}>
+                    <AnhKe mau={ban.mau.find((x) => x.id === m.mau)!} sizes={coAnh(o)} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          {trong && (
+            <div className="ke-trong">
+              <p>{c.trong}</p>
+              <a href={neo.sanh} className="nut-ke">
+                {c.layKe}
+              </a>
+            </div>
+          )}
+          {manRong && the}
+          <ThongBao bao={tt.bao} chu={c} hoanTac={hoanTac} tat={tatBao} />
+        </KhungKe>
+
+        <div className="ke-bang">
+          <p className="ke-ghi">
+            <span>{c.ghiChu}</span> <span className="ke-ghi-them">{c.ghiChuCm} </span>
+            <a href={neo.thuoc} className="ke-ghi-them">
+              {c.dungTiLe}
+            </a>
+            <span className="ke-goi-y" data-may="chuot">
+              {c.goiYChuot}
+            </span>
+          </p>
+          {!manRong && the}
+          {(manRong || !dangChon) && (
+            <Khay
+              ref={khay}
+              mon={mon}
+              ke={ke}
+              chu={c}
+              soMon={soMon}
+              them={(m) => them({ ma: m.ma, mau: m.mau[0]!.id })}
+            />
+          )}
+          <div ref={hangTong} className="ke-tong" hidden={!manRong && Boolean(dangChon)}>
+            <p>
+              {trong ? (
+                <b>{c.chuaCo}</b>
+              ) : (
+                <>
+                  {dem}, <b>{tien}</b>
+                  <small>{c.chuaPhi}</small>
+                </>
+              )}
+            </p>
+            <button type="button" className="nut-ke nut-ke-chinh" onClick={nhanShop}>
+              {trong ? c.hoiShop : c.nhanCaKe}
+            </button>
+          </div>
+          <BangDuoi
+            ke={ke}
+            chu={c}
+            coTruoc={Boolean(tt.truoc)}
+            chanLuu={tt.chanLuu}
+            nutHoanTac={nutHoanTac}
+            doiTuong={(tuong) => kho.sua((k) => ({ ...k, tuong }), { nho: false })}
+            doiTen={(ten) => kho.sua((k) => (k.ten === ten ? k : { ...k, ten }), { nho: false })}
+            danDeu={() => kho.sua((k) => K.danDeu(k, tu, khungTinh), { bao: () => ({ chu: c.daDan }) })}
+            don={() => {
+              datChon(null);
+              kho.sua((k) => ({ ...k, mon: [] }), {
+                bao: (truoc) => ({ chu: dien(c.daDon, { so: truoc.mon.length }), hoanTac: true }),
+              });
+            }}
+            hoanTac={hoanTac}
+            bao={(cau) => kho.bao(cau)}
+          />
+          <p className="ke-nho ke-truoc">{c.truocKhiNhan}</p>
+          <p className="ke-goi-y" data-may="cham">
+            {c.goiYCham}
+          </p>
+          <p className="ke-nho ke-ghi-duoi">
+            {c.ghiChuCm} <a href={neo.thuoc}>{c.dungTiLe}</a>
+          </p>
+          {tt.ngungBan > 0 && <p className="ke-nho">{dien(c.ngungBan, { so: tt.ngungBan })}</p>}
         </div>
-        <BangDuoi
-          ke={ke}
-          chu={c}
-          coTruoc={Boolean(tt.truoc)}
-          chanLuu={tt.chanLuu}
-          nutHoanTac={nutHoanTac}
-          doiTuong={(tuong) => kho.sua((k) => ({ ...k, tuong }), { nho: false })}
-          doiTen={(ten) => kho.sua((k) => (k.ten === ten ? k : { ...k, ten }), { nho: false })}
-          danDeu={() => kho.sua((k) => K.danDeu(k, tu, khungTinh), { bao: () => ({ chu: c.daDan }) })}
-          don={() => {
-            datChon(null);
-            kho.sua((k) => ({ ...k, mon: [] }), {
-              bao: (truoc) => ({ chu: dien(c.daDon, { so: truoc.mon.length }), hoanTac: true }),
-            });
-          }}
-          hoanTac={hoanTac}
-          bao={(cau) => kho.bao(cau)}
-        />
-        <p className="ke-goi-y" data-may="cham">
-          {c.goiYCham}
+        <p className="sr-only" role="status">
+          {noi}
         </p>
-        <p className="ke-nho ke-ghi-duoi">
-          {c.ghiChuCm} <a href={neo.thuoc}>{c.dungTiLe}</a>
-        </p>
-        {tt.ngungBan > 0 && <p className="ke-nho">{dien(c.ngungBan, { so: tt.ngungBan })}</p>}
-      </div>
-      <p className="sr-only" role="status">
-        {noi}
-      </p>
-      <div id="sau-ke" tabIndex={-1} />
-    </section>
+        <div id="sau-ke" tabIndex={-1} />
+      </section>
       <div className="thanh-day" data-hien={hienThanh} inert={!hienThanh}>
         {trong ? (
           <LienKet href="/mon" className="nut nut-vien flex-1">

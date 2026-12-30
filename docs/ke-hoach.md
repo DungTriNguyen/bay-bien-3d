@@ -1,6 +1,6 @@
-# BÀY BIỆN: KẾ HOẠCH WEB (v0.4)
+# BÀY BIỆN: KẾ HOẠCH WEB (v0.5)
 
-> Cập nhật: 29/12/2026. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
+> Cập nhật: 30/12/2026. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
 >
 > ❓ chỉ dung trả lời được. 🧪 số tạm, phải thay trước khi bán.
 >
@@ -10,7 +10,7 @@
 
 - **Làm gì:** web trưng bày đồ in 3D để bày kệ, bày bàn. Khách tự xếp món lên một cái kệ, đổi màu tường, rồi nhắn shop đặt cả kệ. Không giỏ hàng, không thanh toán.
 - **Repo:** https://github.com/DungTriNguyen/bay-bien-3d, công khai. Thư mục trên máy: `D:\bay-bien-3d`.
-- **Cách làm:** lấy khung web Khắc, thay nhận diện, viết mới phần cái kệ và trang chủ.
+- **Cách làm:** phần kỹ thuật (SEO, hai ngôn ngữ, luật giá, bài thử) chép từ web Khắc. **Phần nhìn thấy theo bộ nhận diện Bày Biện, không theo Khắc**, kể cả đầu trang.
 - **Mở web:** sau Khắc, khi đủ 12 món thật có ảnh. Mốc tạm là cuối tháng 4/2027.
 
 ## 2. Đã chốt
@@ -28,7 +28,8 @@
 | Xóa hết | "Dọn trống" chạy ngay, có "Hoàn tác" | Nhanh hơn hỏi lại |
 | Mở link kệ của người khác | Chỉ xem. Bấm "Sửa kệ này" mới chép sang, và hoàn tác được | Không làm mất kệ của người nhận |
 | Màu tường | Không đổi theo sáng tối | Hai người mở cùng link phải thấy cùng cái kệ |
-| Màu hồng | Chỉ ở tường của kệ. Nền trang là kem hồng, ô món một màu trung tính | Tránh nhìn như shop đồ chơi |
+| Hình dáng web | Bốn web của shop phải nhìn khác nhau ngay từ đầu trang. Mỗi web theo bộ nhận diện của nó | dung yêu cầu ngày 30/12/2026 |
+| Màu tường | Sáu màu chỉ làm tường phía sau món: kệ, ô tủ, mảng trang chủ. Chữ, nút, nền trang giữ mận, son, kem hồng | Đây là nét riêng của bộ nhận diện |
 | Nhật ký máy chủ | Không ghi địa chỉ trang khách mở | Link kệ có tên khách |
 | Mã món, id màu, id tường | Không bao giờ dùng lại mã cũ cho món khác | Link khách đã gửi phải còn đúng |
 
@@ -142,6 +143,7 @@ Trang quản trị, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel,
 
 ## Nhật ký
 
+- **v0.5 (30/12/2026):** dung thấy web khác bộ nhận diện và giống web Khắc. Làm lại đầu trang, trang chủ, danh sách món, đầu trang món và chân trang theo bộ nhận diện. Đưa lại các mảng màu, ô tủ nhiều màu, vệt nắng và mảng đỏ mà bản đầu đã bỏ. Ba kệ bày sẵn ở trang chủ thành năm trên máy tính, không lặp cái kệ đầu trang.
 - **v0.4 (30/12/2026):** dung chưa muốn đưa web lên mạng, nên phần soát trên mạng lùi xuống sau in thử. Chốt nguồn gốc hai mẫu và kết luận hợp quy của đồng hồ.
 - **v0.3 (29/12/2026):** gộp ba PR đầu thành một bản đầu, vì tách ra thì PR nào cũng chỉ có nửa web. Đối chiếu giấy phép trên trang mẫu. Kệ "Góc cây" đổi tên thành "Bệ cửa sổ", địa chỉ giữ nguyên.
 - **v0.2 (29/12/2026):** dung giao tự quyết. Chốt 12 món, giá tạm, cách kéo trên điện thoại, repo công khai, thứ tự PR.

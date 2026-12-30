@@ -15,8 +15,14 @@
   --dam: #3a1026;
   --tren-dam: #fbe9ea;
   --vien-focus: #3a1026;
+  /* Nét kệ dưới logo, trùng màu nét trong tệp logo để kéo dài ra thành một nét liền. */
+  --net-ke: #3a1026;
+  --net-ke-toi: #f4c6cf;
   --man: rgba(40, 10, 26, 0.6);
   --do-bong: 58, 16, 38;
+  /* Bóng và nắng trên tường, không đổi theo sáng tối vì tường không đổi. */
+  --do-bong-mon: 30, 8, 20;
+  --do-nang: 255, 255, 255;
 }
 
 [data-giao-dien="toi"] {
@@ -30,6 +36,7 @@
   --nhan: #ff8f7d;
   --dam: #3a1026;
   --vien-focus: #f4c6cf;
+  --net-ke: var(--net-ke-toi);
   --man: rgba(10, 2, 6, 0.72);
   --do-bong: 10, 2, 6;
 }

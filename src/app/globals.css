@@ -1,5 +1,6 @@
 @import "tailwindcss" source("../");
 @import "../../brand/mau.css";
+@import "./khung.css";
 @import "./ke.css";
 
 /* Màu, phông lấy từ brand/. Lớp dưới đây chỉ gom những gì dùng lại nhiều nơi, còn lại viết bằng lớp Tailwind. */
@@ -28,10 +29,17 @@
 
 @layer base {
   :root {
-    --le: clamp(20px, 5vw, 80px);
-    --cao-dau: 56px;
+    --co-logo: 42px;
+    --le: clamp(18px, 4vw, 64px);
+    --cao-dau: 58px;
     color-scheme: light;
     scroll-padding-top: calc(var(--cao-dau) + 16px);
+  }
+  @media (width >= 64rem) {
+    :root {
+      --co-logo: 48px;
+      --cao-dau: 68px;
+    }
   }
   [data-giao-dien="toi"],
   [data-mau="dam"] {
@@ -57,13 +65,11 @@
     line-height: 1.12;
     text-wrap: balance;
   }
-  h1 {
-    font-size: clamp(2.4rem, 5.2vw, 4.25rem);
-    letter-spacing: -0.012em;
-  }
+  h1,
   h2 {
-    font-size: clamp(2.1rem, 4.6vw, 4rem);
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
     letter-spacing: -0.012em;
+    text-transform: uppercase;
   }
   h3 {
     font-size: 1.5rem;
@@ -126,7 +132,7 @@
     gap: 10px;
     padding: 12px 22px;
     border: 1.5px solid transparent;
-    border-radius: 2px;
+    border-radius: 6px;
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
@@ -161,22 +167,24 @@
     place-items: center;
   }
   .nut-loc {
-    min-height: 48px;
+    min-height: 46px;
     flex: none;
-    border-bottom: 2px solid transparent;
-    color: var(--phu);
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--vien) 62%, var(--nen));
+    font-weight: 700;
     white-space: nowrap;
   }
   .nut-loc[aria-pressed="true"] {
-    border-color: var(--nhan);
-    color: var(--chu);
+    background: var(--chu);
+    color: var(--nen);
   }
   .o-nhap {
     width: 100%;
     min-height: 48px;
     padding: 11px 14px;
     border: 1.5px solid var(--vien-dam);
-    border-radius: 2px;
+    border-radius: 6px;
     background: var(--o);
     font-size: 1rem;
     font-weight: 400;
@@ -199,7 +207,7 @@
     gap: 0 8px;
     padding: 8px 12px;
     border: 1.5px solid var(--vien-dam);
-    border-radius: 2px;
+    border-radius: 6px;
     line-height: 1.3;
   }
   .o-chon input,
@@ -240,12 +248,6 @@
     outline: 2px solid var(--chu);
     outline-offset: 3px;
   }
-  /* thẻ món */
-  .the-mon {
-    display: grid;
-    align-content: start;
-    gap: 12px;
-  }
   .the-anh {
     position: relative;
     display: block;
@@ -258,37 +260,17 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chu) 11%, transparent);
     content: "";
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .the-anh img {
-      transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .the-mon:hover .the-anh img {
-      scale: 1.035;
-    }
-  }
   .nhan-anh {
     position: absolute;
     right: 8px;
     bottom: 8px;
     z-index: 1;
     padding: 2px 8px;
-    border-radius: 2px;
+    border-radius: 6px;
     background: color-mix(in srgb, var(--dam) 82%, transparent);
     color: var(--tren-dam);
     font: 500 0.8125rem/1.5 var(--f-b);
   }
-  .luoi-mon {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 34px 14px;
-  }
-  @media (width >= 64rem) {
-    .luoi-mon {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 52px clamp(16px, 2.2vw, 32px);
-    }
-  }
-
   /* chữ dài, số liệu, câu hỏi */
   .so-lieu div {
     display: grid;
@@ -419,7 +401,7 @@
     .hop {
       max-height: calc(100dvh - 24px);
       margin: auto;
-      border-radius: 3px;
+      border-radius: 10px;
     }
   }
   .hop::backdrop {
@@ -438,7 +420,7 @@
     gap: 8px;
     padding: 8px;
     border: 1.5px solid var(--vien-dam);
-    border-radius: 2px;
+    border-radius: 6px;
     font-size: 0.9rem;
     font-weight: 600;
   }
@@ -475,7 +457,7 @@
     }
   }
 
-  /* trang món: điện thoại xếp theo thứ tự ảnh, tên và giá, khung thử, ô gõ */
+  /* trang món: điện thoại xếp theo thứ tự món trên kệ, tên và giá, phần chọn, ảnh chụp, lời tả */
   .khung-mon {
     display: flex;
     flex-direction: column;
@@ -485,8 +467,25 @@
   .khung-mon-tin {
     display: contents;
   }
-  .khung-mon-anh {
+  .mon-dung {
     order: 1;
+  }
+  .khung-mon-dau {
+    order: 2;
+  }
+  .khung-mon-chon {
+    display: grid;
+    order: 3;
+    gap: 22px;
+  }
+  .khung-mon-anh {
+    order: 4;
+  }
+  .khung-mon-anh[data-dau] {
+    order: 1;
+  }
+  .khung-mon-than {
+    order: 5;
   }
   .bo-anh {
     display: flex;
@@ -510,67 +509,37 @@
   .bo-anh[data-so="1"] > * {
     width: 100%;
   }
-  .khung-mon-dau {
-    order: 2;
-  }
-  .khung-mon-thu {
-    order: 3;
-  }
-  .khung-mon-chon {
-    display: grid;
-    order: 4;
-    gap: 22px;
-  }
-  .khung-mon-than {
-    order: 5;
-  }
   @media (width >= 64rem) {
     .khung-mon {
       display: grid;
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: start;
-      gap: 0 clamp(28px, 5vw, 88px);
+      gap: 0 clamp(28px, 4.6vw, 76px);
     }
     .khung-mon-hinh {
-      position: sticky;
-      top: calc(var(--cao-dau) + 16px);
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
     .khung-mon-tin {
       display: grid;
       gap: 26px;
     }
-    /* Ảnh đầu, khung thử, rồi mới tới các ảnh sau, để lúc gõ tên vẫn thấy khung thử */
-    .khung-mon-hinh:has(.bo-anh > :nth-child(2)) {
-      position: static;
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .khung-mon-anh:has(.bo-anh),
     .bo-anh {
-      display: contents;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 0;
+      padding: 0;
     }
-    .bo-anh > *,
-    .bo-anh[data-so="1"] > * {
+    .bo-anh > * {
       width: auto;
-      order: 3;
     }
-    .bo-anh > :first-child,
-    .bo-anh[data-so="2"] > :nth-child(2),
-    .khung-mon-thu {
+    .bo-anh > :first-child:nth-last-child(odd) {
       grid-column: 1 / -1;
-    }
-    .bo-anh > :first-child {
-      aspect-ratio: auto;
-      height: min(46vh, 520px);
-      order: 1;
-    }
-    .khung-mon-thu {
-      order: 2;
     }
     .khung-mon-chon {
       padding-block: 24px;
-      border-block: 1px solid var(--vien);
+      border-block: 2px solid var(--chu);
     }
   }
 }

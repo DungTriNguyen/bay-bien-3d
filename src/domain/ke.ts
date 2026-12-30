@@ -20,6 +20,10 @@ export type Tuong = (typeof TUONG)[number];
 export type Tang = 0 | 1;
 export const TANG = [0, 1] as const;
 
+/** Ô của món trong tủ sơn màu tường nào. Theo mã món nên ở trang nào cũng một màu, thêm món không phải chọn. */
+export const tuongCuaMon = (ma: string): Tuong =>
+  TUONG[(Number(/\d+$/.exec(ma)?.[0] ?? 1) + TUONG.length - 1) % TUONG.length]!;
+
 /** id chỉ để giao diện nhận ra món khi kéo, không ghi vào link và không tính vào mã. */
 export type MonKe = { id: number; ma: string; mau: string; tang: Tang; x: number; khac: string };
 /** mon luôn xếp theo tầng, trong tầng từ trái qua phải. Thứ tự này là thứ tự trong lời nhắn và trong mã. */
@@ -60,7 +64,7 @@ export const vungTang = (k: Khung, tang: Tang): readonly [number, number] => {
 
 /** Món nhỏ vẽ to lên, món cao thấp xuống cho cân mắt, vì vậy phải ghi "Hình xem thử". */
 export const caoHien = (caoMm: number): number => Math.min((caoMm / 10) ** 0.72, 13.2);
-const donVi = (k: Khung) => k.cao * (k.hep ? 0.0206 : 0.0315 * Math.min(1, k.rong / 1280));
+const donVi = (k: Khung) => k.cao * (k.hep ? 0.025 : 0.041 * Math.min(1, k.rong / 1280));
 
 type Co = { rong: number; cao: number };
 function coMon(m: Pick<MonKe, "ma" | "mau">, tu: TuKe, k: Khung): Co {
@@ -72,7 +76,7 @@ function coMon(m: Pick<MonKe, "ma" | "mau">, tu: TuKe, k: Khung): Co {
 
 const KHE = 6;
 /** Chật thì thu nhỏ cả kệ tới mức này, vẫn chật mới cho món đứng chồng mép. */
-export const THU_NHO = 0.62;
+export const THU_NHO = 0.48;
 
 export type MonVe = { id: number; tang: Tang; giua: number; rong: number; cao: number };
 export type HinhKe = { tiLe: number; mon: MonVe[] };

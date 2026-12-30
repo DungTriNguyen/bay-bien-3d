@@ -280,3 +280,13 @@ describe("thêm, dồn, bỏ món", () => {
     expect(K.nhich(ke, 99, 20, tu, DT360)).toBe(ke);
   });
 });
+
+describe("màu ô tủ", () => {
+  it("theo mã món, đi hết sáu màu rồi lặp lại", () => {
+    const ma = (i: number) => `P4-${String(i).padStart(2, "0")}`;
+    const sau = Array.from({ length: 6 }, (_, i) => K.tuongCuaMon(ma(i + 1)));
+    expect(new Set(sau).size).toBe(6);
+    expect(K.tuongCuaMon(ma(7))).toBe(sau[0]);
+    expect(K.tuongCuaMon(ma(100))).toBe(sau[3]);
+  });
+});

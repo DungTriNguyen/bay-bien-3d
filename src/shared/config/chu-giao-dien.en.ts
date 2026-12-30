@@ -37,6 +37,7 @@ export const chuEn: Chu = {
   mon: {
     dsTieuDe: "3D printed decor for your shelf",
     dsTa: "Every item shows its price, size and available colours. Buy a single piece, or fill a shelf on the home page and message us once.",
+    hinhTrongTu: "Preview images, sized to be easy to see. Photos and full measurements are on each item page.",
     loc: "Filter by group",
     xep: "Sort",
     xepTheo: { goiY: "Our picks", re: "Lowest price first", nhanh: "Fastest first" },
@@ -144,8 +145,8 @@ export const chuEn: Chu = {
     gioiThieu:
       "3D printed pieces for shelves and desks. Fill a shelf, then message us to order all of it, or buy one piece. Delivered across Vietnam.",
     mon: "Items",
-    dip: "Groups",
     datHang: "Ordering",
+    chinhSach: "Policies",
     nhan: "Message us",
   },
 };

@@ -74,11 +74,7 @@ export function ThuocDo({ mon, chu }: { mon: MonTu[]; chu: ChuKe["thuoc"] }) {
         <p role="status" className="max-w-[62ch]">
           {dien(chu.vua, { so: dai, dem: ds.length, ds: ten })}
         </p>
-        <button
-          type="button"
-          className="nut nut-vien"
-          onClick={() => moNhanTin(dien(chu.tin, { so: dai, ds: ten }))}
-        >
+        <button type="button" className="nut nut-vien" onClick={() => moNhanTin(dien(chu.tin, { so: dai, ds: ten }))}>
           {chu.gui}
         </button>
       </div>

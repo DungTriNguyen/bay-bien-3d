@@ -1,10 +1,10 @@
 # Trải nghiệm và hình ảnh web Bày Biện
 
-> 29/12/2026. Bản đang làm theo. Chỗ nào khác `ke-hoach.md` thì theo `ke-hoach.md`. Tương phản tính bằng script theo WCAG 2.x. Chưa thử trên điện thoại thật.
+> 30/12/2026. Bản đang làm theo. Chỗ nào khác `ke-hoach.md` thì theo `ke-hoach.md`. Tương phản tính bằng script theo WCAG 2.x. Chưa thử trên điện thoại thật.
 
 ## Tóm tắt quyết định
 
-1. Trang chủ còn 7 phần. Ảnh thật lên ngay sau kệ bày sẵn. Màn đầu chỉ có ba việc: bấm thêm món, đổi tường, nhắn shop.
+1. Trang chủ có 8 phần, mỗi phần một mảng màu theo bộ nhận diện. Màn đầu chỉ có ba việc: bấm thêm món, đổi tường, nhắn shop.
 2. Trên điện thoại: vuốt dọc luôn cuộn trang, kéo ngang thì dời món, **giữ 200 ms** mới nhấc món sang tầng khác.
 3. Vị trí món lưu theo tỉ lệ của **vùng để món trong tầng**, không theo bề ngang cả kệ.
 4. Bấm vào món thì thẻ hiện **ở bảng dưới kệ** trên điện thoại, không đè lên kệ. Thẻ có nút dời và đổi tầng.
@@ -19,14 +19,19 @@
 | # | Phần | Khách thấy gì | Vì sao ở đây |
 |---|---|---|---|
 | 1 | **Cái kệ** | Chữ "Bày một góc cho riêng mình", hai tầng món, khay món, sáu màu tường, tổng tiền, "Nhắn shop cả kệ" | Là lý do khách ở lại |
-| 2 | **Kệ bày sẵn** | Ba kệ: bàn làm việc, phòng khách, kệ sách. Mỗi kệ ghi chỗ bày, số món, tổng tiền, "Bày thử" và link xem kệ | Trả lời "bày ở đâu, hết bao nhiêu" trước khi nói tới món lẻ |
-| 3 | **Ảnh thật** | Một ảnh lớn shop tự chụp, chấm để xem từng món. Cạnh đó là chính bộ ấy trên kệ của web | Hình xem thử chỉ đáng tin khi có ảnh thật đứng cạnh |
-| 4 | **Từng món** | 8 món trên máy tính, 6 trên điện thoại, có giá và số cm. Rồi "Xem cả 12 món" | Dành cho khách đã biết mình tìm món gì |
-| 5 | **Kệ nhà bạn dài bao nhiêu?** | Thước kéo, món vẽ đúng tỉ lệ | Bù cho kệ đầu trang đã chỉnh cỡ món |
-| 6 | **Cách đặt và khi nào nhận** | Bốn dòng đánh số: nhắn, duyệt hình, in, giao. Mỗi dòng có số ngày đã chốt | Trả lời "khi nào có" ở một chỗ |
-| 7 | **Hay được hỏi** | Bốn câu. Cuối phần có một dòng "Cần cỡ khác? Gửi số đo cho shop" | Gỡ ngại rồi mới mời nhắn. Làm riêng không cần một khối riêng |
+| 2 | **Kệ bày sẵn** | Năm kệ trên máy tính, ba trên điện thoại, mỗi kệ một mảng tường. Không lặp cái kệ mở sẵn ở đầu trang. Mỗi kệ ghi chỗ bày, số món, tổng tiền, "Bày thử" và link xem kệ | Trả lời "bày ở đâu, hết bao nhiêu" trước khi nói tới món lẻ |
+| 3 | **Ảnh thật** | Một ảnh lớn shop tự chụp, chấm để xem từng món. Cạnh đó là chính bộ ấy trên kệ của web. **Chưa có ảnh nên chưa làm** | Hình xem thử chỉ đáng tin khi có ảnh thật đứng cạnh |
+| 4 | **Tủ của shop** | Mảng mận, mỗi món một ô tủ sơn một màu tường. 8 món trên máy tính, 6 trên điện thoại, có giá và số cm. Rồi "Xem cả 12 món" | Dành cho khách đã biết mình tìm món gì |
+| 5 | **Một dáng, nhiều màu nhựa** | Mảng vàng bơ, một món bày đủ các màu đang có | Cho thấy đổi màu được, trước khi khách phải hỏi |
+| 6 | **Kệ nhà bạn dài bao nhiêu?** | Mảng xanh trời, thước kéo, món vẽ đúng tỉ lệ | Bù cho kệ đầu trang đã chỉnh cỡ món |
+| 7 | **Cách đặt và khi nào nhận** | Bốn bước đứng trên một mặt kệ: nhắn, duyệt hình, in, giao. Mỗi bước có số ngày đã chốt | Trả lời "khi nào có" ở một chỗ |
+| 8 | **Hay được hỏi** | Bốn câu, nút "Hỏi shop". Dưới đó là mảng son "Góc nhà bạn cần món khác?" | Gỡ ngại rồi mới mời nhắn |
 
-Chân trang giữ mảng mận và logo lớn.
+Chân trang giữ mảng mận và logo lớn tràn hai mép.
+
+### Đầu trang là một mặt kệ
+
+Nét ngang dưới logo kéo dài hết màn hình. Mục thực đơn và nút "Nhắn shop" đứng trên nét đó như món đứng trên kệ. Trang đang mở có một chấm son dưới nét. Không có hàng biểu tượng, không có dải thông báo khi không có dịp nào. Nút đổi sáng tối nằm ở chân trang và trong thực đơn. Trên điện thoại chỉ còn logo và chữ "Thực đơn", mở ra một trang mận kín màn hình.
 
 **Khi chưa đủ hàng:** có 8 đến 11 món thì phần 4 hiện 6 món. Dưới 8 món thì phần 2 đứng đầu trang, đúng như `ke-hoach.md`. Phần 3 chưa có ảnh shop tự chụp thì **ẩn**, không dùng ảnh mượn.
 
@@ -36,7 +41,7 @@ Phải thiết kế cho **390 × 664**, không chỉ 390 × 844. Thanh địa ch
 
 | Từ trên xuống | Cao khoảng |
 |---|---|
-| Đầu trang: logo, tìm, danh sách, thực đơn | 56 px |
+| Đầu trang: logo, thực đơn | 58 px |
 | Hai tầng chữ | 112 px |
 | Hai tầng món, kèm dòng "Hình xem thử…" nhỏ ở mép dưới | 330 px |
 | Khay món, thấy năm món và nửa món thứ sáu | 76 px |
@@ -50,13 +55,12 @@ Lý do: thêm món và nhắn shop là hai việc chính. Các việc chỉnh s�
 
 - Phần "Tên bé nằm giữa ngôi sao": món vướng quy định đồ chơi, và là chỗ giống shop trẻ em nhất.
 - Kệ "Đầu giường của bé", "Tết Đinh Mùi", "Hai người": năm kệ xếp dọc dài 2.151 px ở 390 px.
-- Khối đỏ "Góc nhà bạn cần món khác?": màu son chiếm cả màn hình thì nút chính hết nổi.
-- Hình con thú ở phần các bước: trang trí, không giúp hiểu cách đặt.
-- Ô tủ mỗi ô một màu nền: dùng một nền duy nhất, xem mục 4.
-- Hai vệt nắng giả trên tường: chúng không khớp bóng trong ảnh thật.
+- Hình con thú ở phần các bước: thay bằng món đang bán.
 - Hai bảng màu Rêu và Trời cho cả trang: đã có sáng, tối và sáu màu tường.
 
-Mục tiêu: trang chủ ở 390 px dài không quá 7.000 px. Web mẫu dài 9.857 px.
+Trang chủ ở 390 px dài khoảng 8.700 px. Web mẫu dài 9.857 px.
+
+**Đã đưa lại ngày 30/12/2026:** mảng đỏ, ô tủ nhiều màu, vệt nắng, món đứng ở phần các bước. Bản đầu bỏ bốn thứ này nên web mất nét riêng và nhìn giống web Khắc.
 
 ### Thanh đáy trên điện thoại
 
@@ -74,7 +78,7 @@ Trên máy tính, chữ chiếm khoảng nửa mỗi tầng: tầng trên chữ 
 
 - Vùng để món bị chặn hai đầu. Kéo hay bấm phím đều không đưa món vào chữ được.
 - Trên điện thoại, hai tầng chữ **không nhận món**. Web mẫu cho thả lên đó nên món che nút thực đơn.
-- Vẽ: đặt theo `x`, sau đó đẩy các món ra cho hết đè. Thiếu chỗ thì thu nhỏ đều cả kệ, thấp nhất 70%. Vẫn thiếu thì cho đè, mỗi món lộ ít nhất 60% bề ngang.
+- Vẽ: đặt theo `x`, sau đó đẩy các món ra cho hết đè. Thiếu chỗ thì thu nhỏ đều cả kệ, thấp nhất 48%. Vẫn thiếu thì cho đè, mỗi món lộ ít nhất 60% bề ngang.
 - Ước tính ở 390 px với món cỡ như web mẫu: 9 món một tầng, thu 70%, mỗi món đè khoảng 21%. Cần đo lại bằng món thật.
 - Thu nhỏ và đẩy ra chỉ để vẽ, không ghi ngược vào dữ liệu. Nhờ vậy mở ở điện thoại rồi mở lại ở máy tính không làm kệ bị lệch.
 
@@ -250,14 +254,14 @@ Số **đậm** là không đạt. Cách sửa:
 
 ## 4. Giữ màu hồng khỏi thành shop đồ chơi
 
-Nhìn web mẫu, cảm giác đồ chơi đến từ ba thứ: thú mắt to có mặt ở hầu hết các phần, mỗi ô một màu kẹo, và các mảng vàng, đỏ, xanh nối nhau. Màu hồng không phải thủ phạm chính.
+Nhìn web mẫu, cảm giác đồ chơi đến từ thú mắt to có mặt ở hầu hết các phần. Các mảng màu là nét riêng của bộ nhận diện, nên giữ.
 
 **Màu**
-1. Hồng chỉ nằm trên **tường của kệ** và bao bì. Không làm nền trang, nút, viền hay thẻ.
-2. Một màn hình có nhiều nhất hai mảng màu lớn. Bên dưới kệ chỉ có kem hồng và một mảng mận.
-3. Mọi ô món dùng một nền: sáng `#ffffff`, tối `#2c1320`. Màu để cho món nói.
-4. Màu tường chỉ xuất hiện khi có kệ: kệ đầu trang, ba kệ bày sẵn, `/ke`, `/xem-ke`. Khối thước đo dùng nền trang, không dùng xanh trời.
-5. Son chỉ cho nút chính và dấu logo, nhiều nhất một nút son trong một màn hình.
+1. Sáu màu tường, kể cả hồng, chỉ làm **tường phía sau món**: kệ, ô tủ, mảng trang chủ, và bao bì. Không làm nút, viền hay nền trang.
+2. Mảng màu nào cũng có mặt kệ và món đứng trên đó. Không tô mảng trống.
+3. Ô tủ lấy màu theo mã món (`tuongCuaMon`), nên một món ở trang nào cũng một màu.
+4. Màu tường không đổi theo sáng tối.
+5. Son cho nút chính, dấu logo, mép ô tủ và một mảng cuối trang chủ.
 
 **Chữ**
 6. Phudu 700 viết hoa chỉ cho H1, H2 và tên kệ. Nút, giá, tên món, nhãn dùng SN Pro.

@@ -31,7 +31,7 @@ Bảng nhận diện PDF, web mẫu và ảnh bao bì để ngoài repo.
 
 | Tên | Mã | Dùng cho |
 |---|---|---|
-| Hồng tường | `#f4c6cf` | Tường sau kệ, khách đổi được |
+| Hồng tường | `#f4c6cf` | Tường sau món, khách đổi được |
 | Mận | `#3a1026` | Chữ, chân trang |
 | Kem hồng | `#fdf4f2` | Nền trang |
 | Son | `#d9291c` | Dấu trên logo, nút chính |
@@ -39,6 +39,15 @@ Bảng nhận diện PDF, web mẫu và ảnh bao bì để ngoài repo.
 Hồng là màu tường mặc định, khách đổi được. Mận và son thì giữ nguyên, vì hai màu đó làm người ta nhận ra shop.
 
 Web có giao diện sáng và tối, cùng sáu màu tường: hồng, xanh trời, vàng bơ, xanh lá xám, xanh rêu, đỏ mận. Tất cả nằm trong `mau.css`. Màu tường giữ nguyên khi đổi sáng tối.
+
+Sáu màu tường cũng là màu của từng ô tủ đựng món và từng mảng trên trang chủ. Mảng nào cũng có mặt kệ và món đứng trên đó.
+
+## Bố cục web
+
+- Đầu trang là một mặt kệ: nét ngang dưới logo kéo hết màn hình, thực đơn và nút đứng trên nét.
+- Danh sách món là một cái tủ mận, mỗi món một ô sơn màu, mép ô có một nét son.
+- Chân trang có logo lớn, nét kệ chạy tràn hai mép.
+- Không lấy bố cục của web khác trong nhà. Đặt cạnh nhau phải nhận ra ngay đâu là Bày Biện.
 
 ## Chữ
 

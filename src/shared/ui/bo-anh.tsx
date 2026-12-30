@@ -4,8 +4,8 @@ import { chuTheo } from "@/shared/config/chu-theo";
 import { Anh } from "./anh";
 import { NhanAnh } from "./nhan-anh";
 
-/** Ảnh món: điện thoại vuốt ngang, máy tính thì ảnh đầu lớn, các ảnh sau xếp dưới. Không cần JavaScript. */
-export function BoAnh({ ds, nn }: { ds: AnhDayDu[]; nn: NgonNgu }) {
+/** Ảnh món: điện thoại vuốt ngang, máy tính xếp hai cột, số ảnh lẻ thì ảnh đầu chiếm cả hàng. Không cần JavaScript. */
+export function BoAnh({ ds, nn, dauTrang }: { ds: AnhDayDu[]; nn: NgonNgu; dauTrang?: boolean }) {
   const chu = chuTheo(nn);
   const nhieu = ds.length > 1;
   return (
@@ -18,8 +18,8 @@ export function BoAnh({ ds, nn }: { ds: AnhDayDu[]; nn: NgonNgu }) {
         <div key={a.tep} className="relative">
           <Anh
             anh={a}
-            sizes={i === 0 ? "(min-width: 1024px) 56vw, 92vw" : "(min-width: 1024px) 28vw, 92vw"}
-            uuTien={i === 0}
+            sizes={`(min-width: 1024px) ${i === 0 && ds.length % 2 ? 56 : 28}vw, 88vw`}
+            uuTien={dauTrang && i === 0}
             className="size-full object-cover"
           />
           <NhanAnh loai={a.loai} chu={chu} />

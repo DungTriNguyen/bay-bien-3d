@@ -13,6 +13,8 @@ export function ThongBaoDip({ ds }: { ds: Dip[] }) {
   const nn = useNn();
   const t = useChu().chung;
   const d = luc === null ? undefined : xepDip(ds, luc).find((x) => trangThaiDip(x, luc) === "dang-nhan");
+  // Shop chưa có nhóm nào gắn ngày lễ thì không có gì để báo.
+  if (!ds.some((x) => x.ngayLe)) return null;
   return (
     <section
       data-mau="dam"
