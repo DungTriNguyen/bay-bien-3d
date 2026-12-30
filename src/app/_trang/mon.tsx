@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { hienGia, hienSoDo, hienSoNgay } from "@/domain/gia";
+import { hienCao, hienGia, hienSoDo, hienSoNgay } from "@/domain/gia";
 import { monTu } from "@/domain/ke-bay-san";
 import { monLenGoogle } from "@/domain/len-google";
 import { monCungDip } from "@/domain/mon";
@@ -10,11 +10,9 @@ import { chuKeTheo } from "@/shared/config/chu-ke-theo";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { duongDanLd, monLd, pageMetadata } from "@/shared/lib/seo";
-import { Anh } from "@/shared/ui/anh";
 import { BoAnh } from "@/shared/ui/bo-anh";
 import { DuongDan } from "@/shared/ui/duong-dan";
 import { GhiCong } from "@/shared/ui/ghi-cong";
-import { NhanAnh } from "@/shared/ui/nhan-anh";
 
 /** Địa chỉ giống nhau ở mọi ngôn ngữ. */
 export const thamSo = async () => (await getKho(MAC_DINH).dsMon()).map(({ slug }) => ({ slug }));
@@ -46,8 +44,6 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
     { ten: chu.chung.tatCaMon, href: "/mon" },
     { ten: mon.ten, href: `/mon/${mon.slug}` },
   ];
-  const [anhDau, ...anhKhac] = mon.anh;
-  const chupThat = anhDau!.loai !== "xem-thu";
   const soLieu: [string, string][] = [
     [t.kichThuoc, hienSoDo(mon.soDo, nn)],
     [t.chatLieu, mon.nhua],
@@ -61,7 +57,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
       <DuongDan nn={nn} buoc={buoc} className="mb-3 lg:mb-6" />
       <KhungMon
         mon={gonMon(mon)}
-        bay={tuKe ? { chu: chuKeTheo(nn).bayMon, mau: tuKe.mau.map((m) => m.id) } : undefined}
+        bay={tuKe ? { chu: chuKeTheo(nn).bayMon, mep: hienCao(mon.soDo.caoMm, nn), mau: tuKe.mau } : undefined}
         dau={
           <>
             <h1 className="text-[clamp(2.3rem,4.4vw,3.75rem)]">{mon.ten}</h1>
@@ -76,8 +72,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
             {mon.khongKem && <p className="mt-2 text-phu">{t.khongKem(mon.khongKem)}</p>}
           </>
         }
-        anhThat={chupThat && <BoAnh ds={mon.anh} nn={nn} />}
-        anhCho={!chupThat && <Anh anh={anhDau!} sizes="(min-width: 1024px) 56vw, 100vw" uuTien />}
+        anh={<BoAnh ds={mon.anh} nn={nn} dauTrang={!tuKe} />}
         than={
           <>
             <div className="grid max-w-[62ch] gap-4">
@@ -91,13 +86,6 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
                 </p>
               )}
             </div>
-            {!chupThat &&
-              anhKhac.map((a) => (
-                <div key={a.tep} className="relative mt-6">
-                  <Anh anh={a} sizes="(min-width: 1024px) 38vw, 100vw" className="w-full" />
-                  <NhanAnh loai={a.loai} chu={chu} />
-                </div>
-              ))}
             <dl className="so-lieu mt-6">
               {soLieu.map(([k, v]) => (
                 <div key={k}>

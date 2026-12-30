@@ -33,6 +33,7 @@ export function Khay({ ref, mon, ke, chu, soMon, them }: Props) {
               type="button"
               className="khay-o"
               aria-label={co ? `${nhan}, ${dien(chu.khayCo, { so: co })}` : nhan}
+              title={m.ten}
               onClick={() => them(m)}
             >
               <span className="khay-anh">
@@ -40,7 +41,6 @@ export function Khay({ ref, mon, ke, chu, soMon, them }: Props) {
                 <AnhKe mau={m.mau[0]!} sizes="(min-width: 861px) 64px, 48px" cho={i > 5} />
                 {co > 0 && <b className="khay-so">{co}</b>}
               </span>
-              <span className="khay-ten">{m.ten}</span>
             </button>
           </li>
         );

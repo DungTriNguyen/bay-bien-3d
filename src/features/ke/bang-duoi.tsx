@@ -22,7 +22,7 @@ type Props = {
   bao(chu: string): void;
 };
 
-/** Các việc chỉnh sửa sau khi đã thêm món: màu tường, tên, dàn đều, dọn, hoàn tác, chép link. */
+/** Các việc chỉnh sửa sau khi đã thêm món: tên, màu tường, dàn đều, dọn, hoàn tác, chép link. */
 export function BangDuoi({ ke, chu, coTruoc, chanLuu, nutHoanTac, ...p }: Props) {
   const nn = useNn();
   const trong = !ke.mon.length;
@@ -39,22 +39,6 @@ export function BangDuoi({ ke, chu, coTruoc, chanLuu, nutHoanTac, ...p }: Props)
 
   return (
     <div className="ke-duoi">
-      <fieldset className="ke-tuong">
-        <legend className="sr-only">{chu.mauTuong}</legend>
-        <span aria-hidden="true" className="ke-tuong-ten">
-          {chu.mauTuong}: {chu.tuong[ke.tuong]}
-        </span>
-        <span className="ke-tuong-ds">
-          {TUONG.map((t) => (
-            <label key={t} className="o-mau hat-ke">
-              <input type="radio" name="tuong" value={t} checked={ke.tuong === t} onChange={() => p.doiTuong(t)} />
-              <i data-tuong={t} className="bg-(--tuong)" aria-hidden="true" />
-              <span className="sr-only">{chu.tuong[t]}</span>
-            </label>
-          ))}
-        </span>
-      </fieldset>
-
       <div className="ke-ten">
         <label>
           <span>{chu.ten}</span>
@@ -81,6 +65,22 @@ export function BangDuoi({ ke, chu, coTruoc, chanLuu, nutHoanTac, ...p }: Props)
           {dai && dien(chu.tenDai, { so: TEN_TOI_DA })}
         </span>
       </div>
+
+      <fieldset className="ke-tuong">
+        <legend className="sr-only">{chu.mauTuong}</legend>
+        <span aria-hidden="true" className="ke-tuong-ten">
+          {chu.mauTuong}: {chu.tuong[ke.tuong]}
+        </span>
+        <span className="ke-tuong-ds">
+          {TUONG.map((t) => (
+            <label key={t} className="o-mau hat-ke" title={chu.tuong[t]}>
+              <input type="radio" name="tuong" value={t} checked={ke.tuong === t} onChange={() => p.doiTuong(t)} />
+              <i data-tuong={t} className="bg-(--tuong)" aria-hidden="true" />
+              <span className="sr-only">{chu.tuong[t]}</span>
+            </label>
+          ))}
+        </span>
+      </fieldset>
 
       <div className="ke-viec">
         <button type="button" className="nut-chu" aria-disabled={trong} onClick={() => !trong && p.danDeu()}>
@@ -110,7 +110,6 @@ export function BangDuoi({ ke, chu, coTruoc, chanLuu, nutHoanTac, ...p }: Props)
         </label>
       )}
       {chanLuu && <p className="ke-nho">{chu.chanLuu}</p>}
-      <p className="ke-nho">{chu.truocKhiNhan}</p>
     </div>
   );
 }

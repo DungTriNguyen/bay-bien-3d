@@ -3,16 +3,19 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { DAI_TOI_DA } from "@/domain/chu-khac";
 import { dinhDangTien, ghiGia, gonLuaChon, kepSoLuong, tamTinh } from "@/domain/gia";
+import { tuongCuaMon } from "@/domain/ke";
+import type { MonTu } from "@/domain/ke-bay-san";
 import { linkMon } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
-import { NutBayMon } from "@/features/ke";
+import { AnhKe, NutBayMon } from "@/features/ke";
 import { moNhanTin } from "@/features/nhan-tin";
 import { useVuaMon } from "@/features/thu-chu";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChonSo } from "@/shared/ui/chon-so";
+import { NhanAnh } from "@/shared/ui/nhan-anh";
 import { useLuaChon } from "./dung-chon";
 import type { MonGon } from "./mon-gon";
 
@@ -20,18 +23,17 @@ type Props = {
   mon: MonGon;
   /** Các phần máy chủ vẽ sẵn, đặt vào đúng chỗ trong khung. */
   dau: ReactNode;
-  anhThat?: ReactNode;
-  anhCho?: ReactNode;
+  anh: ReactNode;
   than: ReactNode;
-  /** Món bày được lên kệ: chữ trên nút và các màu có ảnh tách nền. */
-  bay?: { chu: string; mau: string[] };
+  /** Món bày được lên kệ: chữ trên nút, chữ trên mép kệ và các màu có ảnh tách nền. */
+  bay?: { chu: string; mep: string; mau: MonTu["mau"] };
 };
 
 /**
- * Khung chính của trang món. Trên điện thoại, khung xem thử nằm ngay trên ô gõ tên
- * nên lúc bàn phím mở vẫn thấy chữ đổi theo. Màn rộng thì chia hai cột.
+ * Khung chính của trang món. Đầu trang là chính món đó đứng trên kệ, đổi màu nhựa thì hình đổi theo.
+ * Ảnh chụp nằm ngay sau phần chọn trên điện thoại, dưới cái kệ trên máy tính.
  */
-export function KhungMon({ mon, dau, anhThat, anhCho, than, bay }: Props) {
+export function KhungMon({ mon, dau, anh, than, bay }: Props) {
   const nn = useNn();
   const loi = useChu();
   const { chon: tho, dat } = useLuaChon(mon);
@@ -44,6 +46,7 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than, bay }: Props) {
   const [nutKhuat, datNutKhuat] = useState(false);
   const sapCo = mon.trangThai === "sap-co";
   const mau = mon.mau.find((m) => m.id === chon.mau) ?? mon.mau[0]!;
+  const hinh = bay && (bay.mau.find((m) => m.id === mau.id) ?? bay.mau[0]);
   const tong = ghiGia(tamTinh(mon, chon), mon.giaTu, nn);
 
   useEffect(() => {
@@ -68,8 +71,20 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than, bay }: Props) {
   return (
     <div className="khung-mon">
       <div className="khung-mon-hinh">
-        {anhThat && <div className="khung-mon-anh">{anhThat}</div>}
-        {anhCho && <div className="khung-mon-thu">{anhCho}</div>}
+        {hinh && (
+          <div className="mon-dung" data-tuong={tuongCuaMon(mon.ma)}>
+            <span className="mon-dung-hinh">
+              <AnhKe mau={hinh} sizes="(min-width: 1024px) 30vw, 70vw" />
+            </span>
+            <p className="mon-dung-mep">
+              <span>{bay!.mep}</span>
+            </p>
+            <NhanAnh loai="xem-thu" chu={loi} />
+          </div>
+        )}
+        <div className="khung-mon-anh" data-dau={!hinh || undefined}>
+          {anh}
+        </div>
       </div>
       <div className="khung-mon-tin">
         <div className="khung-mon-dau">{dau}</div>
@@ -168,12 +183,7 @@ export function KhungMon({ mon, dau, anhThat, anhCho, than, bay }: Props) {
             </p>
           )}
           {bay && (
-            <NutBayMon
-              ma={mon.ma}
-              mau={bay.mau.includes(mau.id) ? mau.id : bay.mau[0]!}
-              khac={kq.loi ? "" : chon.chu}
-              className="nut nut-vien w-full"
-            >
+            <NutBayMon ma={mon.ma} mau={hinh!.id} khac={kq.loi ? "" : chon.chu} className="nut nut-vien w-full">
               {bay.chu}
             </NutBayMon>
           )}

@@ -1,8 +1,9 @@
-import { hienSoNgay } from "@/domain/gia";
+import { hienCao, hienSoNgay } from "@/domain/gia";
+import type { MonTu } from "@/domain/ke-bay-san";
 import { trangChungLenGoogle } from "@/domain/len-google";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
-import { DsMonKe, GiuKe, KeTuXep, LuoiKe } from "@/features/ke";
+import { AnhKe, DsMonKe, GiuKe, HangKe, KeTuXep, LuoiKe } from "@/features/ke";
 import { LuoiMon } from "@/features/mon";
 import { NutNhan } from "@/features/nhan-tin";
 import { ThuocDo } from "@/features/thuoc-do";
@@ -31,7 +32,10 @@ export async function seo(nn: NgonNgu) {
 const DU_KHAY = 8;
 const SO_HOI = 4;
 
-/** Thứ tự các phần theo docs/trai-nghiem.md mục 1. Phần ảnh thật chưa có vì shop chưa chụp ảnh. */
+/** Bốn bước, mỗi bước một món đứng trên kệ, lấy rải đều trong tủ. */
+const monBuoc = (tu: readonly MonTu[], i: number) => tu[(i * 3 + 1) % tu.length]!.mau[0]!;
+
+/** Thứ tự và màu từng mảng theo docs/trai-nghiem.md mục 1. Phần ảnh thật chưa có vì shop chưa chụp ảnh. */
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const [tuKe, dsKe, macDinh, dsMon, khoan, hoi] = await Promise.all([
@@ -52,15 +56,17 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     lam: hienSoNgay([Math.min(...ngay.map((n) => n[0])), Math.max(...ngay.map((n) => n[1]))], nn),
     giao: hienSoNgay(khoan.giaoHangNgay, nn),
   };
+  /** Món nhiều màu nhất, bằng nhau thì lấy món cao hơn. */
+  const nhieuMau = [...tuKe].sort((a, b) => b.mau.length - a.mau.length || b.caoMonMm - a.caoMonMm)[0];
   const lk = "inline-flex min-h-12 items-center underline underline-offset-4";
 
   const sanh = (
-    <section key="sanh" id="ke-bay-san" className="doan-nha bien">
+    <section key="sanh" id="ke-bay-san" className="mang">
       <div className="dau-phan">
         <h2>{chu.sanh.de}</h2>
         <p>{chu.sanh.ta}</p>
       </div>
-      <LuoiKe ds={dsKe.filter((k) => k.trangChu).slice(0, 3)} mon={tuKe} nn={nn} chu={chu} />
+      <LuoiKe ds={dsKe.filter((k) => k.trangChu).slice(0, 5)} mon={tuKe} nn={nn} chu={chu} className="luoi-ke-nha" />
     </section>
   );
   /** Tắt JavaScript thì các nút của kệ không chạy, nên ghi rõ tên, giá, link từng món trên kệ. */
@@ -89,52 +95,95 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <JsonLd data={webLd(nn)} />
       {tuKe.length < DU_KHAY ? [sanh, tuXep, khongMa] : [tuXep, khongMa, sanh]}
 
-      <section className="doan-nha bien">
+      <section data-mau="dam" className="mang bg-dam text-tren-dam">
         <div className="dau-phan">
           <h2>{t.mon}</h2>
+          <p>{t.monTa}</p>
         </div>
-        <div className={nhan.length < 12 ? "mon-nha mon-nha-it" : "mon-nha"}>
+        <div className="mon-nha">
           <LuoiMon ds={nhan.slice(0, nhan.length < 12 ? 6 : 8)} nn={nn} />
         </div>
-        <LienKet href="/mon" className="nut nut-vien mt-10">
+        <LienKet href="/mon" className="nut nut-vien mt-8">
           {dien(t.xemCa, { so: dsMon.length })}
         </LienKet>
       </section>
 
-      <section id="thuoc-do" className="doan-nha bien">
+      {nhieuMau && nhieuMau.mau.length > 1 && (
+        <section data-tuong="bo" className="mang-tuong mau-nha">
+          <div>
+            <h2>{dien(t.mauDe, { so: nhieuMau.mau.length })}</h2>
+            <p>{dien(t.mauTa, { ten: nhieuMau.ten, cao: hienCao(nhieuMau.caoMonMm, nn) })}</p>
+            <LienKet href={`/mon/${nhieuMau.slug}`} className="nut nut-chinh">
+              {t.mauNut}
+            </LienKet>
+          </div>
+          <HangKe hang={[nhieuMau.mau]} sizes="(min-width: 861px) 14vw, 22vw" />
+        </section>
+      )}
+
+      <section id="thuoc-do" data-tuong="troi" className="mang mang-tuong">
         <ThuocDo mon={tuKe} chu={chu.thuoc} />
       </section>
 
-      <section className="doan-nha bien">
+      <section className="mang">
         <div className="dau-phan">
           <h2>{t.buocDe}</h2>
+          <LienKet href="/cach-dat" className={lk}>
+            {t.xemCachDat}
+          </LienKet>
         </div>
         <ol className="buoc-dat">
-          {t.buoc.map((b) => (
+          {t.buoc.map((b, i) => (
             <li key={b.de}>
+              {tuKe.length > 0 && (
+                <span className="buoc-hinh">
+                  <AnhKe mau={monBuoc(tuKe, i)} sizes="(min-width: 861px) 10vw, 24vw" cho />
+                </span>
+              )}
               <h3>{b.de}</h3>
               <p>{dien(b.ta, so)}</p>
             </li>
           ))}
         </ol>
-        <LienKet href="/cach-dat" className={`${lk} mt-4`}>
-          {t.xemCachDat}
-        </LienKet>
       </section>
 
-      <section className="doan-nha bien hoi-nha">
-        <h2>{t.hoiDe}</h2>
+      <section className="mang mang-tiep hoi-nha">
+        <div>
+          <h2>{t.hoiDe}</h2>
+          <p className="mt-4 mb-5 max-w-[34ch] text-phu">{t.hoiTa}</p>
+          <NutNhan className="nut nut-vien">{chu.ke.hoiShop}</NutNhan>
+        </div>
         <div>
           <HoiDap ds={hoi.filter((h) => h.trangChu).slice(0, SO_HOI)} />
-          <div className="mt-5 flex flex-wrap items-center gap-x-8">
-            <LienKet href="/hoi-dap" className={lk}>
-              {t.xemHoi}
-            </LienKet>
-            <span className="inline-flex flex-wrap items-center gap-x-2">
-              {t.coKhac}
-              <NutNhan className={`${lk} font-semibold`}>{t.guiSoDo}</NutNhan>
+          <LienKet href="/hoi-dap" className={`${lk} mt-4`}>
+            {t.xemHoi}
+          </LienKet>
+        </div>
+      </section>
+
+      <section className="khac-nha">
+        <div>
+          <h2>{t.khacDe}</h2>
+          <p>{t.khacTa}</p>
+          <LienKet href="/lam-rieng" className="nut">
+            {t.khacNut}
+          </LienKet>
+        </div>
+        <div className="khac-ke" data-tuong="hong" aria-hidden="true">
+          {tuKe.length > 1 && (
+            <span className="khac-mon">
+              <AnhKe mau={tuKe.at(-3)?.mau[0] ?? tuKe[0]!.mau[0]!} sizes="(min-width: 861px) 14vw, 30vw" cho />
             </span>
-          </div>
+          )}
+          <span className="khac-trong">
+            <b>? cm</b>
+            {t.khacDo}
+          </span>
+          {tuKe.length > 1 && (
+            <span className="khac-mon">
+              <AnhKe mau={tuKe[1]!.mau[0]!} sizes="(min-width: 861px) 14vw, 30vw" cho />
+            </span>
+          )}
         </div>
       </section>
     </>

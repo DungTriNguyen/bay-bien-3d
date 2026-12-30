@@ -38,6 +38,7 @@ export const chuVi = {
   mon: {
     dsTieuDe: "Đồ decor in 3D để bày kệ",
     dsTa: "Món nào cũng ghi giá, số đo và màu đang có. Mua lẻ một món, hoặc xếp cả kệ ở trang chủ rồi nhắn shop một lần.",
+    hinhTrongTu: "Hình xem thử, cỡ món đã chỉnh cho dễ nhìn. Ảnh và số đo đủ ở trang từng món.",
     loc: "Lọc theo nhóm",
     xep: "Xếp",
     xepTheo: { goiY: "Shop gợi ý", re: "Giá thấp trước", nhanh: "Làm nhanh trước" },
@@ -141,8 +142,8 @@ export const chuVi = {
     gioiThieu:
       "Đồ in 3D để bày kệ, bày bàn. Bạn tự xếp một cái kệ rồi nhắn shop đặt cả kệ, mua lẻ cũng được. Giao toàn quốc.",
     mon: "Món",
-    dip: "Nhóm món",
     datHang: "Đặt hàng",
+    chinhSach: "Chính sách",
     nhan: "Nhắn shop",
   },
 } as const;

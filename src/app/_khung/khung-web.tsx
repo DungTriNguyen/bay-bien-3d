@@ -55,7 +55,7 @@ type Props = {
 /** Khung html chung cho cả hai ngôn ngữ và trang 404. */
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
-  const [mon, dip, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsChinhSach()]);
+  const [mon, dip, ke, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsKe(), kho.dsChinhSach()]);
   return (
     <html lang={nn} className={`${phongDe.variable} ${phongThan.variable}`} suppressHydrationWarning>
       <head>
@@ -70,7 +70,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
           <main id="noi-dung" tabIndex={-1}>
             {children}
           </main>
-          <ChanTrang nn={nn} mon={mon} dip={dip} chinhSach={chinhSach} />
+          <ChanTrang nn={nn} mon={mon} dip={dip} ke={ke} chinhSach={chinhSach} />
           <ThanhDay />
           <HopNhanTin />
         </Nguon>

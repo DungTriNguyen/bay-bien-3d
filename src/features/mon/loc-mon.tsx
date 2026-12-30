@@ -18,11 +18,11 @@ export function LocMon({ ds, dip }: { ds: Muc[]; dip: { slug: string; ten: strin
 
   return (
     <>
-      <div className="my-8 flex flex-col gap-x-8 gap-y-2 border-y border-vien py-2 md:flex-row md:items-center md:justify-between">
+      <div className="mt-7 mb-5 flex flex-col gap-x-8 gap-y-4 md:flex-row md:items-center md:justify-between">
         <div
           role="group"
           aria-label={chu.mon.loc}
-          className="-mx-(--le) flex cuon-ngang gap-6 px-(--le) md:mx-0 md:px-0"
+          className="-mx-(--le) flex cuon-ngang gap-1.5 px-(--le) md:mx-0 md:px-0"
         >
           {[{ slug: "", ten: chu.chung.tatCaMon }, ...dip].map((d) => (
             <button
@@ -47,13 +47,12 @@ export function LocMon({ ds, dip }: { ds: Muc[]; dip: { slug: string; ten: strin
           </select>
         </label>
       </div>
-      <ul className="luoi-mon">
+      <ul className="luoi-mon" data-mau="dam" data-cot={4}>
         {xep.map((m) => (
-          <li key={m.slug} className="grid">
-            {m.the}
-          </li>
+          <li key={m.slug}>{m.the}</li>
         ))}
       </ul>
+      <p className="mt-3 text-[.9rem] text-phu">{chu.mon.hinhTrongTu}</p>
     </>
   );
 }

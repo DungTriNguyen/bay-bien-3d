@@ -10,7 +10,7 @@
 - Chưa in thử thì không nói chậu, bình giữ được nước.
 - Không dùng nhân vật, logo, ảnh của người khác khi chưa có quyền. Mẫu in theo ADR-003. Ảnh món thật là ảnh shop chụp, ảnh của tác giả mẫu phải có nhãn "Ảnh tác giả", hình dựng ghi "Hình xem thử".
 - Tên thương hiệu chỉ viết ở `brand/brand.json` và `src/shared/config/brand.ts`. Mã món và Worker (`shelf-3d`) không mang tên thương hiệu.
-- Màu, phông chữ, đường dẫn logo lấy từ `brand/`. Không viết mã màu cứng trong giao diện. Màu hồng chỉ ở tường của kệ.
+- Màu, phông chữ, đường dẫn logo lấy từ `brand/`. Không viết mã màu cứng trong giao diện. Sáu màu tường, kể cả hồng, chỉ làm tường phía sau món. Bố cục theo mục "Bố cục web" trong `brand/README.md`, không chép bố cục web khác của shop.
 - **Techstack đã chốt:** Next.js 16 và OpenNext trên Cloudflare Workers, Worker tên `shelf-3d`. Next.js 16 khác các bản cũ, đọc tài liệu trong `node_modules/next/dist/docs/` trước khi viết code. Ba lỗi dễ gặp ghi ở ADR-001.
 - **Mobile first.** Viết giao diện cho 360 px trước rồi mở rộng. Ô nhập từ 16 px, vùng bấm từ 44 px. Kéo thả hay rê chuột thì phải có nút hoặc phím làm được cùng việc đó.
 - **SEO là yêu cầu chính** (ADR-002). Trang mới phải có tiêu đề, mô tả, địa chỉ chuẩn, ảnh chia sẻ, có trong sitemap hoặc có `noindex`. Địa chỉ đã lên mạng thì không đổi, buộc phải đổi thì ghi `slugCu` để web chuyển hướng.

@@ -66,7 +66,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
         </p>
       </section>
 
-      <div className="bien ke-tin py-12 lg:py-20">
+      <div className="ke-tin bien py-12 lg:py-20">
         <section>
           <h2 className="mb-3 text-[clamp(1.7rem,3vw,2.4rem)]">{c.keMon}</h2>
           <DsMonKe ke={ke.ke} mon={mon} nn={nn} chu={c} the={chu.the} />
@@ -83,7 +83,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
         </div>
       </div>
 
-      <section className="bien ke-cach-bay">
+      <section className="ke-cach-bay bien">
         <h2>{c.cachBay}</h2>
         <div className="grid max-w-[65ch] gap-7">
           {sau.map((d) => (
@@ -109,5 +109,3 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
     </>
   );
 }
-
-

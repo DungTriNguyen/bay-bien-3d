@@ -1,5 +1,6 @@
 export { DsMonKe } from "./ds-mon-ke";
-export { KeTinh } from "./hinh-ke";
+export { HangKe } from "./hang-ke";
+export { AnhKe, KeTinh } from "./hinh-ke";
 export { KeTuXep } from "./ke-tu-xep";
 export { GiuKe } from "./ma-giu-ke";
 export { NutBayKe, NutBayMon, NutNhanKe } from "./nut-bay";

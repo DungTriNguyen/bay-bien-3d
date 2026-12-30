@@ -3,9 +3,9 @@
 import { useRef } from "react";
 import { LinkDanhSach } from "@/features/danh-sach";
 import { useChu } from "@/shared/lib/ngon-ngu";
-import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { NutGiaoDien } from "./nut-giao-dien";
 import { NutNgonNgu } from "./nut-ngon-ngu";
 
 export type Muc = { ten: string; href: string };
@@ -19,31 +19,23 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
     <>
       <button
         type="button"
-        className="nut-tron -mr-2.5 lg:hidden"
+        className="dau-muc ml-auto lg:hidden"
         aria-label={chu.chung.moMenu}
         onClick={() => hop.current?.showModal()}
       >
-        <BieuTuong ten="list" className="size-7" />
+        {chu.chung.menu}
       </button>
-      <dialog
-        ref={hop}
-        aria-label={chu.chung.menu}
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-nen text-chu"
-      >
-        <div className="flex h-(--cao-dau) items-center justify-between bien">
-          <Logo theoGiaoDien className="h-9 w-auto" />
-          <button type="button" className="nut-tron -mr-2.5" aria-label={chu.chung.dong} onClick={dong}>
-            <BieuTuong ten="x" className="size-7" />
+      <dialog ref={hop} aria-label={chu.chung.menu} data-mau="dam" className="thuc-don">
+        <div className="dau-ke bien">
+          <Logo className="h-(--co-logo) w-auto" />
+          <button type="button" className="dau-muc ml-auto" onClick={dong}>
+            {chu.chung.dong}
           </button>
         </div>
-        <ul className="bien">
+        <ul className="thuc-don-ke">
           {mon.map((m) => (
             <li key={m.href}>
-              <LienKet
-                href={m.href}
-                onClick={dong}
-                className="block border-b border-vien py-3 font-d text-[1.9rem] leading-tight"
-              >
+              <LienKet href={m.href} onClick={dong}>
                 {m.ten}
               </LienKet>
             </li>
@@ -51,10 +43,9 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
         </ul>
         <LinkDanhSach
           onClick={dong}
-          className="mx-(--le) flex min-h-14 items-center border-b border-vien text-[1.15rem] font-semibold"
+          className="mx-(--le) mt-5 flex min-h-12 items-center text-[1.1rem] font-semibold"
         />
-        <NutNgonNgu className="mx-(--le) flex min-h-14 items-center border-b border-vien text-[1.15rem] font-semibold" />
-        <ul aria-label={chu.chung.giupDo} className="grid grid-cols-2 gap-x-6 bien py-6">
+        <ul aria-label={chu.chung.giupDo} className="grid grid-cols-2 gap-x-6 bien pt-5">
           {trang.map((m) => (
             <li key={m.href}>
               <LienKet href={m.href} onClick={dong} className="flex min-h-12 items-center text-[1.1rem]">
@@ -63,6 +54,10 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
             </li>
           ))}
         </ul>
+        <div className="grid grid-cols-2 gap-x-6 bien pt-1 pb-8 text-[1.1rem]">
+          <NutNgonNgu className="flex min-h-12 items-center underline underline-offset-4" />
+          <NutGiaoDien coChu className="flex min-h-12 items-center gap-2 text-left" />
+        </div>
       </dialog>
     </>
   );
