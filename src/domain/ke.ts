@@ -77,6 +77,11 @@ function coMon(m: Pick<MonKe, "ma" | "mau">, tu: TuKe, k: Khung): Co {
 const KHE = 6;
 /** Chật thì thu nhỏ cả kệ tới mức này, vẫn chật mới cho món đứng chồng mép. */
 export const THU_NHO = 0.48;
+/** Ít món thì vẽ to lên cho kệ đỡ trống: không quá mức này, không quá nửa tầng, không chạm tầng trên. */
+export const PHONG_TO = 1.3;
+const LAP_TANG = 0.5;
+/** Cao nhất trong một tầng, cùng đơn vị với caoHien. Khung điện thoại và máy tính đều vừa. Xem --y0, --y1 ở app/ke.css. */
+export const TANG_CAO = 11.2;
 
 export type MonVe = { id: number; tang: Tang; giua: number; rong: number; cao: number };
 export type HinhKe = { tiLe: number; mon: MonVe[] };
@@ -118,6 +123,15 @@ function xepChong(co: readonly Co[], [a, b]: readonly [number, number]): number[
   return ra;
 }
 
+/** Kệ thưa thì phóng cả kệ cùng một mức, nên món cao thấp vẫn đúng so với nhau. Kệ đông thì là 1. */
+function phongTo(hang: readonly { co: readonly Co[]; vung: readonly [number, number] }[], k: Khung): number {
+  const coMonNao = hang.filter((h) => h.co.length);
+  const cao = Math.max(0, ...coMonNao.flatMap((h) => h.co.map((c) => c.cao)));
+  if (!cao) return 1;
+  const rong = coMonNao.map(({ co, vung: [a, b] }) => ((b - a) * LAP_TANG) / tong(co));
+  return Math.max(1, Math.min(PHONG_TO, (TANG_CAO * donVi(k)) / cao, ...rong));
+}
+
 /** Từ kệ đã lưu ra chỗ vẽ trên một màn hình cụ thể. Không sửa kệ, nên xem ở máy nào cũng không làm đổi link. */
 export function xepHinh(ke: Ke, tu: TuKe, k: Khung): HinhKe {
   const hang = TANG.map((t) => {
@@ -126,7 +140,7 @@ export function xepHinh(ke: Ke, tu: TuKe, k: Khung): HinhKe {
     return { t, mon, vung, co: mon.map((m) => coMon(m, tu, k)) };
   });
   const vua = hang.map(({ co, vung: [a, b] }) => (co.length ? (b - a - KHE * (co.length - 1)) / tong(co) : 1));
-  const tiLe = Math.max(THU_NHO, Math.min(1, ...vua));
+  const tiLe = Math.max(THU_NHO, Math.min(phongTo(hang, k), ...vua));
   return {
     tiLe,
     mon: hang.flatMap(({ t, mon, vung, co }) => {
@@ -166,9 +180,9 @@ export function doiCho(ke: Ke, id: number, tang: Tang, giua: number, tu: TuKe, k
 }
 
 /** Rải đều một hàng, khe không rộng quá để các món còn đứng thành nhóm. */
-function rai(ds: readonly MonKe[], tang: Tang, tu: TuKe, k: Khung): MonKe[] {
+function rai(ds: readonly MonKe[], tang: Tang, tu: TuKe, k: Khung, phong = 1): MonKe[] {
   const [a, b] = vungTang(k, tang);
-  const co = ds.map((m) => coMon(m, tu, k));
+  const co = ds.map((m) => coMon(m, tu, k)).map((c) => ({ rong: c.rong * phong, cao: c.cao * phong }));
   const du = b - a - tong(co);
   const n = ds.length;
   const g = du >= 0 ? Math.min(du / n, k.hep ? Math.max(26, k.rong * 0.05) : 54) : du / Math.max(1, n - 1);
@@ -194,7 +208,8 @@ export function chiaTang(ds: readonly MonKe[], tu: TuKe, k: Khung): MonKe[] {
 
 /** Nút Dàn đều: giữ tầng và thứ tự, chia lại khoảng cách. */
 export function danDeu(ke: Ke, tu: TuKe, k: Khung): Ke {
-  return { ...ke, mon: TANG.flatMap((t) => rai(cuaTang(ke.mon, t), t, tu, k)) };
+  const phong = Math.max(1, xepHinh(ke, tu, k).tiLe);
+  return { ...ke, mon: TANG.flatMap((t) => rai(cuaTang(ke.mon, t), t, tu, k, phong)) };
 }
 
 /** Nút sang trái, sang phải và phím mũi tên: dời buoc phần nghìn, vướng món bên cạnh thì đổi chỗ với nó. */
