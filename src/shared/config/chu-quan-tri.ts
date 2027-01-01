@@ -115,6 +115,7 @@ export const chuQuanTri = {
     vung: "Đưa lên web",
     daSua: (ds: string) => `Đã sửa: ${ds}.`,
     bo: "Bỏ phần đã sửa",
+    boThat: "Bấm lần nữa để bỏ",
     nut: "Đưa lên web",
     dang: "Đang đưa lên",
     cho: "Đã lưu. Web đang dựng bản mới, khoảng 2 phút.",
@@ -134,7 +135,7 @@ export const chuQuanTri = {
   banCu: {
     de: "Bản cũ",
     ta: "Lấy lại một bản thì các ô phía trên đổi theo bản đó. Bạn xem lại rồi bấm “Đưa lên web”.",
-    taMon: "Lấy lại một bản thì mọi món đổi theo bản đó, trừ ảnh. Bạn xem lại rồi bấm “Đưa lên web”.",
+    taMon: "Lấy lại một bản thì mọi món đổi theo bản đó, cả ảnh. Bạn xem lại rồi bấm “Đưa lên web”.",
     mo: "Xem các bản cũ",
     dangDung: "Đang dùng",
     lay: "Lấy lại",

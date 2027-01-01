@@ -1,4 +1,4 @@
-# BÀY BIỆN: KẾ HOẠCH WEB (v0.9)
+# BÀY BIỆN: KẾ HOẠCH WEB (v1.0)
 
 > Cập nhật: 02/01/2027. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
 >
@@ -145,8 +145,8 @@ Màn đầu trên điện thoại phải thấy đủ cái kệ, khay món, tổ
 | 5. Đếm lượt | Đếm lượt xem và lượt nhắn shop, sửa kế hoạch cho khớp việc web đã lên mạng. Xong | |
 | 6. Nốt phần khách xem | Món bày chung, link từng món ở chân trang, món to hơn khi kệ ít món. Xong | |
 | 7. Quản trị: thông tin shop | Đăng nhập, link chat, người bán, con số cam kết, nút "Đưa lên web", lấy lại bản cũ. Xong | |
-| 8. Quản trị: món | Sửa tên, lời, giá, màu, số đo, nhóm của món đang có, chuyển "Sắp có" sang nhận đặt, cả tiếng Anh | |
-| 9. Quản trị: ảnh và món mới | Tải ảnh từ điện thoại, web tự thu nhỏ. Thêm món mới, vì món nào cũng cần ảnh | |
+| 8. Quản trị: món | Sửa tên, lời, giá, màu, số đo, nhóm của món đang có, chuyển "Sắp có" sang nhận đặt, cả tiếng Anh. Xong | |
+| 9. Quản trị: ảnh và món mới | Tải ảnh từ điện thoại, web tự thu nhỏ và tách nền cho kệ (ADR-009). Thêm món mới, vì món nào cũng cần ảnh. Xong | |
 | 10. Quản trị: phần còn lại | Kệ bày sẵn, hỏi đáp, chính sách, xem số lượt | |
 | 11. Hàng thật | In thử P4-04 và thử nước qua đêm, thay ảnh, số đo, giá. Ổn thì làm 5 món còn lại của đợt mở bán | dung in và chụp |
 | 12. Soát trên mạng | Tốc độ: xong, Lighthouse 100 điểm, LCP 1,1 giây. Còn Safari trên iPhone và trình duyệt trong Zalo | dung mở thử trên điện thoại |
@@ -178,6 +178,7 @@ Sổ đơn hàng, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel, t
 
 ## Nhật ký
 
+- **v1.0 (02/01/2027):** trang quản trị tải được ảnh từ điện thoại, tự tách nền cho hình trên kệ và thêm được món mới (ADR-009). Món tự hết là hàng mẫu khi có ngày in thử, ảnh món shop in, hình trên kệ và không còn ảnh tác giả. Bỏ 53 mục ảnh thừa chép từ web Khắc.
 - **v0.9 (02/01/2027):** trang quản trị sửa được món. Trang chạy đúng phần kiểm lúc dựng web trước khi đưa lên, nên phần kiểm chuyển từ `data/` sang `domain/kho.ts`. Thêm món mới dời sang phần 9 cho đi cùng phần tải ảnh.
 - **v0.8 (02/01/2027):** dung chưa có tên miền, chưa in, chưa chốt kênh chat, muốn xong phần khách xem rồi làm trang quản trị. Chia trang quản trị thành bốn phần, chọn lưu vào GitHub (ADR-008). Link chat và người bán chuyển sang `src/content/shop.json`.
 - **v0.7 (01/01/2027):** web đã lên địa chỉ tạm vì repo được nối với Cloudflare, gộp vào `main` là web đổi theo. Đo tốc độ trên mạng xong, còn thử iPhone và Zalo. Thêm đếm lượt xem và lượt nhắn shop, không lưu gì về khách (ADR-007). Thêm hai câu cần dung: tên miền và hỏi Sở Công Thương. Ghi sẵn đợt hai.

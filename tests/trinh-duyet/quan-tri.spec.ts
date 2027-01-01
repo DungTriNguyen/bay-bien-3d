@@ -119,6 +119,8 @@ test("phần đang sửa còn nguyên khi đóng trang, khi khóa hết hạn, v
   await expect(page.getByLabel("Địa chỉ")).toHaveValue("12 Đường Mẫu, Phường Mẫu, Hà Nội");
 
   await page.getByRole("button", { name: "Bỏ phần đã sửa" }).click();
+  await expect(thanh(page)).toContainText("Đã sửa");
+  await page.getByRole("button", { name: "Bấm lần nữa để bỏ" }).click();
   await expect(page.getByLabel("Địa chỉ")).toHaveValue(docShop(gia.commit[0]!).nguoiBan.diaChi ?? "");
   await expect(thanh(page)).toBeHidden();
 });

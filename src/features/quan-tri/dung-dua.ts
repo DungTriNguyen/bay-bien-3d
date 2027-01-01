@@ -11,6 +11,8 @@ export const bayGio = () => Date.now();
 type Viec = {
   tep: Partial<Record<TenTep, string>>;
   ma: Partial<Record<TenTep, string>>;
+  /** Ảnh mới, theo đường dẫn trong repo. */
+  anh?: Record<string, Blob>;
   /** Dòng đầu của lời ghi, rồi tên những chỗ đã sửa. */
   loiGhi: [dau: string, daSua: string];
   /** Có người sửa trước thì lấy bản mới về trước khi báo. */
@@ -36,11 +38,11 @@ export function useDua(khiHetHan: () => void) {
   );
 
   /** Ghi lên GitHub, trả về mã commit. Chưa ghi được thì trả về null, câu báo đã nằm ở trangThai. */
-  const dua = async ({ tep, ma: maLucDoc, loiGhi: [dau, daSua], taiLai }: Viec): Promise<string | null> => {
+  const dua = async ({ tep, ma: maLucDoc, anh, loiGhi: [dau, daSua], taiLai }: Viec): Promise<string | null> => {
     const luc = bayGio();
     datTrangThai({ loai: "dang" });
     try {
-      const ma = await duaLen(tep, maLucDoc, `${dau}\n\n${daSua.slice(0, LOI_GHI_DAI)}`);
+      const ma = await duaLen(tep, maLucDoc, `${dau}\n\n${daSua.slice(0, LOI_GHI_DAI)}`, anh);
       ghiNho(KHOA_VUA_DUA, { ma, luc: String(luc) });
       datTrangThai({ loai: "cho", ma, luc });
       return ma;

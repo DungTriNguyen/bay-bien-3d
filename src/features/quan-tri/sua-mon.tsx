@@ -4,11 +4,13 @@ import { useState, type ChangeEvent, type ReactNode } from "react";
 import { chuanGiaTriMon, type DipTho, type OChu, type OMon } from "@/domain/bieu-mau-mon";
 import { ghiGia } from "@/domain/gia";
 import { MON_TOI_THIEU } from "@/domain/kho";
-import type { MauNhua } from "@/domain/mon";
+import { conThieu, GIAY_PHEP, type MauNhua } from "@/domain/mon";
 import { cauLoiMon, chuMon as chu, tenOMon } from "@/shared/config/chu-quan-tri-mon";
-import { Anh } from "@/shared/ui/anh";
+import type { AnhMoi } from "./anh-may";
+import { Hinh, type TimAnh } from "./hinh";
 import { Dong, LoiO, Muc } from "./khung";
 import type { MucMon } from "./mon";
+import { SuaAnh, SuaHinhKe } from "./sua-anh";
 
 type Props = {
   muc: MucMon;
@@ -16,7 +18,11 @@ type Props = {
   bangNhom: readonly DipTho[];
   daCham: (o: OMon) => boolean;
   khiCham: (o: OMon) => void;
-  khiGo: (o: OMon, x: string) => void;
+  khiGo: (o: OMon, x: string | ((cu: string) => string)) => void;
+  timAnh: TimAnh;
+  khiThemAnh: (a: AnhMoi) => void;
+  khiHetHan: () => void;
+  khiBoMoi: () => void;
 };
 
 /** Ô nhiều dòng, cao theo chữ bên trong ở trình duyệt đã có field-sizing. */
@@ -25,7 +31,9 @@ const DAI: Partial<Record<OChu, number>> = { ten: 80, cauTa: 200, khongKem: 60, 
 const DEM_CHU: readonly OChu[] = ["seoTieuDe", "seoMoTa"];
 
 /** Sửa một món. Ô nào cũng ghi vào phần đang sửa chung, nút đưa lên nằm ở thanh dưới màn hình. */
-export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNhom, daCham, khiCham, khiGo }: Props) {
+export function SuaMon({ muc, bangMau, bangNhom, daCham, khiCham, khiGo, ...props }: Props) {
+  const { cu, laMoi, goc, sua, daSua, moi, loi, anh } = muc;
+  const { timAnh, khiThemAnh, khiHetHan, khiBoMoi } = props;
   const { mon } = cu;
   const gt = (o: OMon) => sua[o] ?? goc[o];
   const cauLoi = (o: OMon) => (daCham(o) ? cauLoiMon(o, loi[o]) : undefined);
@@ -39,7 +47,7 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
     ...chung(o),
     value: gt(o),
     autoComplete: "off",
-    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => khiGo(o, e.target.value),
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => khiGo(o, e.target.value),
     onBlur: () => khiCham(o),
   });
   const oSo = (o: OMon) => (
@@ -76,7 +84,7 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
     DEM_CHU.includes(o) ? `${chuanGiaTriMon(khoa, gt(khoa)).length}/${DAI[o]}` : khoa === o ? chu.goiY[o] : undefined;
   const oChu = (o: OChu) => {
     const en = `en.${o}` as const;
-    const chuaXem = daSua.includes(o) && !daSua.includes(en) && !!chuanGiaTriMon(o, gt(o));
+    const chuaXem = !laMoi && daSua.includes(o) && !daSua.includes(en) && !!chuanGiaTriMon(o, gt(o));
     return (
       <Dong
         key={o}
@@ -85,7 +93,7 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
         loi={cauLoi(o)}
         ta={taO(o, o)}
         duoi={
-          <TiengAnh can={chuaXem || !!cauLoi(en)} chuaXem={chuaXem} dich={gt(o)}>
+          <TiengAnh can={chuaXem || laMoi || !!cauLoi(en)} chuaXem={chuaXem} dich={gt(o)}>
             {oMotBan(o, en)}
             <LoiO id={`ta-${en}`} ta={taO(o, en)}>
               {cauLoi(en)}
@@ -98,50 +106,67 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
     );
   };
 
+  const danhDau = (o: "giaTu" | "dien") => ({
+    id: `o-${o}`,
+    name: o,
+    checked: gt(o) === "1",
+    onChange: (e: ChangeEvent<HTMLInputElement>) => khiGo(o, e.target.checked ? "1" : ""),
+    className: "size-6 flex-none accent-nut",
+  });
+  const chonMot = (o: "trangThai" | "quyen", chon: Record<string, string>) => (
+    <div className="flex flex-wrap gap-x-8">
+      {Object.entries(chon).map(([x, ten]) => (
+        <label key={x} className="flex min-h-12 items-center gap-3">
+          <input
+            type="radio"
+            name={o}
+            value={x}
+            checked={gt(o) === x}
+            onChange={() => {
+              khiGo(o, x);
+              khiCham(o);
+            }}
+            className="size-6 flex-none accent-nut"
+          />
+          {ten}
+        </label>
+      ))}
+    </div>
+  );
+
   const gia = Number(chuanGiaTriMon("gia", gt("gia")));
+  const thieu = conThieu(moi.mon);
+  const chungAnh = { slug: mon.slug, timAnh, khiThem: khiThemAnh, khiHetHan };
   return (
     <>
       <a href="#mon" className="inline-flex min-h-11 items-center underline underline-offset-4">
         {chu.veDs}
       </a>
       <div className="mt-3 flex items-center gap-5">
-        <Anh anh={anh} sizes="112px" trangTri className="size-28 flex-none rounded-[6px] object-cover" />
+        <Hinh anh={anh} sizes="112px" className="size-28 flex-none rounded-[6px] object-cover" />
         <div className="min-w-0">
-          <h1 className="text-[clamp(1.9rem,4.4vw,3.4rem)]">{mon.ten}</h1>
+          <h1 className="text-[clamp(1.9rem,4.4vw,3.4rem)]">{laMoi ? moi.mon.ten : mon.ten}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-5 text-phu">
             {mon.ma}
-            <a
-              href={`/mon/${mon.slug}`}
-              target="_blank"
-              rel="noopener"
-              className="inline-flex min-h-11 items-center text-chu underline underline-offset-4"
-            >
-              {chu.xem}
-            </a>
+            {laMoi ? (
+              <span>{chu.moi.la}</span>
+            ) : (
+              <a
+                href={`/mon/${mon.slug}`}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-11 items-center text-chu underline underline-offset-4"
+              >
+                {chu.xem}
+              </a>
+            )}
           </p>
         </div>
       </div>
 
       <Muc de={chu.ban.de} ta={chu.ban.ta}>
         <NhomO o="trangThai" ten={chu.o.trangThai} loi={cauLoi("trangThai")}>
-          <div className="flex flex-wrap gap-x-8">
-            {(["nhan-dat", "sap-co"] as const).map((t) => (
-              <label key={t} className="flex min-h-12 items-center gap-3">
-                <input
-                  type="radio"
-                  name="trangThai"
-                  value={t}
-                  checked={gt("trangThai") === t}
-                  onChange={() => {
-                    khiGo("trangThai", t);
-                    khiCham("trangThai");
-                  }}
-                  className="size-6 flex-none accent-nut"
-                />
-                {chu.trangThai[t]}
-              </label>
-            ))}
-          </div>
+          {chonMot("trangThai", chu.trangThai)}
         </NhomO>
         <Dong
           o="gia"
@@ -152,14 +177,7 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
           <input type="text" inputMode="decimal" maxLength={14} className="o-nhap sm:max-w-64" {...go("gia")} />
         </Dong>
         <label className="flex min-h-12 items-center gap-3">
-          <input
-            type="checkbox"
-            id="o-giaTu"
-            name="giaTu"
-            checked={gt("giaTu") === "1"}
-            onChange={(e) => khiGo("giaTu", e.target.checked ? "1" : "")}
-            className="size-6 flex-none accent-nut"
-          />
+          <input type="checkbox" {...danhDau("giaTu")} />
           {chu.o.giaTu}
         </label>
         <fieldset className="grid gap-2">
@@ -187,6 +205,21 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
           </span>
           <LoiO id="ta-ngayTu">{cauLoi("ngayTu") ?? cauLoi("ngayDen")}</LoiO>
         </fieldset>
+        <label className="flex min-h-12 items-center gap-3">
+          <input type="checkbox" {...danhDau("dien")} />
+          {chu.o.dien}
+        </label>
+        {gt("dien") === "1" && (
+          <Dong o="ketLuan" ten={chu.o.ketLuan} loi={cauLoi("ketLuan")} ta={chu.dien.ta}>
+            <textarea rows={2} className="o-nhap field-sizing-content resize-y leading-normal" {...go("ketLuan")} />
+          </Dong>
+        )}
+      </Muc>
+
+      <Muc de={chu.anh.de} ta={chu.anh.ta}>
+        <NhomO o="anh" ten={chu.o.anh} anTen loi={cauLoi("anh")}>
+          <SuaAnh gt={gt("anh")} khiGo={(x) => khiGo("anh", x)} {...chungAnh} />
+        </NhomO>
       </Muc>
 
       <Muc de={chu.mau.de} ta={chu.mau.ta}>
@@ -194,7 +227,7 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
           <ul className="grid sm:grid-cols-2 sm:gap-x-8">
             {bangMau.map((m) => {
               const o = chonNhieu("mau", m.id);
-              const coAnh = !!mon.ke?.[m.id];
+              const coAnh = !!moi.mon.ke?.[m.id];
               return (
                 <li key={m.id}>
                   <label className="flex min-h-12 items-center gap-3 py-1">
@@ -213,6 +246,20 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
               );
             })}
           </ul>
+        </NhomO>
+      </Muc>
+
+      <Muc de={chu.hinh.de} ta={chu.hinh.ta}>
+        <NhomO o="ke" ten={chu.o.ke} anTen loi={cauLoi("ke")}>
+          <SuaHinhKe
+            gt={gt("ke")}
+            goc={goc.ke}
+            khiGo={(x) => khiGo("ke", x)}
+            mau={bangMau.filter((m) => moi.mon.mau.includes(m.id))}
+            ke={moi.mon.ke}
+            caoMm={moi.mon.soDo.caoMm}
+            {...chungAnh}
+          />
         </NhomO>
       </Muc>
 
@@ -248,6 +295,51 @@ export function SuaMon({ muc: { cu, goc, sua, daSua, loi, anh }, bangMau, bangNh
 
       <Muc de={chu.google.de} ta={chu.google.ta}>
         {(["seoTieuDe", "seoMoTa"] as const).map(oChu)}
+      </Muc>
+
+      <Muc de={chu.thietKe.de} ta={chu.thietKe.ta}>
+        <NhomO o="quyen" ten={chu.o.quyen} loi={cauLoi("quyen")}>
+          {chonMot("quyen", chu.thietKe.quyen)}
+        </NhomO>
+        {gt("quyen") === "giay-phep-ban" && (
+          <>
+            {(["tkTen", "tkTacGia", "tkLink"] as const).map((o) => (
+              <Dong key={o} o={o} ten={chu.o[o]} loi={cauLoi(o)}>
+                <input type="text" inputMode={o === "tkLink" ? "url" : undefined} className="o-nhap" {...go(o)} />
+              </Dong>
+            ))}
+            <Dong o="tkGiayPhep" ten={chu.o.tkGiayPhep} loi={cauLoi("tkGiayPhep")}>
+              <select className="o-nhap sm:max-w-72" {...go("tkGiayPhep")}>
+                <option value="">{chu.thietKe.chonGiayPhep}</option>
+                {GIAY_PHEP.map((g) => (
+                  <option key={g}>{g}</option>
+                ))}
+              </select>
+            </Dong>
+            <Dong o="tkGoc" ten={chu.o.tkGoc} loi={cauLoi("tkGoc")} ta={chu.tkGocTa}>
+              <textarea rows={2} className="o-nhap field-sizing-content resize-y leading-normal" {...go("tkGoc")} />
+            </Dong>
+          </>
+        )}
+      </Muc>
+
+      <Muc de={chu.that.de} ta={chu.that.ta}>
+        <Dong o="ngayInThu" ten={chu.o.ngayInThu} loi={cauLoi("ngayInThu")} ta={chu.that.ngayTa}>
+          <input type="date" className="o-nhap sm:max-w-64" {...go("ngayInThu")} />
+        </Dong>
+        <div>
+          <p className="font-semibold">{thieu.length ? chu.that.thieu : chu.that.du}</p>
+          <ul className="mt-2 grid list-disc gap-1 pl-5 empty:hidden">
+            {thieu.map((x) => (
+              <li key={x}>{chu.that.con[x]}</li>
+            ))}
+          </ul>
+        </div>
+        {laMoi && (
+          <button type="button" className="nut nut-vien justify-self-start" onClick={khiBoMoi}>
+            {chu.moi.bo}
+          </button>
+        )}
       </Muc>
     </>
   );

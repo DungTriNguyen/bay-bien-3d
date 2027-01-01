@@ -27,3 +27,6 @@ next-env.d.ts
 
 # Ảnh chia sẻ tự tạo trước mỗi lần build
 /public/og/
+
+# Các cỡ của ảnh tải lên từ trang quản trị, làm lại mỗi lần build (ADR-009)
+/public/anh/*.s[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]-*

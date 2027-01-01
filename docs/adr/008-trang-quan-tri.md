@@ -35,7 +35,7 @@ Làm theo bốn phần: thông tin shop; món; ảnh và món mới; kệ bày s
 Trình duyệt → `/api/quan-tri/github/…` → GitHub. Chặng giữa chỉ gắn khóa và lọc theo `src/domain/quan-tri.ts`:
 
 - Chỉ nhận lời gọi từ chính web này, chỉ tới đúng repo này, chỉ vài việc đã liệt kê.
-- Chỉ ghi được tệp JSON trong `src/content/`. Không sửa được code, không ép ghi đè lịch sử, không xóa được tệp.
+- Chỉ ghi được tệp JSON trong `src/content/`, từ ADR-009 thêm ảnh mới trong `anh-shop/`. Không sửa được code, không ép ghi đè lịch sử, không xóa được tệp.
 - Lúc ghi, trang so tệp trên GitHub với tệp lúc mở. Có người sửa trước thì lấy bản mới, giữ phần đang gõ, và để chủ shop xem lại.
 
 ### Nội dung

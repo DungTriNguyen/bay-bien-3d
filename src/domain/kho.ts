@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { laAnhShop } from "./anh-shop";
 import { chinhSachSchema, dienSo, type ChinhSach, type ChinhSachDayDu, type MucDayDu } from "./bai-viet";
 import { ghepBanDich } from "./ban-dich";
 import { dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "./dieu-khoan";
@@ -126,7 +127,10 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
 
   const thongSo = (tep: string) => {
     const t = anhGoc[tep];
-    if (!t) throw new Error(`Thiếu ảnh ${tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
+    if (!t)
+      throw new Error(
+        `Thiếu ảnh ${tep}: tải ảnh lên ở trang quản trị, hoặc đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`,
+      );
     return t;
   };
   const anh = (a: AnhMon): AnhDayDu => ({ ...a, ...thongSo(a.tep) });
@@ -149,6 +153,12 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!m) throw new Error(`${noi}: không có món ${slug}`);
     return m;
   };
+  const conAnhCu = (slug: string) => {
+    const m = timMon("Nguồn ảnh", slug);
+    const ds = [...Object.values(m.ke ?? {}), ...m.anh.filter((a) => a.loai === "xem-thu")];
+    return ds.some((a) => !laAnhShop(a.ma));
+  };
+  const nguonAnh = dsNguonAnh.filter((x) => !x.mon || conAnhCu(x.mon));
   const tuXem = monDayDu.flatMap((m) => monTu(m) ?? []);
   const tuKe = tuXem.filter((m) => !m.sapCo);
   const tu = taoTu(tuKe);
@@ -216,7 +226,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     dieuKhoan: async () => khoan,
     shop: async () => thongTinShop,
     dsChinhSach: async () => chinhSachDayDu,
-    nguonAnh: async () => dsNguonAnh,
+    nguonAnh: async () => nguonAnh,
   };
 }
 

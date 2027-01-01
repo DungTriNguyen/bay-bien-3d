@@ -1,10 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { duongAnhShop, timAnhKe } from "@/domain/anh-shop";
 import {
   chuaDich,
   gopMon,
   gopNhom,
+  maKeTiep,
+  monTrong,
   oDaSuaMon,
   O_MON,
   thanhGiaTriMon,
@@ -21,15 +24,17 @@ import {
 import { hienGia } from "@/domain/gia";
 import { kiemTep } from "@/domain/kho";
 import { ngayVn } from "@/domain/lich";
-import type { AnhDayDu, MauNhua, ThongSoAnh } from "@/domain/mon";
+import type { MauNhua, ThongSoAnh } from "@/domain/mon";
 import { MOI_TEP, TEP_GHI, vietJson, type TenTep } from "@/domain/quan-tri";
 import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 import { chuMon as chu, tenOMon } from "@/shared/config/chu-quan-tri-mon";
-import { Anh } from "@/shared/ui/anh";
 import { BanCu } from "./ban-cu";
 import { bayGio, useDua } from "./dung-dua";
 import { LoiGoi, taiTep, type BanTep } from "./goi";
+import { Hinh, type AnhXem, type TimAnh } from "./hinh";
+import { useKhoAnh } from "./kho-anh";
 import { DangMo, Muc } from "./khung";
+import { MonMoi } from "./mon-moi";
 import { docNho, ghiNho, KHOA_NHAP_MON } from "./nho";
 import { SuaMon } from "./sua-mon";
 import { ThanhDua } from "./thanh-dua";
@@ -45,14 +50,16 @@ type NoiDung = Record<TenTep, unknown> & {
 };
 type Ban = { noiDung: NoiDung; ma: BanTep["ma"] };
 
-/** Các ô đang gõ dở của mọi món, khóa là <slug>/<ô>. */
+/** Các ô đang gõ dở của mọi món, khóa là <slug>/<ô>. Món chưa có trên web thì thêm dấu <slug>/moi. */
 type Nhap = Record<string, string>;
-const khoaO = (slug: string, o: OMon) => `${slug}/${o}`;
+const MOI = "moi";
+const khoaO = (slug: string, o: OMon | typeof MOI) => `${slug}/${o}`;
+const cuaMon = (slug: string) => (khoa: string) => khoa.startsWith(`${slug}/`);
 const nhapCua = (nhap: Nhap, slug: string): Partial<GiaTriMon> =>
   Object.fromEntries(O_MON.flatMap((o) => (khoaO(slug, o) in nhap ? [[o, nhap[khoaO(slug, o)]]] : [])));
 
 const moMon = (slug: string) => {
-  location.hash = `#mon/${slug}`;
+  location.hash = slug ? `#mon/${slug}` : "#mon";
 };
 
 const tepDung = (noiDung: Record<TenTep, unknown>): NoiDung => {
@@ -71,13 +78,16 @@ const taiMon = async (commit?: string): Promise<Ban> => {
 /** Mọi thứ cần để vẽ một món: bản đang trên web, phần đang sửa, bản sau khi ghép và các ô sai. */
 export type MucMon = {
   cu: CapMon;
+  /** Chưa có trên web. */
+  laMoi: boolean;
   goc: GiaTriMon;
   sua: Partial<GiaTriMon>;
   daSua: OMon[];
   moi: CapMon;
   loi: DsLoiMon;
-  anh: AnhDayDu;
+  anh?: AnhXem;
 };
+const conSai = (m: MucMon) => Object.keys(m.loi).length > 0;
 
 /** slug trống là danh sách món. */
 export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () => void }) {
@@ -87,10 +97,21 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
   /** Ô sai cần đưa chủ shop tới sau khi bấm đưa lên. */
   const [toi, datToi] = useState<{ slug: string; o: OMon } | null>(null);
   const { trangThai, datTrangThai, hong, dua } = useDua(khiHetHan);
+  const { ds: anhCho, them: themAnh, don: donAnh } = useKhoAnh();
 
   const tai = useCallback((commit?: string) => taiMon(commit).then(datBan, hong), [hong]);
   useEffect(() => void tai(), [tai]);
   useEffect(() => ghiNho(KHOA_NHAP_MON, nhap), [nhap]);
+
+  // Ảnh đã lên web thì thôi giữ trong máy. Web đang dựng bản mới thì còn giữ, vì ảnh chưa xem được ở trên đó.
+  const daDon = useRef(false);
+  const coThe = !!ban && !!anhCho && trangThai.loai !== "cho";
+  useEffect(() => {
+    if (!coThe || daDon.current) return;
+    daDon.current = true;
+    const chu = Object.values(nhap).join(" ");
+    donAnh((tep) => chu.includes(`"${tep}"`));
+  }, [coThe, nhap, donAnh]);
 
   const monTruoc = useRef("");
   useEffect(() => {
@@ -115,28 +136,56 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
     );
 
   const { mon, monEn, dip, ke, mau, anh } = ban.noiDung;
-  const ghep = (m: MonTho, homNay: string): MucMon => {
-    const cu = { mon: m, en: monEn[m.slug]! };
-    const goc = thanhGiaTriMon(cu);
-    const sua = nhapCua(nhap, m.slug);
-    const daSua = oDaSuaMon(goc, sua);
-    const moi = gopMon(cu, sua, (tep) => tep in anh, homNay);
-    const bia = m.anh[0]!;
-    return { cu, goc, sua, daSua, moi, loi: daSua.length ? xetMon(moi, ke) : {}, anh: { ...bia, ...anh[bia.tep]! } };
+  const timAnh: TimAnh = (tep) => {
+    const cho = anhCho?.[tep];
+    const thongSo = cho?.thongSo ?? anh[tep];
+    return thongSo && { tep, thongSo, url: cho?.url };
   };
-  const ds = mon.map((m) => ghep(m, m.capNhat));
-  const dangSua = ds.filter((m) => m.daSua.length);
+  /** Kho ảnh trong máy chưa đọc xong thì coi như còn đủ, để không báo sai trong chốc lát. */
+  const conAnh = (tep: string) => !anhCho || tep in anh || tep in anhCho;
+  const ghep = (cu: CapMon, laMoi: boolean, homNay: string): MucMon => {
+    const goc = thanhGiaTriMon(cu);
+    const sua = nhapCua(nhap, cu.mon.slug);
+    const daSua = oDaSuaMon(goc, sua);
+    const moi = gopMon(cu, sua, (mauMoi) => timAnhKe(anh, cu.mon.slug, mauMoi), homNay);
+    const loi = daSua.length || laMoi ? xetMon(moi, ke, conAnh) : {};
+    return { cu, laMoi, goc, sua, daSua, moi, loi, anh: moi.mon.anh[0] && timAnh(moi.mon.anh[0].tep) };
+  };
+  /** chi: chỉ lấy những món đang soạn này, lúc đưa lên. Mã món chia theo thứ tự nên không bị nhảy số. */
+  const ghepHet = (homNay?: string, chi?: readonly string[]): MucMon[] => {
+    const co = mon.map((m) => ghep({ mon: m, en: monEn[m.slug]! }, false, homNay ?? m.capNhat));
+    const dsMa = mon.map((m) => m.ma);
+    const soan = Object.keys(nhap).flatMap((k) => {
+      const [s = "", o] = k.split("/");
+      if (o !== MOI || mon.some((m) => m.slug === s) || (chi && !chi.includes(s))) return [];
+      const ma = maKeTiep(dsMa);
+      dsMa.push(ma);
+      return [ghep(monTrong(s, ma, homNay ?? ""), true, homNay ?? "")];
+    });
+    return [...co, ...soan];
+  };
+  const ds = ghepHet();
+  const dangSoan = ds.filter((m) => m.laMoi);
   const dangMo = slug ? ds.find((m) => m.cu.mon.slug === slug) : undefined;
+  /** Món đang soạn mà chưa xong thì để lại, không chặn các món khác, trừ khi chủ shop đang mở chính món đó. */
+  const seGui = (m: MucMon) => (m.laMoi ? !conSai(m) || m.cu.mon.slug === slug : m.daSua.length > 0);
+  const gom = ds.filter(seGui);
 
-  const ghiO = (o: OMon, x: string) => {
-    datNhap((cu) => ({ ...cu, [khoaO(slug, o)]: x }));
+  const ghiO = (o: OMon, x: string | ((cu: string) => string)) => {
+    const khoa = khoaO(slug, o);
+    const goc = dangMo?.goc[o] ?? "";
+    datNhap((cu) => ({ ...cu, [khoa]: typeof x === "string" ? x : x(cu[khoa] ?? goc) }));
     datTrangThai((cu) => (cu.loai === "cho" ? cu : { loai: "yen" }));
   };
+  const boNhap = (ds: readonly string[]) =>
+    datNhap((cu) => Object.fromEntries(Object.entries(cu).filter(([k]) => !ds.some((s) => cuaMon(s)(k)))));
+  const slugDangDung = (s: string) =>
+    ds.some((m) => m.cu.mon.slug === s) || mon.some((m) => m.slugCu?.includes(s) ?? false);
 
   const gui = async (e: FormEvent) => {
     e.preventDefault();
-    if (!dangSua.length) return;
-    const sai = dangSua.filter((m) => Object.keys(m.loi).length);
+    if (!gom.length) return;
+    const sai = gom.filter(conSai);
     if (sai.length) {
       datDaCham(new Set(sai.flatMap((m) => O_MON.map((o) => khoaO(m.cu.mon.slug, o)))));
       datTrangThai({ loai: "con-sai" });
@@ -146,13 +195,19 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
       return;
     }
     const homNay = ngayVn(bayGio());
-    const moi = mon.map((m) => ghep(m, homNay).moi);
+    const moi = ghepHet(
+      homNay,
+      gom.map((m) => m.cu.mon.slug),
+    ).map((m) => m.moi);
     const monMoi = moi.map((m) => m.mon);
+    const dungAnh = new Set(monMoi.flatMap((m) => [...m.anh, ...Object.values(m.ke ?? {})].map((a) => a.tep)));
+    const anhMoi = Object.entries(anhCho ?? {}).filter(([t]) => dungAnh.has(t) && !(t in anh));
     const noiDung: NoiDung = {
       ...ban.noiDung,
       mon: monMoi,
       monEn: Object.fromEntries(moi.map((m) => [m.mon.slug, m.en])),
       dip: gopNhom(dip, monMoi),
+      anh: { ...anh, ...Object.fromEntries(anhMoi.map(([t, a]) => [t, a.thongSo])) },
     };
     try {
       kiemTep(noiDung);
@@ -166,22 +221,35 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
         return viet === vietJson(ban.noiDung[t]) ? [] : [[t, viet]];
       }),
     );
-    const ma = await dua({ tep, ma: ban.ma, loiGhi: [chu.loiGhi, dangSua.map(tomTat).join("; ")], taiLai: tai });
+    const ma = await dua({
+      tep,
+      ma: ban.ma,
+      anh: Object.fromEntries(anhMoi.map(([t, a]) => [duongAnhShop(t, a.thongSo.ma), a.blob])),
+      loiGhi: [chu.loiGhi, gom.map(tomTat).join("; ")],
+      taiLai: tai,
+    });
     if (!ma) return;
-    // Chỉ bỏ những ô vừa gửi, ô nào gõ thêm trong lúc đợi thì giữ.
-    datNhap((cu) => Object.fromEntries(Object.entries(cu).filter(([k, x]) => x !== nhap[k])));
+    // Chỉ bỏ những ô vừa gửi. Ô nào gõ thêm trong lúc đợi và món còn đang soạn thì giữ.
+    const daGui = (k: string) => gom.some((m) => cuaMon(m.cu.mon.slug)(k));
+    datNhap((cu) => Object.fromEntries(Object.entries(cu).filter(([k, x]) => x !== nhap[k] || !daGui(k))));
     datBan({ ...ban, noiDung });
     await tai(ma);
   };
 
-  const nhac = dangSua
+  const chuaXemAnh = gom
+    .filter((m) => !m.laMoi)
     .map((m) => ({ ten: m.cu.mon.ten, o: chuaDich(m.daSua) }))
     .filter((x) => x.o.length)
     .map((x) => {
       const o = x.o.map(tenOMon).join(", ");
       // Dòng trên đã có tên món, sửa một món thì khỏi nhắc lại.
-      return dangSua.length > 1 ? `${x.ten} (${o})` : o;
+      return gom.length > 1 ? `${x.ten} (${o})` : o;
     });
+  const deLai = dangSoan.filter((m) => !seGui(m)).map((m) => m.moi.mon.ten);
+  const nhac = [
+    chuaXemAnh.length ? chu.tiengAnh.nhac(chuaXemAnh.join(", ")) : "",
+    deLai.length ? chu.moi.nhac(deLai.join(", ")) : "",
+  ].filter(Boolean);
 
   return (
     <form onSubmit={(e) => void gui(e)} noValidate>
@@ -194,13 +262,28 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
           daCham={(o) => daCham.has(khoaO(slug, o))}
           khiCham={(o) => datDaCham((cu) => new Set(cu).add(khoaO(slug, o)))}
           khiGo={ghiO}
+          timAnh={timAnh}
+          khiThemAnh={themAnh}
+          khiHetHan={khiHetHan}
+          khiBoMoi={() => {
+            boNhap([slug]);
+            moMon("");
+          }}
         />
       ) : (
         <>
           <h1>{chu.de}</h1>
           <p className="mt-4 max-w-[56ch] text-[1.1rem]">{slug ? chu.khongCo : chu.ta}</p>
+          <MonMoi
+            daDung={slugDangDung}
+            khiTao={(s, ten) => {
+              datNhap((cu) => ({ ...cu, [khoaO(s, MOI)]: "1", [khoaO(s, "ten")]: ten }));
+              moMon(s);
+            }}
+          />
+          {dangSoan.length > 0 && <DanhSach de={chu.moi.de} ds={dangSoan} />}
           {(["nhan-dat", "sap-co"] as const).map((t) => (
-            <DanhSach key={t} de={chu.trangThai[t]} ds={ds.filter((m) => m.moi.mon.trangThai === t)} />
+            <DanhSach key={t} de={chu.trangThai[t]} ds={ds.filter((m) => !m.laMoi && m.moi.mon.trangThai === t)} />
           ))}
           <Muc de={chuQuanTri.banCu.de} ta={chuQuanTri.banCu.taMon}>
             <BanCu
@@ -209,7 +292,8 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
               khiHong={hong}
               khiLay={(cu) => {
                 const moi = nhapTuBanCu(ds, cu);
-                datNhap(moi);
+                const soan = (k: string) => dangSoan.some((m) => cuaMon(m.cu.mon.slug)(k));
+                datNhap((x) => ({ ...Object.fromEntries(Object.entries(x).filter(([k]) => soan(k))), ...moi }));
                 datTrangThai({ loai: "yen" });
                 return Object.keys(moi).length > 0;
               }}
@@ -218,11 +302,12 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
         </>
       )}
       <ThanhDua
-        daSua={dangSua.map(tomTat)}
-        nhac={nhac.length ? chu.tiengAnh.nhac(nhac.join(", ")) : undefined}
+        daSua={gom.map(tomTat)}
+        nhac={nhac.join(" ") || undefined}
         trangThai={trangThai}
         khiBo={() => {
-          datNhap({});
+          boNhap(gom.map((m) => m.cu.mon.slug));
+          if (dangMo?.laMoi) moMon("");
           datDaCham(new Set());
           datTrangThai({ loai: "yen" });
         }}
@@ -232,7 +317,8 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
   );
 }
 
-const tomTat = (m: MucMon) => `${m.cu.mon.ten} (${m.daSua.map(tenOMon).join(", ")})`;
+const tomTat = (m: MucMon) =>
+  m.laMoi ? `${m.moi.mon.ten} (${chu.monMoi})` : `${m.cu.mon.ten} (${m.daSua.map(tenOMon).join(", ")})`;
 
 /** Món nào cũng có ở cả hai bản thì lấy lại từng ô khác nhau. Món chỉ có ở một bản thì để yên. */
 function nhapTuBanCu(ds: readonly MucMon[], cu: Partial<Record<TenTep, object>>): Nhap {
@@ -258,16 +344,16 @@ function DanhSach({ de, ds }: { de: string; ds: MucMon[] }) {
       <h2 className="text-[clamp(1.75rem,2.7vw,2.5rem)]">{de}</h2>
       {!ds.length && <p className="mt-3 text-phu">{chu.trong}</p>}
       <ul className="mt-4 grid gap-x-[5vw] border-b border-vien lg:grid-cols-2">
-        {ds.map(({ cu, moi, daSua, loi, anh }) => (
+        {ds.map(({ cu, laMoi, moi, daSua, loi, anh }) => (
           <li key={cu.mon.slug} id={`mon-${cu.mon.slug}`} className="border-t border-vien">
             <a href={`#mon/${cu.mon.slug}`} className="flex items-center gap-4 py-3">
-              <Anh anh={anh} sizes="80px" trangTri className="size-20 flex-none rounded-[6px] object-cover" />
+              <Hinh anh={anh} sizes="80px" className="size-20 flex-none rounded-[6px] object-cover" />
               <span className="grid min-w-0 flex-auto gap-0.5">
                 <span className="text-[1.1rem] font-semibold">{moi.mon.ten}</span>
-                <span className="text-phu">{hienGia({ giaTu: false, ...moi.mon }, "vi")}</span>
-                {daSua.length > 0 && (
+                {moi.mon.gia > 0 && <span className="text-phu">{hienGia({ giaTu: false, ...moi.mon }, "vi")}</span>}
+                {(laMoi || daSua.length > 0) && (
                   <span className="text-[.95rem] font-semibold text-nhan">
-                    {Object.keys(loi).length ? chu.conSai : chu.daSua}
+                    {laMoi ? chu.moi.con(Object.keys(loi).length) : Object.keys(loi).length ? chu.conSai : chu.daSua}
                   </span>
                 )}
               </span>

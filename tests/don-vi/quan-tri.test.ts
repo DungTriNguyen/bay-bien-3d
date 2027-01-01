@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { docGoi, vietJson, xetKhoa } from "@/domain/quan-tri";
+import { docGoi, laGuiAnh, vietJson, xetKhoa } from "@/domain/quan-tri";
 
 const A = "a".repeat(40);
 const goi = (cach: string, duong: string, than: unknown = "") => {
@@ -50,6 +50,24 @@ describe("lời gọi GitHub mà trang quản trị được phép làm", () => 
     ])
       expect(cay(tep("src/content/shop.json"), x), JSON.stringify(x)).toBeNull();
     expect(goi("POST", "git/trees", { tree: [tep("src/content/shop.json")] })).toBeNull();
+  });
+
+  it("trỏ được tới khối ảnh, nhưng chỉ ở thư mục ảnh tải lên và đúng kiểu tên", () => {
+    const anh = (path: string, them: object = { sha: A }) => ({ path, mode: "100644", type: "blob", ...them });
+    const cay = (x: unknown) => goi("POST", "git/trees", { base_tree: A, tree: [x] });
+    expect(cay(anh("anh-shop/chau-cay-1a2b.s1a2b3c4d.jpg"))).not.toBeNull();
+    expect(cay(anh("anh-shop/ke-chau-cay-xam-da-1a2b.s1a2b3c4d.png"))).not.toBeNull();
+    for (const x of [
+      anh("anh-shop/chau-cay-1a2b.1a2b3c4d.jpg"),
+      anh("anh-shop/chau.s1a2b3c4d.svg"),
+      anh("anh-shop/../src/app/a.s1a2b3c4d.jpg"),
+      anh("public/anh/chau.s1a2b3c4d.jpg"),
+      anh("src/content/mon.json"),
+      anh("anh-shop/chau.s1a2b3c4d.jpg", { sha: null }),
+      anh("anh-shop/chau.s1a2b3c4d.jpg", { content: "chữ" }),
+    ])
+      expect(cay(x), JSON.stringify(x)).toBeNull();
+    expect([laGuiAnh("POST", "git/blobs"), laGuiAnh("GET", "git/blobs")]).toEqual([true, false]);
   });
 
   it("chỉ nối thêm vào main, không ép ghi đè lịch sử", () => {

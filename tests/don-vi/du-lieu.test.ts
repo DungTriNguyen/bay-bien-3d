@@ -36,17 +36,17 @@ describe("nhóm món", () => {
 
 describe("dữ liệu sai thì dừng", () => {
   it("món thật còn ảnh mượn, thiếu ảnh thật, thiếu ảnh tách nền hoặc thiếu ngày in thử", () => {
-    expect(suaMon("hop-khac", that)).toThrow(/ảnh món thật/);
+    expect(suaMon("hop-khac", that)).toThrow(/chưa có ảnh món shop in/);
     expect(suaMon("hop-khac", { ...that, anh: anhThat, ngayInThu: undefined })).toThrow(/ngày in thử/);
     expect(suaMon("binh-mau", { ...that, anh: anhThat, ke: undefined })).toThrow(/ảnh tách nền/);
     expect(suaMon("hop-khac", { ...that, anh: anhThat })).not.toThrow();
   });
-  it("món có điện chưa có kết luận hợp quy thì chỉ được là món mẫu hoặc sắp có", () => {
+  it("món có điện chưa có kết luận hợp quy thì chưa nhận đặt được, kể cả món mẫu", () => {
     const monThat = { ...that, anh: anhThat, dien: {} };
     expect(suaMon("hop-khac", monThat)).toThrow(/hợp quy/);
     expect(suaMon("sap-co-mau", monThat)).not.toThrow();
     expect(suaMon("hop-khac", { ...monThat, dien: { ketLuan: "Không thuộc diện, xem 10/01/2027" } })).not.toThrow();
-    expect(suaMon("hop-khac", { dien: {} })).not.toThrow();
+    expect(suaMon("hop-khac", { dien: {} })).toThrow(/hợp quy/);
   });
   it("thiếu tiêu đề, thiếu lời tả ảnh, thiếu ảnh, sai nhóm, sai màu, trùng địa chỉ, trùng mã", () => {
     expect(suaMon("hop-khac", { seo: { ...monKhac.seo, tieuDe: "" } })).toThrow();
@@ -72,6 +72,18 @@ describe("mẫu lấy theo giấy phép", () => {
   });
   it("món thật không dùng ảnh của tác giả mẫu, phải là ảnh món shop in", () => {
     expect(suaMon("hop-khac", { ...that, anh: [...anhThat, ...monKhac.anh] })).toThrow(/ảnh của người khác/);
+  });
+  it("shop thay hết hình trên kệ bằng ảnh của mình thì thôi ghi nguồn ảnh cũ", async () => {
+    const anh = duLieuMau.anh as Record<string, object>;
+    const nguonAnh = [
+      { anh: "Hình trên kệ của chậu mẫu", mon: "chau-mau", nguoiChup: "Tác giả mẫu", link: "https://vi-du.vn/1" },
+      { anh: "Ảnh xưởng in của người khác", nguoiChup: "Người chụp", link: "https://vi-du.vn/2" },
+    ];
+    const conLai = async (them: object) =>
+      (await voi({ nguonAnh, anh: { ...anh, ...them } }).nguonAnh()).map((x) => x.nguoiChup);
+    expect(await conLai({})).toEqual(["Tác giả mẫu", "Người chụp"]);
+    expect(await conLai({ "ke-chau-xam": { ...anh["ke-chau-xam"], ma: "s11aa22bb" } })).toEqual(["Người chụp"]);
+    expect(() => voi({ nguonAnh: [{ ...nguonAnh[0], mon: "khong-co" }] })).toThrow(/không có món/);
   });
 });
 

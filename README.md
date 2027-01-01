@@ -21,7 +21,7 @@ Mở http://localhost:3000. Sửa tệp là trang tự đổi. Muốn tắt thì
 | `npm run dev` | Chạy web để sửa |
 | `npm test` | Thử luật: giá, xếp kệ, link, dữ liệu |
 | `npm run typecheck`, `npm run lint` | Kiểm kiểu và cách viết |
-| `npm run anh` | Thu nhỏ ảnh gốc trong `assets-src/`, dựng lại ảnh chia sẻ |
+| `npm run anh` | Thu nhỏ ảnh gốc trong `assets-src/` và `anh-shop/`, dựng lại ảnh chia sẻ |
 | `npm run preview` | Build rồi chạy trên trình giả lập của Cloudflare, ở http://localhost:8787 |
 | `npm run kiem-seo`, `npm run e2e` | Kiểm SEO và bấm thử web. Cần `npm run preview` đang chạy |
 
@@ -31,14 +31,16 @@ Tệp `.env` chỉ nằm trên máy. `DEPLOY_ENV=preview` thì mọi trang chặ
 
 ## Trang quản trị
 
-Mở `/quan-tri` trên web, làm theo ba bước để tạo khóa GitHub và dán vào, mỗi máy một lần. Hiện sửa được link chat, người bán và con số cam kết. Bấm "Đưa lên web" là thành một commit trên `main`, khoảng 2 phút sau khách thấy bản mới. Cuối trang có các bản cũ để lấy lại.
+Mở `/quan-tri` trên web, làm theo ba bước để tạo khóa GitHub và dán vào, mỗi máy một lần. Hiện sửa được link chat, người bán, con số cam kết và các món, thêm được món mới và ảnh chụp bằng điện thoại. Bấm "Đưa lên web" là thành một commit trên `main`, khoảng 2 phút sau khách thấy bản mới. Cuối trang có các bản cũ để lấy lại.
 
 Mất máy hay lộ khóa thì xóa khóa ở [danh sách khóa của GitHub](https://github.com/settings/personal-access-tokens).
 
 ## Thêm món, thêm kệ
 
-1. Để ảnh gốc vào `assets-src/`. Ảnh tách nền cho kệ đặt tên bắt đầu bằng `ke-`. Chạy `npm run anh`.
-2. Sửa món đang có thì vào `/quan-tri`. Thêm món vào `src/content/mon.json`, hoặc thêm kệ vào `src/content/ke.json`. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
+Món thì thêm và sửa ở `/quan-tri`, cả ảnh. Kệ bày sẵn thì còn sửa trong tệp:
+
+1. Thêm kệ vào `src/content/ke.json`, phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
+2. Ảnh gốc làm trên máy tính thì để vào `assets-src/` rồi chạy `npm run anh`. Ảnh tải lên từ `/quan-tri` nằm ở `anh-shop/`, web tự làm các cỡ mỗi lần dựng.
 3. Chạy `npm test`. Thiếu ảnh, thiếu bản dịch, sai mã hay trùng địa chỉ thì có câu báo chỗ sai.
 
 Mã món đã dùng thì không dùng lại cho món khác, kể cả khi món cũ nghỉ bán.

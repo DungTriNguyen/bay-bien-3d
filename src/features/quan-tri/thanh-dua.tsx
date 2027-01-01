@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { chuQuanTri, type LoiDua } from "@/shared/config/chu-quan-tri";
 import { daLenWeb, docPhien } from "./goi";
 import { ghiNho, KHOA_VUA_DUA } from "./nho";
@@ -38,6 +38,8 @@ type Props = {
 
 /** Thanh dính cuối màn hình, chỉ hiện khi có chỗ đã sửa hoặc có tin về lần đưa lên gần nhất. */
 export function ThanhDua({ daSua, nhac, trangThai, khiBo, khiXong }: Props) {
+  /** Bỏ là mất hết phần đang gõ, nên phải bấm hai lần. */
+  const [hoiBo, datHoiBo] = useState(false);
   const ma = trangThai.loai === "cho" ? trangThai.ma : "";
   const luc = trangThai.loai === "cho" ? trangThai.luc : 0;
   useEffect(() => {
@@ -77,8 +79,17 @@ export function ThanhDua({ daSua, nhac, trangThai, khiBo, khiXong }: Props) {
         </div>
         {(daSua.length > 0 || dang) && (
           <div className="flex flex-auto flex-wrap justify-end gap-3 sm:flex-none">
-            <button type="button" className="nut nut-vien" onClick={khiBo} disabled={dang}>
-              {chu.bo}
+            <button
+              type="button"
+              className="nut nut-vien"
+              onClick={() => {
+                if (hoiBo) khiBo();
+                datHoiBo(!hoiBo);
+              }}
+              onBlur={() => datHoiBo(false)}
+              disabled={dang}
+            >
+              {hoiBo ? chu.boThat : chu.bo}
             </button>
             <button type="submit" className="nut nut-chinh flex-auto" disabled={dang}>
               {dang ? chu.dang : chu.nut}

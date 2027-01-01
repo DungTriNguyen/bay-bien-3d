@@ -31,10 +31,10 @@ export const traLoi = (ma: number, noiDung?: object, cookie?: string) =>
     },
   });
 
-/** Không tới được GitHub thì trả null. */
+/** duong trống là hỏi chính repo. Không tới được GitHub thì trả null. */
 export async function goiGitHub(khoa: string, cach: string, { duong, than }: Goi): Promise<Response | null> {
   try {
-    return await fetch(`https://api.github.com/repos/${KHO_GITHUB}/${duong}`, {
+    return await fetch(`https://api.github.com/repos/${KHO_GITHUB}${duong && `/${duong}`}`, {
       method: cach,
       headers: {
         accept: "application/vnd.github+json",

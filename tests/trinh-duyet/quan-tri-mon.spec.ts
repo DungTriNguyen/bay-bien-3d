@@ -186,7 +186,7 @@ for (const [rong, giaoDien] of [
       const nho = await page.evaluate(() =>
         [
           ...document.querySelectorAll<HTMLElement>(
-            "button, a, summary, label:has(input), input:not([type=checkbox], [type=radio]), textarea",
+            "button, a, summary, label:has(input), input:not([type=checkbox], [type=radio], [type=file]), select, textarea",
           ),
         ]
           .filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44)

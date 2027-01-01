@@ -25,6 +25,22 @@ async function goi<T>(duong: string, cach = "GET", than?: object): Promise<T> {
   return (await r.json()) as T;
 }
 
+/** Bỏ nền một ảnh JPEG, trả về PNG. Máy chủ không tách được, hoặc hết lượt trong tháng, thì trả null. */
+export async function tachNen(anh: Blob): Promise<Blob | null> {
+  const r = await fetch("/api/quan-tri/tach-nen", { method: "POST", body: anh }).catch(() => null);
+  if (r?.ok) return r.blob();
+  if (r?.status === 503) return null;
+  throw new LoiGoi((r && THEO_MA[r.status]) ?? "mang");
+}
+
+const base64 = (blob: Blob): Promise<string> =>
+  new Promise((xong, hong) => {
+    const doc = new FileReader();
+    doc.onload = () => xong(String(doc.result).split(",")[1] ?? "");
+    doc.onerror = () => hong(doc.error);
+    doc.readAsDataURL(blob);
+  });
+
 export type Phien = { vao: boolean; ban: string };
 export type LoiVao = "sai" | "loai-cu" | "khong-quyen" | "mang";
 
@@ -92,21 +108,35 @@ export async function taiBanCu(commit: string, ds: readonly TenTep[]): Promise<P
 
 /**
  * Ghi các tệp đã đổi thành một commit trên main, trả về mã commit. Chỉ cần so các tệp sắp ghi:
- * main có thêm việc khác thì cứ nối vào sau.
+ * main có thêm việc khác thì cứ nối vào sau. anh: ảnh mới, theo đường dẫn trong repo.
  */
 export async function duaLen(
   tep: Partial<Record<TenTep, string>>,
   maLucDoc: Partial<Record<TenTep, string>>,
   loiGhi: string,
+  anh: Record<string, Blob> = {},
 ): Promise<string> {
   const ds = Object.entries(tep) as [TenTep, string][];
   const dau = await docDau();
   const nay = await Promise.all(ds.map(([ten]) => docTep(ten, dau)));
   if (nay.some((t, i) => t.ma !== maLucDoc[ds[i]![0]])) throw new LoiGoi("xung-dot");
+  // Gửi lần lượt, vì GitHub hạn chế ghi nhiều thứ cùng lúc.
+  const khoi: { path: string; sha: string }[] = [];
+  for (const [path, blob] of Object.entries(anh)) {
+    const { sha } = await goi<{ sha: string }>("git/blobs", "POST", {
+      encoding: "base64",
+      content: await base64(blob),
+    });
+    khoi.push({ path, sha });
+  }
   const goc = await goi<{ tree: { sha: string } }>(`git/commits/${dau}`);
   const cay = await goi<{ sha: string }>("git/trees", "POST", {
     base_tree: goc.tree.sha,
-    tree: ds.map(([ten, content]) => ({ path: TEP[ten], mode: "100644", type: "blob", content })),
+    tree: [...ds.map(([ten, content]) => ({ path: TEP[ten], content })), ...khoi].map((x) => ({
+      ...x,
+      mode: "100644",
+      type: "blob",
+    })),
   });
   const moi = await goi<{ sha: string }>("git/commits", "POST", { message: loiGhi, tree: cay.sha, parents: [dau] });
   await goi("git/refs/heads/main", "PATCH", { sha: moi.sha, force: false });
