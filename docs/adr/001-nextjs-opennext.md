@@ -34,5 +34,5 @@ Web chạy trên máy chủ thật của Cloudflare từ 01/01/2027. Repo nối 
 ## Hệ quả
 
 - **Dễ hơn:** dùng lại cấu hình, kiến trúc tầng, bộ hàm SEO và cách đưa lên.
-- **Khó hơn:** thêm món hoặc thêm kệ phải build và đưa lên lại, vì chưa có trang quản trị.
-- **Xem lại khi:** OpenNext ngừng theo kịp Next.js, hoặc khi làm trang quản trị. Code giữ đúng chuẩn Next.js để còn đường đổi.
+- **Khó hơn:** đổi nội dung là phải dựng lại web. Trang quản trị cũng đi theo đường đó (ADR-008).
+- **Xem lại khi:** OpenNext ngừng theo kịp Next.js, hoặc khi cần nội dung đổi ngay trong vài giây. Code giữ đúng chuẩn Next.js để còn đường đổi.

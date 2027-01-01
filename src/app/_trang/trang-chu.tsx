@@ -39,13 +39,14 @@ const monBuoc = (tu: readonly MonTu[], i: number) => tu[Math.floor((i * tu.lengt
 /** Thứ tự và màu từng mảng theo docs/trai-nghiem.md mục 1. Phần ảnh thật chưa có vì shop chưa chụp ảnh. */
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
-  const [tuKe, dsKe, macDinh, dsMon, khoan, hoi] = await Promise.all([
+  const [tuKe, dsKe, macDinh, dsMon, khoan, hoi, shop] = await Promise.all([
     kho.tuKe(),
     kho.dsKe(),
     kho.keMacDinh(),
     kho.dsMon(),
     kho.dieuKhoan(),
     kho.hoiDap(),
+    kho.shop(),
   ]);
   const chu = chuKeTheo(nn);
   const t = chu.nha;
@@ -94,7 +95,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
 
   return (
     <>
-      <JsonLd data={shopLd(nn)} />
+      <JsonLd data={shopLd(nn, shop)} />
       <JsonLd data={webLd(nn)} />
       {tuKe.length < DU_KHAY ? [sanh, tuXep, khongMa] : [tuXep, khongMa, sanh]}
 

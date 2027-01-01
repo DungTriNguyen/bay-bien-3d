@@ -171,6 +171,11 @@ for (const nn of NGON_NGU) {
   }
 }
 
+const quanTri = await fetch(`${GOC}/quan-tri`);
+if (!quanTri.ok || !quanTri.headers.get("x-robots-tag")?.includes("noindex"))
+  bao("/quan-tri", `trang quản trị phải mở được và chặn Google, đang trả về ${quanTri.status}`);
+if (thay.has("/quan-tri")) bao("/quan-tri", "có link dẫn tới từ trang của khách");
+
 /** Địa chỉ xem thử workers.dev phải chặn Google ở cả trang lẫn ảnh, tên miền thật thì không được chặn nhầm. */
 const nhanChan = (duong: string, host: string) =>
   new Promise<string>((xong, hong) => {

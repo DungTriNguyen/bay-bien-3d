@@ -35,7 +35,8 @@ const baoMat = [
 const khongLenGoogle = [{ key: "X-Robots-Tag", value: "noindex" }];
 
 const nextConfig: NextConfig = {
-  env,
+  // BAN_WEB: mã commit đang được dựng, để trang quản trị biết web đã đổi chưa. Chạy trên máy thì để trống.
+  env: { ...env, BAN_WEB: process.env.WORKERS_CI_COMMIT_SHA ?? "" },
   poweredByHeader: false,
   reactStrictMode: true,
   // Ảnh thu nhỏ sẵn bằng scripts/anh.ts, không dùng bộ xử lý ảnh lúc chạy.
@@ -48,6 +49,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: baoMat },
       { source: "/xem-ke", headers: khongLenGoogle },
       { source: "/en/xem-ke", headers: khongLenGoogle },
+      { source: "/quan-tri", headers: khongLenGoogle },
       { source: "/:path*", has: [{ type: "host", value: "(?<ten>.*\\.workers\\.dev)" }], headers: khongLenGoogle },
     ];
   },

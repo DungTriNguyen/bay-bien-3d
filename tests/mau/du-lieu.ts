@@ -153,7 +153,18 @@ export const duLieuMau: DuLieuTho = {
     ]),
   ),
   hoiDap: [hoiMau],
-  dieuKhoan: { demo: true, baoLoiNgay: 7, datCocPhanTram: 50, suaHinhLan: 2, giaoHangNgay: [1, 3] },
+  dieuKhoan: {
+    demo: true,
+    baoLoiNgay: 7,
+    datCocPhanTram: 50,
+    suaHinhLan: 2,
+    giaoHangNgay: [1, 3],
+    capNhat: "2027-01-03",
+  },
+  shop: {
+    kenh: { zalo: "https://zalo.me/0900000000", messenger: null, instagram: null, telegram: null },
+    nguoiBan: { ten: "Người bán mẫu", diaChi: null, maSoThue: null },
+  },
   chinhSach: [
     {
       slug: "doi-tra",

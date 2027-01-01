@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import type { AnhDayDu, MonDayDu } from "@/domain/mon";
 import { duongTheo, MAC_DINH, NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
+import type { ThongTinShop } from "@/domain/shop";
 import { thuongHieu } from "@/shared/config/brand";
-import { lienHe } from "@/shared/config/lien-he";
-import { nguoiBan } from "@/shared/config/nguoi-ban";
 import bieuTuong from "@brand/logo/bieu-tuong/icon-512.png";
 import { duongDanAnh } from "@/shared/ui/anh";
 
@@ -67,8 +66,8 @@ const MA_SHOP = `${GOC}/#shop`;
 
 const tenDai = (nn: NgonNgu) => `${thuongHieu.ten}, ${thuongHieu.nganhHang[nn]}`;
 
-export function shopLd(nn: NgonNgu) {
-  const kenh = Object.values(lienHe).flatMap((k) => (k.link ? [k.link] : []));
+export function shopLd(nn: NgonNgu, { kenh: linkKenh, nguoiBan }: ThongTinShop) {
+  const kenh = Object.values(linkKenh).filter((k) => k !== null);
   return {
     "@context": "https://schema.org",
     "@type": "OnlineStore",

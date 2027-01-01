@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { getKho } from "@/data";
 import { laChuViet } from "@/domain/ngon-ngu";
+import { TEP, vietJson } from "@/domain/quan-tri";
 import { cacChu } from "../mau/cac-chu";
 
 /**
@@ -27,4 +29,11 @@ it("hàng thật qua hết phần kiểm, hai ngôn ngữ cùng số liệu, b�
   expect(JSON.stringify(await chu(vi))).not.toMatch(/\{\w+\}/);
   const sot = cacChu(await chu(en), /\.(goiY$|tacGia|thietKe|nguoiChup)/).filter(([, x]) => laChuViet(x));
   expect(sot).toEqual([]);
+});
+
+it("tệp mà trang quản trị ghi đang đúng kiểu viết của trang, nên lịch sử chỉ hiện dòng đã đổi", () => {
+  for (const tep of Object.values(TEP)) {
+    const chu = readFileSync(tep, "utf8").replaceAll("\r\n", "\n");
+    expect(vietJson(JSON.parse(chu)), tep).toBe(chu);
+  }
 });

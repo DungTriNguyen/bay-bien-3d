@@ -1,12 +1,18 @@
 import { z } from "zod";
+import { ngaySchema } from "./mon";
 
 export const dieuKhoanSchema = z.object({
   /** true: chủ shop chưa chốt. Trang ghi rõ là bản nháp và không lên Google. */
   demo: z.boolean(),
-  baoLoiNgay: z.number().int().positive(),
+  baoLoiNgay: z.number().int().min(1).max(90),
   datCocPhanTram: z.number().int().min(0).max(100),
-  suaHinhLan: z.number().int().positive(),
-  giaoHangNgay: z.tuple([z.number().int(), z.number().int()]),
+  suaHinhLan: z.number().int().min(1).max(20),
+  /** Từ mấy tới mấy ngày. */
+  giaoHangNgay: z
+    .tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])
+    .refine(([tu, den]) => tu <= den, "Số ngày giao đầu phải nhỏ hơn hoặc bằng số sau"),
+  /** Ngày đổi con số gần nhất. Trang có nêu các con số này lấy ngày mới hơn để báo cho Google. */
+  capNhat: ngaySchema,
 });
 export type DieuKhoan = z.infer<typeof dieuKhoanSchema>;
 

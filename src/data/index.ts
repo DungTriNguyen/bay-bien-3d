@@ -19,6 +19,7 @@ import { danDeu, taoTu, X_TOI_DA, type Khung } from "@/domain/ke";
 import { keBaySanSchema, monTu, type KeBaySan, type KeBaySanDayDu, type MonTu } from "@/domain/ke-bay-san";
 import { tongKe } from "@/domain/tin-ke";
 import { xepDip } from "@/domain/lich";
+import { shopSchema, type ThongTinShop } from "@/domain/shop";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import chinhSach from "@/content/chinh-sach.json";
 import chuDe from "@/content/chu-de.json";
@@ -28,6 +29,7 @@ import ke from "@/content/ke.json";
 import mauNhua from "@/content/mau-nhua.json";
 import mon from "@/content/mon.json";
 import nguonAnh from "@/content/nguon-anh.json";
+import shop from "@/content/shop.json";
 import bangAnh from "@/content/anh.json";
 import chinhSachEn from "@/content/en/chinh-sach.json";
 import chuDeEn from "@/content/en/chu-de.json";
@@ -60,12 +62,14 @@ export interface Kho {
   anh(a: AnhMon): AnhDayDu;
   hoiDap(): Promise<HoiDap[]>;
   dieuKhoan(): Promise<DieuKhoan>;
+  /** Link các kênh chat và thông tin người bán. */
+  shop(): Promise<ThongTinShop>;
   dsChinhSach(): Promise<ChinhSachDayDu[]>;
   nguonAnh(): Promise<NguonAnh[]>;
 }
 
 export type DuLieuTho = Record<
-  "mon" | "ke" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "chinhSach" | "nguonAnh",
+  "mon" | "ke" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "shop" | "chinhSach" | "nguonAnh",
   unknown
 >;
 
@@ -100,6 +104,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   const anhGoc = z.record(z.string(), thongSoAnhSchema).parse(tho.anh);
   const dsNguonAnh = z.array(nguonAnhSchema).parse(tho.nguonAnh);
   const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
+  const thongTinShop = shopSchema.parse(tho.shop);
   const hoi = dienHet(z.array(hoiDapSchema).parse(tho.hoiDap), khoan, nn);
   const dsChinhSach: ChinhSach[] = dienHet(z.array(chinhSachSchema).parse(tho.chinhSach), khoan, nn);
   const coSeo = [...dsMon, ...dsKeTho, ...dsDip, ...dsChinhSach];
@@ -223,12 +228,13 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     anh,
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
+    shop: async () => thongTinShop,
     dsChinhSach: async () => chinhSachDayDu,
     nguonAnh: async () => dsNguonAnh,
   };
 }
 
-const thoVi = { mon, ke, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, chinhSach, nguonAnh };
+const thoVi = { mon, ke, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, shop, chinhSach, nguonAnh };
 
 /** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
 const doc: Record<NgonNgu, () => DuLieuTho> = {

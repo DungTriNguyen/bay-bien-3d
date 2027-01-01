@@ -2,7 +2,7 @@
 
 Đọc `docs/ke-hoach.md` trước. Đụng tới cái kệ thì đọc `docs/trai-nghiem.md`, đụng tới giao diện hay lời lẽ thì đọc `brand/README.md`. Trả lời chủ shop bằng tiếng Việt.
 
-- Chỉ commit, push, deploy khi chủ shop đồng ý. Mỗi việc một nhánh và PR, không đẩy thẳng `main`.
+- Chỉ commit, push, deploy khi chủ shop đồng ý. Mỗi việc một nhánh và PR, không đẩy thẳng `main`. Gộp vào `main` là web đổi theo.
 - **Repo công khai:** không để giá vốn, lợi nhuận, nhà cung cấp, thông tin khách, khóa bí mật. Những thứ đó để ở thư mục `rieng/` trên máy, Git đã bỏ qua, không bao giờ đưa lên GitHub.
 - Không bịa đánh giá, số đã bán, chứng nhận, thông số. Dữ liệu mẫu gắn `demo: true`.
 - **Không dùng lại mã.** Mã món (`P4-04`), id màu nhựa và id màu tường nằm trong link kệ khách đã gửi đi. Món nghỉ bán thì mã nghỉ theo, không gán cho món khác. Xem ADR-005.
@@ -36,7 +36,8 @@ src/app → src/data → src/content/*.json
 - **Thêm một món hay một kệ chỉ là thêm dữ liệu và ảnh**, không sửa code. Code và bài thử không gọi cứng slug của món nào.
 - **Hai ngôn ngữ** (ADR-004): tiếng Việt ở địa chỉ gốc và là mặc định, tiếng Anh thêm `/en`. Trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai.
 - Sửa chữ tiếng Việt thì sửa luôn bản tiếng Anh cùng tên: `src/content/en/*.json`, `src/shared/config/*.en.ts`. Thiếu câu thì build dừng.
-- Con số cam kết (cọc, số ngày báo lỗi, số lần sửa hình, ngày giao) chỉ nằm ở `src/content/dieu-khoan.json`. Trong bài viết `{baoLoiNgay}`, web tự điền.
+- Con số cam kết (cọc, số ngày báo lỗi, số lần sửa hình, ngày giao) chỉ nằm ở `src/content/dieu-khoan.json`. Trong bài viết `{baoLoiNgay}`, web tự điền. Link kênh chat và người bán nằm ở `src/content/shop.json`.
+- **Trang quản trị** (ADR-008): `/quan-tri`, chỉ tiếng Việt, luôn `noindex`, không link tới từ trang của khách. Nó là chỗ duy nhất được ghi thẳng `main`, và chỉ ghi tệp JSON trong `src/content/`. Muốn cho nó làm thêm việc gì trên GitHub thì sửa `src/domain/quan-tri.ts` kèm bài thử. Không thêm ô cho giá vốn, nhà cung cấp, khách hàng. Trước khi sửa `src/content/` bằng tay thì lấy `main` mới nhất, vì chủ shop có thể vừa sửa trên web.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.
 - Trang mới lấy tiêu đề và mô tả từ `pageMetadata()`, luật lên Google ở `domain/len-google.ts`.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.
