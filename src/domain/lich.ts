@@ -6,6 +6,9 @@ const MOT_NGAY = 86_400_000;
 const soNgay = (iso: string) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / MOT_NGAY);
 const homNay = (luc: number) => Math.floor((luc + 7 * 3_600_000) / MOT_NGAY);
 
+/** Ngày ở Việt Nam, viết kiểu 2027-03-08. */
+export const ngayVn = (luc: number): string => new Date(homNay(luc) * MOT_NGAY).toISOString().slice(0, 10);
+
 export function conBaoNhieuNgay(iso: string, luc: number): number {
   return soNgay(iso) - homNay(luc);
 }

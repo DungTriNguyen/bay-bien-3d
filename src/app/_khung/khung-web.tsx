@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import type { ComponentType, ReactNode } from "react";
 import icon192 from "@brand/logo/bieu-tuong/icon-192.png";
 import tao180 from "@brand/logo/bieu-tuong/apple-touch-icon-180.png";
@@ -12,23 +11,8 @@ import { chuTheo } from "@/shared/config/chu-theo";
 import { MA_DAT_GIAO_DIEN } from "@/shared/lib/giao-dien";
 import { diaChi } from "@/shared/lib/seo";
 import { DemXem } from "@/shared/ui/dem-xem";
+import { LOP_PHONG } from "./phong-chu";
 import "../globals.css";
-
-const phongDe = localFont({
-  src: "../../../brand/chu/web/phudu.woff2",
-  variable: "--f-d",
-  display: "swap",
-  weight: "300 900",
-  fallback: ["Georgia", "serif"],
-  adjustFontFallback: "Times New Roman",
-});
-const phongThan = localFont({
-  src: "../../../brand/chu/web/snpro.woff2",
-  variable: "--f-b",
-  display: "swap",
-  weight: "200 900",
-  fallback: ["Segoe UI", "sans-serif"],
-});
 
 /** Từng trang tự khai tiêu đề và luật lên Google qua pageMetadata, ở đây chỉ có phần dùng chung. */
 export const metadataChung: Metadata = {
@@ -56,9 +40,15 @@ type Props = {
 /** Khung html chung cho cả hai ngôn ngữ và trang 404. */
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
-  const [mon, dip, ke, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsKe(), kho.dsChinhSach()]);
+  const [mon, dip, ke, chinhSach, shop] = await Promise.all([
+    kho.dsMon(),
+    kho.dsDip(),
+    kho.dsKe(),
+    kho.dsChinhSach(),
+    kho.shop(),
+  ]);
   return (
-    <html lang={nn} className={`${phongDe.variable} ${phongThan.variable}`} suppressHydrationWarning>
+    <html lang={nn} className={LOP_PHONG} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN }} />
       </head>
@@ -71,9 +61,9 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
           <main id="noi-dung" tabIndex={-1}>
             {children}
           </main>
-          <ChanTrang nn={nn} mon={mon} dip={dip} ke={ke} chinhSach={chinhSach} />
+          <ChanTrang nn={nn} mon={mon} dip={dip} ke={ke} chinhSach={chinhSach} nguoiBan={shop.nguoiBan} />
           <ThanhDay />
-          <HopNhanTin />
+          <HopNhanTin link={shop.kenh} />
           {!khongThay && <DemXem />}
         </Nguon>
       </body>

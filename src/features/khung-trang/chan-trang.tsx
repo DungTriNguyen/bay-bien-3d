@@ -1,9 +1,11 @@
+import { KENH } from "@/domain/kenh";
 import type { DipDayDu, MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import type { NguoiBan as ThongTinNguoiBan } from "@/domain/shop";
 import { NutNhan } from "@/features/nhan-tin";
 import { thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
-import { lienHe } from "@/shared/config/lien-he";
+import { kenhNhan } from "@/shared/config/lien-he";
 import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
@@ -36,10 +38,17 @@ function Cot({ de, ds }: { de: string; ds: Muc[] }) {
   );
 }
 
-type Props = { nn: NgonNgu; mon: MonDayDu[]; dip: DipDayDu[]; ke: Trang[]; chinhSach: Trang[] };
+type Props = {
+  nn: NgonNgu;
+  mon: MonDayDu[];
+  dip: DipDayDu[];
+  ke: Trang[];
+  chinhSach: Trang[];
+  nguoiBan: ThongTinNguoiBan;
+};
 
 /** Cuối trang là cái tên to hết bề ngang màn hình, đứng trên nét kệ của nó. */
-export function ChanTrang({ nn, mon, dip, ke, chinhSach }: Props) {
+export function ChanTrang({ nn, mon, dip, ke, chinhSach, nguoiBan }: Props) {
   const chu = chuTheo(nn);
   // Chưa nhóm nào đủ món để có trang riêng thì dẫn thẳng tới từng món.
   const monBan = mon.filter((m) => m.trangThai === "nhan-dat").slice(0, 6);
@@ -51,7 +60,7 @@ export function ChanTrang({ nn, mon, dip, ke, chinhSach }: Props) {
           <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
           <h3 className="mt-5 mb-1 font-b text-base font-semibold tracking-normal text-tren-dam">{chu.nguoiBan.de}</h3>
-          <NguoiBan nn={nn} className="text-phu" />
+          <NguoiBan nn={nn} nguoiBan={nguoiBan} className="text-phu" />
           <NutGiaoDien coChu className="mt-3 inline-flex min-h-11 items-center gap-2 hover:underline" />
         </div>
         <Cot
@@ -67,9 +76,9 @@ export function ChanTrang({ nn, mon, dip, ke, chinhSach }: Props) {
         <div>
           <h2 className={DE}>{chu.chan.nhan}</h2>
           <ul>
-            {Object.values(lienHe).map((k) => (
-              <li key={k.ten}>
-                <NutNhan className={LK}>{k.ten}</NutNhan>
+            {KENH.map((k) => (
+              <li key={k}>
+                <NutNhan className={LK}>{kenhNhan[k].ten}</NutNhan>
               </li>
             ))}
           </ul>

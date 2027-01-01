@@ -29,6 +29,12 @@ Mở http://localhost:3000. Sửa tệp là trang tự đổi. Muốn tắt thì
 
 Tệp `.env` chỉ nằm trên máy. `DEPLOY_ENV=preview` thì mọi trang chặn Google.
 
+## Trang quản trị
+
+Mở `/quan-tri` trên web, làm theo ba bước để tạo khóa GitHub và dán vào, mỗi máy một lần. Hiện sửa được link chat, người bán và con số cam kết. Bấm "Đưa lên web" là thành một commit trên `main`, khoảng 2 phút sau khách thấy bản mới. Cuối trang có các bản cũ để lấy lại.
+
+Mất máy hay lộ khóa thì xóa khóa ở [danh sách khóa của GitHub](https://github.com/settings/personal-access-tokens).
+
 ## Thêm món, thêm kệ
 
 1. Để ảnh gốc vào `assets-src/`. Ảnh tách nền cho kệ đặt tên bắt đầu bằng `ke-`. Chạy `npm run anh`.

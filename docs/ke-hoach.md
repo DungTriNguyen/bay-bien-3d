@@ -1,6 +1,6 @@
-# BÀY BIỆN: KẾ HOẠCH WEB (v0.7)
+# BÀY BIỆN: KẾ HOẠCH WEB (v0.8)
 
-> Cập nhật: 01/01/2027. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
+> Cập nhật: 02/01/2027. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
 >
 > ❓ chỉ dung trả lời được. 🧪 số tạm, phải thay trước khi bán.
 >
@@ -12,6 +12,7 @@
 - **Repo:** https://github.com/DungTriNguyen/bay-bien-3d, công khai. Thư mục trên máy: `D:\bay-bien-3d`.
 - **Cách làm:** phần kỹ thuật (SEO, hai ngôn ngữ, luật giá, bài thử) chép từ web Khắc. **Phần nhìn thấy theo bộ nhận diện Bày Biện, không theo Khắc**, kể cả đầu trang.
 - **Đang ở đâu:** web đã ở địa chỉ tạm https://bay-bien-3d.nguyentridung21032003.workers.dev, chưa lên Google. Repo nối thẳng với Cloudflare, **gộp vào `main` là web đổi theo**.
+- **Đang làm:** phần khách xem đã xong, đang làm trang quản trị để dung tự sửa nội dung trên điện thoại.
 - **Mở web:** sau Khắc, khi đủ 6 món mở bán đã in thật và có ảnh. Mốc nhắm tới là cuối tháng 4/2027.
 
 ## 2. Đã chốt
@@ -33,6 +34,7 @@
 | Màu tường | Sáu màu chỉ làm tường phía sau món: kệ, ô tủ, mảng trang chủ. Chữ, nút, nền trang giữ mận, son, kem hồng | Đây là nét riêng của bộ nhận diện |
 | Nhật ký máy chủ | Không ghi địa chỉ trang khách mở | Link kệ có tên khách |
 | Đếm lượt | Đếm lượt mở trang, lượt mở hộp nhắn, lượt gửi. Không biết ai, không có tên hay kệ của khách. Cách xem số ở ADR-007 | Biết món nào đáng in tiếp mà vẫn giữ lời hứa không theo dõi khách |
+| Trang quản trị | Ở `/quan-tri`, lưu thẳng vào GitHub, khoảng 2 phút sau web đổi. Không có ô cho giá vốn hay thông tin khách, vì repo công khai. Lý do ở ADR-008 | Trang của khách vẫn nhanh, lùi lại được bản cũ, không tốn thêm tiền |
 | Mã món, id màu, id tường | Không bao giờ dùng lại mã cũ cho món khác | Link khách đã gửi phải còn đúng |
 
 ## 3. Sáu món mở bán, sáu món sắp có
@@ -134,17 +136,22 @@ Màn đầu trên điện thoại phải thấy đủ cái kệ, khay món, tổ
 
 ## 7. Thứ tự làm
 
-| PR | Nội dung | Chờ |
+| Phần | Nội dung | Chờ |
 |---|---|---|
 | 1. Bản đầu | Nhận diện, sáng tối, 12 món mẫu, 6 kệ bày sẵn, cái kệ kéo thả, `/xem-ke`, lời nhắn cả kệ, "Bày thử lên kệ", thước đo kệ nhà bạn, chính sách nháp, hai ngôn ngữ | |
 | 2. Soát trên máy | Tốc độ, giấy phép, hợp quy. Xong | |
 | 3. Theo bộ nhận diện | Làm lại phần nhìn thấy. Xong | |
 | 4. Mở bán 6 món | Kệ 3 món, trang chủ nhẹ hơn, khối người bán. Xong | |
-| 5. Đếm lượt | Đếm lượt xem và lượt nhắn shop, sửa kế hoạch cho khớp việc web đã lên mạng | |
-| 6. Hàng thật | In thử P4-04 và thử nước qua đêm, thay ảnh, số đo, giá. Ổn thì làm 5 món còn lại của đợt mở bán | dung in và chụp |
-| 7. Soát trên mạng | Tốc độ: xong, Lighthouse 100 điểm, LCP 1,1 giây. Còn Safari trên iPhone và trình duyệt trong Zalo | dung mở thử trên điện thoại |
-| 8. Mở web | Tên miền, link chat, người bán, chính sách, bỏ chữ nháp, mở cho Google | Các câu ở mục 8 |
-| 9. Đợt hai | In thêm P4-01 và P4-03 để đủ ba ống bút, trang "hộp đựng bút" tự hiện | Sáu món đầu bán ổn |
+| 5. Đếm lượt | Đếm lượt xem và lượt nhắn shop, sửa kế hoạch cho khớp việc web đã lên mạng. Xong | |
+| 6. Nốt phần khách xem | Món bày chung, link từng món ở chân trang, món to hơn khi kệ ít món. Xong | |
+| 7. Quản trị: thông tin shop | Đăng nhập, link chat, người bán, con số cam kết, nút "Đưa lên web", lấy lại bản cũ | |
+| 8. Quản trị: món | Thêm, sửa tên, giá, màu, số đo, chuyển "Sắp có" sang nhận đặt, cả tiếng Anh | |
+| 9. Quản trị: ảnh | Tải ảnh từ điện thoại, web tự thu nhỏ | |
+| 10. Quản trị: phần còn lại | Kệ bày sẵn, hỏi đáp, chính sách, xem số lượt | |
+| 11. Hàng thật | In thử P4-04 và thử nước qua đêm, thay ảnh, số đo, giá. Ổn thì làm 5 món còn lại của đợt mở bán | dung in và chụp |
+| 12. Soát trên mạng | Tốc độ: xong, Lighthouse 100 điểm, LCP 1,1 giây. Còn Safari trên iPhone và trình duyệt trong Zalo | dung mở thử trên điện thoại |
+| 13. Mở web | Tên miền, link chat, người bán, chính sách, bỏ chữ nháp, mở cho Google | Các câu ở mục 8 |
+| 14. Đợt hai | In thêm P4-01 và P4-03 để đủ ba ống bút, trang "hộp đựng bút" tự hiện | Sáu món đầu bán ổn |
 
 dung tự gộp từng PR. Chưa đưa lên tên miền thật và chưa mở cho Google khi còn dữ liệu mẫu.
 
@@ -157,8 +164,8 @@ Không câu nào chặn việc viết code.
 | Câu hỏi | Đang làm theo | Cần trước |
 |---|---|---|
 | Tự in hay đặt xưởng, máy gì, khổ, mấy màu? | Tự in, FDM, khổ 256 mm | In thử |
-| Link Zalo, Messenger, Instagram, Telegram? | Để trống, có nút chép lời nhắn | Mở web |
-| Tên, địa chỉ, mã số thuế của người bán? | Để trống, web ghi "đang cập nhật". Điền vào `src/shared/config/nguoi-ban.ts` | Mở web |
+| Link Zalo, Messenger, Instagram, Telegram? | Để trống, có nút chép lời nhắn. Có lúc nào thì tự điền ở trang quản trị | Mở web |
+| Tên, địa chỉ, mã số thuế của người bán? | Để trống, web ghi "đang cập nhật". Tự điền ở trang quản trị | Mở web |
 | Cọc, đổi trả, giao hàng? | Nháp: cọc 50%, báo lỗi trong 7 ngày, sửa hình 2 lần, giao 1 đến 3 ngày. Trang ghi rõ là nháp | Mở web |
 | Gửi hình cho khách duyệt trước khi in? | Có | Mở web |
 | Khi nào mở? | Cuối tháng 4/2027 | Hẹn lịch chụp |
@@ -167,10 +174,11 @@ Không câu nào chặn việc viết code.
 
 ## 9. Chưa làm ở bản đầu
 
-Trang quản trị, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel, thú nhỏ, đèn, giảm giá theo bộ, bài gợi ý ngoài trang kệ.
+Sổ đơn hàng, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel, thú nhỏ, đèn, giảm giá theo bộ, bài gợi ý ngoài trang kệ.
 
 ## Nhật ký
 
+- **v0.8 (02/01/2027):** dung chưa có tên miền, chưa in, chưa chốt kênh chat, muốn xong phần khách xem rồi làm trang quản trị. Chia trang quản trị thành bốn phần, chọn lưu vào GitHub (ADR-008). Link chat và người bán chuyển sang `src/content/shop.json`.
 - **v0.7 (01/01/2027):** web đã lên địa chỉ tạm vì repo được nối với Cloudflare, gộp vào `main` là web đổi theo. Đo tốc độ trên mạng xong, còn thử iPhone và Zalo. Thêm đếm lượt xem và lượt nhắn shop, không lưu gì về khách (ADR-007). Thêm hai câu cần dung: tên miền và hỏi Sở Công Thương. Ghi sẵn đợt hai.
 - **v0.6 (01/01/2027):** mở bán 6 món thay vì 12. Kệ mở sẵn còn 3 món, 347.000đ. Sáu kệ bày sẵn soạn lại thành loại 3 món và 5 món. Link kệ cũ có món chưa mở bán vẫn hiện đủ kệ, chỉ tính tiền và đặt phần đang bán. Món nhún khi chạm kệ, tổng tiền chạy số. Thêm khối người bán để trống. Trang chủ bớt bận máy (ADR-006).
 - **v0.5 (30/12/2026):** dung thấy web khác bộ nhận diện và giống web Khắc. Làm lại đầu trang, trang chủ, danh sách món, đầu trang món và chân trang theo bộ nhận diện. Đưa lại các mảng màu, ô tủ nhiều màu, vệt nắng và mảng đỏ mà bản đầu đã bỏ. Ba kệ bày sẵn ở trang chủ thành năm trên máy tính, không lặp cái kệ đầu trang.

@@ -29,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     kho.dieuKhoan(),
   ]);
   const camKet = trangCamKetLenGoogle(mon, khoan);
+  /** Trang có nêu con số cam kết thì đổi con số cũng là đổi trang. */
+  const moiHon = (ngay: string) => (ngay > khoan.capNhat ? ngay : khoan.capNhat);
   const trang = await Promise.all(DS_TRANG.map(async (d) => ({ d, len: await trangLenGoogle(d, kho) })));
   const that = mon.filter(monLenGoogle);
   const dipThat = dip.filter((d) => dipLenGoogle(d.slug, mon));
@@ -46,8 +48,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...keThat.map((k) => ({ duong: `/ke/${k.slug}`, lastModified: k.capNhat })),
     ...dipThat.map((d) => ({ duong: `/chu-de/${d.slug}`, lastModified: d.capNhat })),
-    ...trang.filter((t) => t.len).map(({ d }) => ({ duong: `/${d}`, lastModified: trangThongTin[d].capNhat })),
-    ...(camKet ? chinhSach.map((c) => ({ duong: `/chinh-sach/${c.slug}`, lastModified: c.capNhat })) : []),
+    ...trang
+      .filter((t) => t.len)
+      .map(({ d }) => {
+        const { camKet: coSo, capNhat } = trangThongTin[d];
+        return { duong: `/${d}`, lastModified: coSo ? moiHon(capNhat) : capNhat };
+      }),
+    ...(camKet ? chinhSach.map((c) => ({ duong: `/chinh-sach/${c.slug}`, lastModified: moiHon(c.capNhat) })) : []),
   ];
   return ds.flatMap(({ duong, ...con }) =>
     NGON_NGU.map((nn) => ({ url: diaChi(duong, nn), ...con, alternates: { languages: cacBan(duong) } })),

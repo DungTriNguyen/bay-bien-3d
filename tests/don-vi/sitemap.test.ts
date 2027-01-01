@@ -24,7 +24,7 @@ beforeEach(() => {
   tho = {
     ...duLieuMau,
     mon: thanhThat([]),
-    dieuKhoan: { ...(duLieuMau.dieuKhoan as object), demo: false },
+    dieuKhoan: { ...(duLieuMau.dieuKhoan as object), demo: false, capNhat: "2027-02-01" },
   };
 });
 
@@ -51,6 +51,13 @@ describe("sitemap", () => {
     expect(duong).toContain("/lam-rieng");
     for (const d of ["/mon/binh-mau", "/ke/ke-mot", "/ke/ke-hai", "/chu-de/nhom-du", "/cach-dat"])
       expect(duong).not.toContain(d);
+  });
+  it("đổi con số cam kết thì trang có nêu số đó báo ngày mới, trang khác giữ nguyên", async () => {
+    const { ds } = await doc();
+    const ngay = (d: string) => ds.find((x) => new URL(x.url).pathname === d)?.lastModified;
+    expect(ngay("/chinh-sach/doi-tra")).toBe("2027-02-01");
+    expect(ngay("/hoi-dap")).toBe("2027-02-01");
+    expect(ngay("/lien-he")).not.toBe("2027-02-01");
   });
   it("toàn món mẫu thì trống", async () => {
     tho = duLieuMau;
