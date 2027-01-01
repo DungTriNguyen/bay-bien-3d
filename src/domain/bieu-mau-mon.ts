@@ -164,13 +164,6 @@ export function gopMon(cu: CapMon, sua: Partial<GiaTriMon>, coAnh: (tep: string)
   return { mon: { ...mon, capNhat: homNay }, en };
 }
 
-/** Món rời nhóm thì bỏ khỏi danh sách đứng đầu của nhóm đó. */
-export const gopNhom = (dip: readonly DipTho[], mon: readonly MonTho[]): DipTho[] =>
-  dip.map((d) => {
-    const con = d.monDau?.filter((s) => mon.find((m) => m.slug === s)?.dip.includes(d.slug));
-    return con?.length === d.monDau?.length ? d : { ...d, monDau: con };
-  });
-
 export type LoiMon =
   | { loai: "sai" | "thieu" | "con-tieng-viet" }
   /** Bản tiếng Anh phải có đúng chừng này đoạn. */

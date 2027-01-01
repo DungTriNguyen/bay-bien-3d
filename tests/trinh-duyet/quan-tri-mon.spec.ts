@@ -114,7 +114,7 @@ test("mở bán món sắp có và cho rời nhóm", async ({ page }) => {
   const { gia, dau, mon } = await mo(page);
   const m = mon.find((x) => x.trangThai === "sap-co" && x.dip.length);
   test.skip(!m, "không còn món sắp có");
-  const nhom = doc<{ slug: string; ten: string; monDau: string[] }[]>(dau, NHOM);
+  const nhom = doc<{ slug: string; ten: string }[]>(dau, NHOM);
   await hang(page, m!.ten).click();
   await page.getByRole("radio", { name: "Nhận đặt" }).check();
   for (const d of nhom.filter((d) => m!.dip.includes(d.slug)))
@@ -123,7 +123,8 @@ test("mở bán món sắp có và cho rời nhóm", async ({ page }) => {
   await expect.poll(() => gia.commit.length).toBe(2);
   const moi = gia.commit[1]!;
   expect(dsMon(moi).find((x) => x.slug === m!.slug)).toMatchObject({ trangThai: "nhan-dat", dip: [] });
-  expect(doc<typeof nhom>(moi, NHOM).flatMap((d) => d.monDau)).not.toContain(m!.slug);
+  // Thứ tự trong nhóm để nguyên, món quay lại nhóm thì về chỗ cũ.
+  expect(moi.tep[NHOM]).toBe(dau.tep[NHOM]);
   expect(moi.tep[MON_EN]).toBe(dau.tep[MON_EN]);
 });
 

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import {
   chuaDich,
   gopMon,
-  gopNhom,
   oDaSuaMon,
   O_MON,
   thanhGiaTriMon,
@@ -152,7 +151,6 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
       ...ban.noiDung,
       mon: monMoi,
       monEn: Object.fromEntries(moi.map((m) => [m.mon.slug, m.en])),
-      dip: gopNhom(dip, monMoi),
     };
     try {
       kiemTep(noiDung);

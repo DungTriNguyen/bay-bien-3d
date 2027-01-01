@@ -27,7 +27,7 @@ export type TenTep = keyof typeof TEP;
 export const MOI_TEP = Object.keys(TEP) as TenTep[];
 
 /** Mỗi phần của trang quản trị ghi những tệp nào. */
-export const TEP_GHI = { shop: ["shop", "dieuKhoan"], mon: ["mon", "monEn", "dip"] } as const;
+export const TEP_GHI = { shop: ["shop", "dieuKhoan"], mon: ["mon", "monEn"] } as const;
 
 const MA = /^[0-9a-f]{40}$/;
 const TEP_NOI_DUNG = /^src\/content\/(en\/)?[a-z0-9]+(-[a-z0-9]+)*\.json$/;
