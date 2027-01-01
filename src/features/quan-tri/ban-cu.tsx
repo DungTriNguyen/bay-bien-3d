@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { NoiDungShop } from "@/domain/bieu-mau-shop";
+import type { TenTep } from "@/domain/quan-tri";
 import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 import { docBanCu, taiBanCu, type BanGhi } from "./goi";
 
@@ -15,10 +15,15 @@ const LUC = new Intl.DateTimeFormat("vi-VN", {
   minute: "2-digit",
 });
 
-type Props = { dangDung: NoiDungShop; khiLay: (cu: NoiDungShop) => boolean; khiHong: (e: unknown) => void };
+type Props = {
+  tep: readonly TenTep[];
+  /** Điền bản cũ vào các ô. Trả về false là bản đó giống bản đang dùng. */
+  khiLay: (cu: Partial<Record<TenTep, object>>) => boolean;
+  khiHong: (e: unknown) => void;
+};
 
 /** Các lần sửa trước, lấy từ lịch sử GitHub. Lấy lại chỉ là điền vào các ô, chưa đổi gì trên web. */
-export function BanCu({ dangDung, khiLay, khiHong }: Props) {
+export function BanCu({ tep, khiLay, khiHong }: Props) {
   const [ds, datDs] = useState<BanGhi[] | null>(null);
   const [dang, datDang] = useState(false);
   const [giong, datGiong] = useState("");
@@ -30,7 +35,7 @@ export function BanCu({ dangDung, khiLay, khiHong }: Props) {
   };
   const lay = (ma: string) =>
     chay(async () => {
-      const co = khiLay(await taiBanCu(ma, dangDung));
+      const co = khiLay(await taiBanCu(ma, tep));
       datGiong(co ? "" : ma);
       if (co) scrollTo({ top: 0 });
     });
@@ -41,7 +46,7 @@ export function BanCu({ dangDung, khiLay, khiHong }: Props) {
         type="button"
         className="nut nut-vien justify-self-start"
         disabled={dang}
-        onClick={() => void chay(async () => datDs(await docBanCu()))}
+        onClick={() => void chay(async () => datDs(await docBanCu(tep)))}
       >
         {dang ? chuQuanTri.dangMo : chu.mo}
       </button>

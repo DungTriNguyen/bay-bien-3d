@@ -1,7 +1,4 @@
-import { dieuKhoanSchema } from "@/domain/dieu-khoan";
-import type { NoiDungShop } from "@/domain/bieu-mau-shop";
-import { TEP } from "@/domain/quan-tri";
-import { shopSchema } from "@/domain/shop";
+import { TEP, type TenTep } from "@/domain/quan-tri";
 
 /** Đọc và ghi nội dung của web trên GitHub, đi qua /api/quan-tri (ADR-008). */
 export type LoaiLoi = "het-han" | "khong-quyen" | "xung-dot" | "khong-co" | "hong" | "mang";
@@ -49,9 +46,8 @@ export async function vao(khoa: string): Promise<LoiVao | null> {
 
 export const thoat = () => fetch("/api/quan-tri/phien", { method: "DELETE" }).catch(() => null);
 
-type TenTep = keyof typeof TEP;
 /** ma: mã của từng tệp lúc đọc, để lúc ghi biết có ai sửa trước không. */
-export type BanShop = { noiDung: NoiDungShop; ma: Record<TenTep, string> };
+export type BanTep<T extends TenTep = TenTep> = { noiDung: Record<T, unknown>; ma: Record<T, string> };
 
 const docDau = async () => (await goi<{ object: { sha: string } }>("git/ref/heads/main")).object.sha;
 
@@ -70,29 +66,28 @@ function docJson(chu: string): object {
 }
 
 /** Bản mới nhất trên main, hoặc bản ở một commit vừa ghi. */
-export async function taiShop(commit?: string): Promise<BanShop> {
+export async function taiTep<T extends TenTep>(ds: readonly T[], commit?: string): Promise<BanTep<T>> {
   const dau = commit ?? (await docDau());
-  const [shop, khoan] = await Promise.all([docTep("shop", dau), docTep("dieuKhoan", dau)]);
-  const [a, b] = [shopSchema.safeParse(docJson(shop.chu)), dieuKhoanSchema.safeParse(docJson(khoan.chu))];
-  if (!a.success || !b.success) throw new LoiGoi("hong");
-  return { noiDung: { shop: a.data, dieuKhoan: b.data }, ma: { shop: shop.ma, dieuKhoan: khoan.ma } };
+  const tep = await Promise.all(ds.map(async (ten) => [ten, await docTep(ten, dau)] as const));
+  return {
+    noiDung: Object.fromEntries(tep.map(([ten, t]) => [ten, docJson(t.chu)])) as Record<T, unknown>,
+    ma: Object.fromEntries(tep.map(([ten, t]) => [ten, t.ma])) as Record<T, string>,
+  };
 }
 
-/** Nội dung ở một commit cũ. Lúc đó chưa có tệp hay mục nào thì lấy theo bản đang dùng. */
-export async function taiBanCu(commit: string, dangDung: NoiDungShop): Promise<NoiDungShop> {
-  const cu = async (ten: TenTep) => {
-    try {
-      return docJson((await docTep(ten, commit)).chu);
-    } catch (e) {
-      if (loaiLoi(e) === "khong-co") return {};
-      throw e;
-    }
-  };
-  const [shop, khoan] = await Promise.all([cu("shop"), cu("dieuKhoan")]);
-  const a = shopSchema.safeParse({ ...dangDung.shop, ...shop });
-  const b = dieuKhoanSchema.safeParse({ ...dangDung.dieuKhoan, ...khoan });
-  if (!a.success || !b.success) throw new LoiGoi("hong");
-  return { shop: a.data, dieuKhoan: b.data };
+/** Các tệp ở một commit cũ. Lúc đó chưa có tệp nào thì bỏ qua tệp đó. */
+export async function taiBanCu(commit: string, ds: readonly TenTep[]): Promise<Partial<Record<TenTep, object>>> {
+  const tep = await Promise.all(
+    ds.map(async (ten) => {
+      try {
+        return [[ten, docJson((await docTep(ten, commit)).chu)] as const];
+      } catch (e) {
+        if (loaiLoi(e) === "khong-co") return [];
+        throw e;
+      }
+    }),
+  );
+  return Object.fromEntries(tep.flat());
 }
 
 /**
@@ -101,7 +96,7 @@ export async function taiBanCu(commit: string, dangDung: NoiDungShop): Promise<N
  */
 export async function duaLen(
   tep: Partial<Record<TenTep, string>>,
-  maLucDoc: BanShop["ma"],
+  maLucDoc: Partial<Record<TenTep, string>>,
   loiGhi: string,
 ): Promise<string> {
   const ds = Object.entries(tep) as [TenTep, string][];
@@ -127,11 +122,11 @@ export async function daLenWeb(ma: string, ban: string): Promise<boolean> {
 
 export type BanGhi = { ma: string; luc: string; ten: string };
 
-/** Các lần sửa thông tin shop, mới nhất trước. */
-export async function docBanCu(): Promise<BanGhi[]> {
+/** Các lần sửa những tệp này, mới nhất trước. */
+export async function docBanCu(tep: readonly TenTep[]): Promise<BanGhi[]> {
   type Commit = { sha: string; commit: { message: string; committer: { date: string } } };
   const ds = await Promise.all(
-    Object.values(TEP).map((t) => goi<Commit[]>(`commits?sha=main&path=${encodeURIComponent(t)}&per_page=10`)),
+    tep.map((t) => goi<Commit[]>(`commits?sha=main&path=${encodeURIComponent(TEP[t])}&per_page=10`)),
   );
   return [...new Map(ds.flat().map((c) => [c.sha, c])).values()]
     .map(({ sha, commit: { message, committer } }) => {

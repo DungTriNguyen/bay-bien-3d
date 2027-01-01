@@ -28,11 +28,7 @@
       "ta": "Ống bút màu be, vân đan như giỏ mây, đứng trên sàn gỗ xám",
       "loai": "tac-gia"
     },
-    "monDau": [
-      "ong-but-may-dan",
-      "hop-dung-but-vuong",
-      "ong-but-gan-xoan"
-    ],
+    "monDau": ["ong-but-may-dan", "hop-dung-but-vuong", "ong-but-gan-xoan"],
     "thuTu": 1
   },
   {
@@ -64,11 +60,7 @@
       "ta": "Chậu sáu cạnh màu tím xám trồng một cây thân gỗ nhỏ, đĩa hứng liền dưới đáy",
       "loai": "tac-gia"
     },
-    "monDau": [
-      "chau-sen-da-co-khay",
-      "chau-cay-sau-canh",
-      "chau-cay-gan-song"
-    ],
+    "monDau": ["chau-sen-da-co-khay", "chau-cay-sau-canh", "chau-cay-gan-song"],
     "thuTu": 2
   },
   {
@@ -104,11 +96,7 @@
       "ta": "Bình bụng tròn màu ánh đồng, các múi xoáy từ miệng xuống đáy, nền xám",
       "loai": "tac-gia"
     },
-    "monDau": [
-      "binh-hoa-xoay-bau",
-      "binh-hoa-xoan-sau-canh",
-      "lo-hoa-gan-nho"
-    ],
+    "monDau": ["binh-hoa-xoay-bau", "binh-hoa-xoan-sau-canh", "lo-hoa-gan-nho"],
     "thuTu": 3
   },
   {
@@ -135,9 +123,7 @@
       "ta": "Đồng hồ vỏ cam góc bo, mặt đen, viền trắng hoa văn tổ ong, đặt trên bàn",
       "loai": "tac-gia"
     },
-    "monDau": [
-      "dong-ho-de-ban-kieu-xua"
-    ],
+    "monDau": ["dong-ho-de-ban-kieu-xua"],
     "thuTu": 4
   },
   {
@@ -164,9 +150,7 @@
       "ta": "Khối vòng xoắn màu kem đặt trong lòng bàn tay, nhìn từ trên xuống",
       "loai": "tac-gia"
     },
-    "monDau": [
-      "khoi-vong-mobius"
-    ],
+    "monDau": ["khoi-vong-mobius"],
     "thuTu": 5
   }
 ]

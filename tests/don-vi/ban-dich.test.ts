@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ghepBanDich } from "@/data/ban-dich";
+import { ghepBanDich } from "@/domain/ban-dich";
 import { laChuViet } from "@/domain/ngon-ngu";
 import { TEN_KIEU } from "@/domain/tin-nhan";
 import { chuVi } from "@/shared/config/chu-giao-dien";

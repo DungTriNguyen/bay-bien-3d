@@ -38,7 +38,7 @@ Mất máy hay lộ khóa thì xóa khóa ở [danh sách khóa của GitHub](ht
 ## Thêm món, thêm kệ
 
 1. Để ảnh gốc vào `assets-src/`. Ảnh tách nền cho kệ đặt tên bắt đầu bằng `ke-`. Chạy `npm run anh`.
-2. Thêm món vào `src/content/mon.json`, hoặc thêm kệ vào `src/content/ke.json`. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
+2. Sửa món đang có thì vào `/quan-tri`. Thêm món vào `src/content/mon.json`, hoặc thêm kệ vào `src/content/ke.json`. Phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
 3. Chạy `npm test`. Thiếu ảnh, thiếu bản dịch, sai mã hay trùng địa chỉ thì có câu báo chỗ sai.
 
 Mã món đã dùng thì không dùng lại cho món khác, kể cả khi món cũ nghỉ bán.

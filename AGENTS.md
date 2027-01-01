@@ -29,7 +29,7 @@ src/app → src/data → src/content/*.json
 ```
 
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. Luật mới thì viết bài thử trong `tests/don-vi/` trước. Luật của cái kệ ở `ke.ts`, kệ bày sẵn ở `ke-bay-san.ts`, lời nhắn cả kệ ở `tin-ke.ts`.
-- `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc.
+- `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc. Phần kiểm và ghép nội dung nằm ở `domain/kho.ts`, vì trang quản trị cũng chạy nó.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `features/ke` chỉ vẽ và bắt thao tác, phép tính để ở `domain/ke.ts`.
 - `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
 - **Nhóm món** (hộp đựng bút, chậu cây) trong code tên là `dip`, địa chỉ là `/chu-de/<slug>`, vì có nhóm gắn với ngày lễ như Tết, Noel. Nhóm dưới 3 món nhận đặt thì tự ẩn.
@@ -37,7 +37,7 @@ src/app → src/data → src/content/*.json
 - **Hai ngôn ngữ** (ADR-004): tiếng Việt ở địa chỉ gốc và là mặc định, tiếng Anh thêm `/en`. Trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai.
 - Sửa chữ tiếng Việt thì sửa luôn bản tiếng Anh cùng tên: `src/content/en/*.json`, `src/shared/config/*.en.ts`. Thiếu câu thì build dừng.
 - Con số cam kết (cọc, số ngày báo lỗi, số lần sửa hình, ngày giao) chỉ nằm ở `src/content/dieu-khoan.json`. Trong bài viết `{baoLoiNgay}`, web tự điền. Link kênh chat và người bán nằm ở `src/content/shop.json`.
-- **Trang quản trị** (ADR-008): `/quan-tri`, chỉ tiếng Việt, luôn `noindex`, không link tới từ trang của khách. Nó là chỗ duy nhất được ghi thẳng `main`, và chỉ ghi tệp JSON trong `src/content/`. Muốn cho nó làm thêm việc gì trên GitHub thì sửa `src/domain/quan-tri.ts` kèm bài thử. Không thêm ô cho giá vốn, nhà cung cấp, khách hàng. Trước khi sửa `src/content/` bằng tay thì lấy `main` mới nhất, vì chủ shop có thể vừa sửa trên web.
+- **Trang quản trị** (ADR-008): `/quan-tri`, chỉ tiếng Việt, luôn `noindex`, không link tới từ trang của khách. Nó là chỗ duy nhất được ghi thẳng `main`, và chỉ ghi tệp JSON trong `src/content/`. Muốn cho nó làm thêm việc gì trên GitHub thì sửa `src/domain/quan-tri.ts` kèm bài thử. Không thêm ô cho giá vốn, nhà cung cấp, khách hàng. Thêm trường vào `monSchema` thì xem có cần thêm ô ở `domain/bieu-mau-mon.ts` không. Trước khi sửa `src/content/` bằng tay thì lấy `main` mới nhất, vì chủ shop có thể vừa sửa trên web.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.
 - Trang mới lấy tiêu đề và mô tả từ `pageMetadata()`, luật lên Google ở `domain/len-google.ts`.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.

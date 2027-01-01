@@ -20,16 +20,10 @@
       "moTa": "Ống đựng bút in 3D vân đan như giỏ mây, cao 9,5 cm, ba màu be, xám đá, nâu đất. Bày thử lên kệ cùng món khác rồi nhắn shop."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "hop-dung-but"
-    ],
+    "dip": ["hop-dung-but"],
     "trangThai": "sap-co",
     "gia": 149000,
-    "mau": [
-      "be",
-      "xam-da",
-      "nau-dat"
-    ],
+    "mau": ["be", "xam-da", "nau-dat"],
     "soDo": {
       "ngangMm": 75,
       "sauMm": 75,
@@ -50,10 +44,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      2,
-      4
-    ],
+    "soNgay": [2, 4],
     "anh": [
       {
         "tep": "ong-but-may-dan-1",
@@ -96,16 +87,10 @@
       "moTa": "Ống đựng bút để bàn cao 10 cm, thân tròn gân chéo, màu kem, xám đá, xanh rêu. Xem cỡ thật bằng cm và bày thử lên kệ trước khi nhắn shop."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "hop-dung-but"
-    ],
+    "dip": ["hop-dung-but"],
     "trangThai": "nhan-dat",
     "gia": 99000,
-    "mau": [
-      "kem",
-      "xam-da",
-      "reu"
-    ],
+    "mau": ["kem", "xam-da", "reu"],
     "soDo": {
       "ngangMm": 85,
       "sauMm": 85,
@@ -126,10 +111,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      1,
-      3
-    ],
+    "soNgay": [1, 3],
     "anh": [
       {
         "tep": "ong-but-gan-xoan-1",
@@ -172,17 +154,10 @@
       "moTa": "Hộp đựng bút để bàn hình vuông 7,2 cm, cao 8,5 cm, thành dày 2,4 mm, bốn màu đen, xám đá, rêu, kem. Xem cỡ thật rồi nhắn shop."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "hop-dung-but"
-    ],
+    "dip": ["hop-dung-but"],
     "trangThai": "sap-co",
     "gia": 79000,
-    "mau": [
-      "den",
-      "xam-da",
-      "reu",
-      "kem"
-    ],
+    "mau": ["den", "xam-da", "reu", "kem"],
     "soDo": {
       "ngangMm": 72,
       "sauMm": 72,
@@ -208,10 +183,7 @@
       }
     },
     "nhua": "Nhựa PETG hoặc PLA mờ",
-    "soNgay": [
-      1,
-      2
-    ],
+    "soNgay": [1, 2],
     "anh": [
       {
         "tep": "hop-dung-but-vuong-1",
@@ -259,16 +231,10 @@
       "moTa": "Chậu cây để bàn in 3D sáu cạnh, đĩa hứng liền đáy, cỡ khoảng 10 cm, màu xám đá, kem, nâu đất. Bày thử cạnh món khác rồi nhắn shop."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "chau-cay"
-    ],
+    "dip": ["chau-cay"],
     "trangThai": "nhan-dat",
     "gia": 129000,
-    "mau": [
-      "xam-da",
-      "kem",
-      "nau-dat"
-    ],
+    "mau": ["xam-da", "kem", "nau-dat"],
     "soDo": {
       "ngangMm": 108,
       "sauMm": 100,
@@ -290,10 +256,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      2,
-      3
-    ],
+    "soNgay": [2, 3],
     "anh": [
       {
         "tep": "chau-cay-sau-canh-1",
@@ -341,16 +304,10 @@
       "moTa": "Chậu cây mini in 3D dáng sáu cạnh gân sóng, cỡ 10 cm, đáy có khoang nước và lỗ tràn. Màu kem, xám đá, nâu đất. Xem thử trên kệ."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "chau-cay"
-    ],
+    "dip": ["chau-cay"],
     "trangThai": "nhan-dat",
     "gia": 109000,
-    "mau": [
-      "kem",
-      "xam-da",
-      "nau-dat"
-    ],
+    "mau": ["kem", "xam-da", "nau-dat"],
     "soDo": {
       "ngangMm": 100,
       "sauMm": 100,
@@ -372,10 +329,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      1,
-      3
-    ],
+    "soNgay": [1, 3],
     "anh": [
       {
         "tep": "chau-cay-gan-song-1",
@@ -423,14 +377,10 @@
       "moTa": "Chậu sen đá in 3D dáng bầu dục dài khoảng 18 cm, năm lỗ thoát nước, khay hứng rời. Trồng được bốn năm cây chung một chậu."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "chau-cay"
-    ],
+    "dip": ["chau-cay"],
     "trangThai": "sap-co",
     "gia": 139000,
-    "mau": [
-      "trang-da"
-    ],
+    "mau": ["trang-da"],
     "soDo": {
       "ngangMm": 180,
       "sauMm": 110,
@@ -444,10 +394,7 @@
       }
     },
     "nhua": "Nhựa PLA trắng lốm đốm như đá",
-    "soNgay": [
-      2,
-      4
-    ],
+    "soNgay": [2, 4],
     "anh": [
       {
         "tep": "chau-sen-da-co-khay-1",
@@ -495,17 +442,10 @@
       "moTa": "Bình hoa decor in 3D cao 20 cm, bụng phình, múi xoáy sâu, bốn màu kem, nâu đất, ánh đồng, rêu. Dùng bày kệ hoặc cắm hoa khô."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "binh-hoa"
-    ],
+    "dip": ["binh-hoa"],
     "trangThai": "nhan-dat",
     "gia": 189000,
-    "mau": [
-      "kem",
-      "nau-dat",
-      "dong",
-      "reu"
-    ],
+    "mau": ["kem", "nau-dat", "dong", "reu"],
     "soDo": {
       "ngangMm": 139,
       "sauMm": 139,
@@ -530,10 +470,7 @@
       }
     },
     "nhua": "Nhựa PLA, mặt hơi bóng",
-    "soNgay": [
-      2,
-      4
-    ],
+    "soNgay": [2, 4],
     "anh": [
       {
         "tep": "binh-hoa-xoay-bau-1",
@@ -571,17 +508,10 @@
       "moTa": "Bình hoa để bàn in 3D cao 15 cm, sáu cạnh xoắn, rộng 7 cm nên vừa kệ hẹp. Bốn màu kem, xám đá, rêu, cam đất. Cắm hoa khô."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "binh-hoa"
-    ],
+    "dip": ["binh-hoa"],
     "trangThai": "nhan-dat",
     "gia": 119000,
-    "mau": [
-      "kem",
-      "xam-da",
-      "reu",
-      "cam-dat"
-    ],
+    "mau": ["kem", "xam-da", "reu", "cam-dat"],
     "soDo": {
       "ngangMm": 70,
       "sauMm": 66,
@@ -606,10 +536,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      1,
-      3
-    ],
+    "soNgay": [1, 3],
     "anh": [
       {
         "tep": "binh-hoa-xoan-sau-canh-1",
@@ -652,16 +579,10 @@
       "moTa": "Lọ hoa để bàn in 3D cao 11 cm, rộng 6 cm, tám gân mềm uốn chéo, màu nâu đất, kem, xám đá. Hợp cắm một hai cành hoa khô."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "binh-hoa"
-    ],
+    "dip": ["binh-hoa"],
     "trangThai": "sap-co",
     "gia": 89000,
-    "mau": [
-      "nau-dat",
-      "kem",
-      "xam-da"
-    ],
+    "mau": ["nau-dat", "kem", "xam-da"],
     "soDo": {
       "ngangMm": 60,
       "sauMm": 60,
@@ -682,10 +603,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      1,
-      2
-    ],
+    "soNgay": [1, 2],
     "anh": [
       {
         "tep": "lo-hoa-gan-nho-1",
@@ -728,16 +646,10 @@
       "moTa": "Đồng hồ decor in 3D dáng tivi đời cũ, cao khoảng 11 cm, máy kim chạy pin AA, vỏ cam đất, kem hoặc rêu. Bày thử lên kệ rồi nhắn shop."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "dong-ho"
-    ],
+    "dip": ["dong-ho"],
     "trangThai": "sap-co",
     "gia": 279000,
-    "mau": [
-      "cam-dat",
-      "kem",
-      "reu"
-    ],
+    "mau": ["cam-dat", "kem", "reu"],
     "soDo": {
       "ngangMm": 105,
       "sauMm": 75,
@@ -758,10 +670,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ, máy kim rời",
-    "soNgay": [
-      3,
-      6
-    ],
+    "soNgay": [3, 6],
     "anh": [
       {
         "tep": "dong-ho-de-ban-kieu-xua-1",
@@ -815,17 +724,10 @@
       "moTa": "Tượng decor in 3D hình vòng Mobius lồng nhau, rộng 12 cm, cao gần 6 cm, bốn màu trầm. Hợp bàn trà, kệ tivi, đặt trên chồng sách."
     },
     "capNhat": "2026-12-29",
-    "dip": [
-      "tuong"
-    ],
+    "dip": ["tuong"],
     "trangThai": "sap-co",
     "gia": 149000,
-    "mau": [
-      "kem",
-      "xam-da",
-      "den",
-      "cam-dat"
-    ],
+    "mau": ["kem", "xam-da", "den", "cam-dat"],
     "soDo": {
       "ngangMm": 120,
       "sauMm": 120,
@@ -850,10 +752,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      2,
-      4
-    ],
+    "soNgay": [2, 4],
     "anh": [
       {
         "tep": "khoi-vong-mobius-1",
@@ -899,11 +798,7 @@
     "dip": [],
     "trangThai": "nhan-dat",
     "gia": 79000,
-    "mau": [
-      "nau-dat",
-      "kem",
-      "den"
-    ],
+    "mau": ["nau-dat", "kem", "den"],
     "soDo": {
       "ngangMm": 200,
       "sauMm": 100,
@@ -924,10 +819,7 @@
       }
     },
     "nhua": "Nhựa PLA mờ",
-    "soNgay": [
-      2,
-      3
-    ],
+    "soNgay": [2, 3],
     "anh": [
       {
         "tep": "buc-ke-chu-u-1",

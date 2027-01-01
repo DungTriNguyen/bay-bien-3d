@@ -14,18 +14,30 @@ export type TrangThai =
   | { loai: "yen" | "dang" | "con-sai" | "xong" | "lau" }
   /** Đã ghi, đang đợi web dựng xong bản có mã commit này. */
   | { loai: "cho"; ma: string; luc: number }
-  | { loai: "loi"; loi: LoiDua };
+  | { loai: "loi"; loi: LoiDua }
+  /** Từng ô đều đúng nhưng ghép lại thì web không dựng được. */
+  | { loai: "vuong"; tin: string };
 
 const cau = (t: TrangThai): string => {
   if (t.loai === "loi") return chu.loi[t.loi];
+  if (t.loai === "vuong") return chu.vuong(t.tin);
   if (t.loai === "yen" || t.loai === "dang") return "";
   return { "con-sai": chu.conSai, cho: chu.cho, xong: chu.xong, lau: chu.lau }[t.loai];
 };
 
-type Props = { daSua: string[]; trangThai: TrangThai; khiBo: () => void; khiXong: (t: TrangThai) => void };
+const LA_LOI: readonly TrangThai["loai"][] = ["loi", "con-sai", "vuong"];
+
+type Props = {
+  daSua: string[];
+  /** Câu nhắc thêm, không chặn việc đưa lên. */
+  nhac?: string;
+  trangThai: TrangThai;
+  khiBo: () => void;
+  khiXong: (t: TrangThai) => void;
+};
 
 /** Thanh dính cuối màn hình, chỉ hiện khi có chỗ đã sửa hoặc có tin về lần đưa lên gần nhất. */
-export function ThanhDua({ daSua, trangThai, khiBo, khiXong }: Props) {
+export function ThanhDua({ daSua, nhac, trangThai, khiBo, khiXong }: Props) {
   const ma = trangThai.loai === "cho" ? trangThai.ma : "";
   const luc = trangThai.loai === "cho" ? trangThai.luc : 0;
   useEffect(() => {
@@ -57,10 +69,11 @@ export function ThanhDua({ daSua, trangThai, khiBo, khiXong }: Props) {
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="min-w-0 flex-[1_1_22rem]">
-          <p role="status" className={trangThai.loai === "loi" || trangThai.loai === "con-sai" ? "text-nhan" : ""}>
+          <p role="status" className={LA_LOI.includes(trangThai.loai) ? "text-nhan" : ""}>
             {tin}
           </p>
-          {daSua.length > 0 && <p className="text-[.95rem]">{chu.daSua(daSua.join(", "))}</p>}
+          {daSua.length > 0 && <p className="line-clamp-2 text-[.95rem]">{chu.daSua(daSua.join(", "))}</p>}
+          {daSua.length > 0 && nhac && <p className="line-clamp-2 text-[.95rem] text-phu">{nhac}</p>}
         </div>
         {(daSua.length > 0 || dang) && (
           <div className="flex flex-auto flex-wrap justify-end gap-3 sm:flex-none">

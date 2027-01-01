@@ -1,6 +1,6 @@
 # ADR-008: Trang quản trị lưu thẳng vào GitHub
 
-- **Trạng thái:** Đang đề xuất, 01/01/2027. Chốt khi chủ shop gộp PR.
+- **Trạng thái:** Đã chấp nhận, 02/01/2027.
 
 ## Bối cảnh
 
@@ -21,7 +21,7 @@ Chủ shop muốn tự sửa link Zalo, thông tin người bán, điều khoả
 
 **Lưu vào GitHub.** Trang `/quan-tri` đọc các tệp JSON trên nhánh `main`, chủ shop sửa trên biểu mẫu, bấm "Đưa lên web" thì thành một commit trên `main`. Cloudflare tự dựng lại web như khi gộp PR. Đây là chỗ duy nhất được ghi thẳng vào `main`, vì người bấm là chủ shop và chỉ sửa được nội dung.
 
-Làm theo bốn phần: thông tin shop; món; ảnh; kệ bày sẵn, hỏi đáp, chính sách và số lượt xem.
+Làm theo bốn phần: thông tin shop; món; ảnh và món mới; kệ bày sẵn, hỏi đáp, chính sách và số lượt xem.
 
 ### Đăng nhập
 
@@ -43,6 +43,10 @@ Trình duyệt → `/api/quan-tri/github/…` → GitHub. Chặng giữa chỉ g
 - Link kênh chat và người bán chuyển từ `src/shared/config/` sang `src/content/shop.json`, đọc qua `data/` như nội dung khác.
 - Biểu mẫu kiểm bằng cùng luật trong `domain/` mà lúc build dùng.
 - `dieu-khoan.json` thêm `capNhat`, tự đổi khi sửa con số, để sitemap báo đúng ngày.
+- Phần món tải trọn bộ tệp nội dung, ghép chỗ vừa sửa vào rồi chạy `kiemTep` trong `domain/kho.ts`, đúng phần kiểm lúc dựng web ở cả hai ngôn ngữ. Nhờ vậy giá, kệ bày sẵn, nhóm và tiêu đề trùng nhau được báo ngay, không phải đợi bản dựng hỏng.
+- Món đang đứng trên kệ bày sẵn thì chưa chuyển sang "Sắp có" hay bỏ màu đang dùng trên kệ được. Món rời nhóm thì tự rời danh sách đứng đầu của nhóm.
+- Đổi chiều cao món thì `caoAnhMm` của ảnh trên kệ đổi theo cùng tỉ lệ.
+- Đổi câu tiếng Việt mà chưa sửa câu tiếng Anh thì trang nhắc, không chặn. Thiếu câu tiếng Anh, lệch số đoạn hoặc còn chữ tiếng Việt thì chặn.
 - Trang chỉ có tiếng Việt, không thuộc ADR-004, và luôn `noindex`.
 - Lúc build, mã commit được ghi vào máy chủ để trang biết web đang chạy bản nào và đã có lần sửa vừa rồi chưa. Khóa fine-grained không đọc được kết quả dựng trên GitHub, nên đây là cách báo "web đã đổi".
 

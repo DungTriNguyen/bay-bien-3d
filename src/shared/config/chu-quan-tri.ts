@@ -9,6 +9,7 @@ export const chuQuanTri = {
   thoat: "Thoát",
   dangMo: "Đang mở",
   thuLai: "Thử lại",
+  phan: "Các phần quản trị",
 
   vao: {
     ta: "Chỉ bạn vào được. Trang cần một khóa GitHub để ghi nội dung, mỗi máy dán một lần.",
@@ -120,6 +121,7 @@ export const chuQuanTri = {
     xong: "Web đã đổi sang bản mới.",
     lau: "Đã lưu nhưng web chưa đổi. Nếu vài phút nữa vẫn vậy thì bản mới bị lỗi lúc dựng, khách vẫn thấy bản cũ. Bạn có thể lấy lại bản trước ở cuối trang.",
     conSai: "Còn ô chưa đúng, bạn sửa rồi bấm lại.",
+    vuong: (tin: string) => `Chưa đưa lên được vì web sẽ không dựng được. ${tin}`,
     loi: {
       "xung-dot":
         "Nội dung vừa được đổi ở nơi khác. Trang đã lấy bản mới, phần bạn sửa vẫn còn. Xem lại rồi bấm lần nữa.",
@@ -132,6 +134,7 @@ export const chuQuanTri = {
   banCu: {
     de: "Bản cũ",
     ta: "Lấy lại một bản thì các ô phía trên đổi theo bản đó. Bạn xem lại rồi bấm “Đưa lên web”.",
+    taMon: "Lấy lại một bản thì mọi món đổi theo bản đó, trừ ảnh. Bạn xem lại rồi bấm “Đưa lên web”.",
     mo: "Xem các bản cũ",
     dangDung: "Đang dùng",
     lay: "Lấy lại",

@@ -1,5 +1,6 @@
 /** Nhớ trong máy chủ shop, để lỡ đóng trang vẫn còn phần đang sửa. Máy không cho lưu thì thôi. */
 export const KHOA_NHAP = "p4-quan-tri-shop";
+export const KHOA_NHAP_MON = "p4-quan-tri-mon";
 export const KHOA_VUA_DUA = "p4-quan-tri-vua-dua";
 
 export function docNho(khoa: string): Record<string, string> {
