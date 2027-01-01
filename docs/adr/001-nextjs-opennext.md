@@ -29,7 +29,7 @@ Web trưng bày, khách xếp kệ rồi nhắn tin để chốt. Cần chạy t
 2. Chạy thẳng `wrangler` thì các trang dựng sẵn không được chép vào bộ nhớ đệm. Phải dùng `opennextjs-cloudflare preview` và `opennextjs-cloudflare deploy`.
 3. Ép `force-static` cho trang đọc tham số trên link thì React báo lỗi khi mở trang. `/mon/<slug>?mau=…` và `/xem-ke?k=…` đọc tham số ở trình duyệt.
 
-Repo này mới chạy trên trình giả lập của Cloudflare. **Chưa thử trên máy chủ thật.**
+Web chạy trên máy chủ thật của Cloudflare từ 01/01/2027. Repo nối với Cloudflare, nên gộp vào `main` là web đổi theo. Worker trên Cloudflare đang tên `bay-bien-3d`, khác tên `shelf-3d` trong `wrangler.jsonc`, và lúc đưa lên Cloudflare dùng tên của nó.
 
 ## Hệ quả
 

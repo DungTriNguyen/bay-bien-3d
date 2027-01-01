@@ -148,6 +148,7 @@
           "The shelf you are building, the name on it and the list you save are kept in the browser on your device. Clear your browser data and they are gone.",
           "A shelf link contains the name on the shelf, the items, colours and positions. Anyone with the link can see it, so send it only to people you want to show it to.",
           "Because a shelf link can contain your name, we turned off the recording of page addresses in the site's logs.",
+          "The site counts how often each page is opened, how often the message box is opened and how often a message is sent, so we know which parts people look at. The count does not record who you are, your shelf or your message, and sets no cookie.",
           "The site has no advertising tools and does not follow you to other sites."
         ]
       },
