@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monCungDip } from "@/domain/mon";
+import { monBayChung } from "@/domain/mon";
 import {
   dipLenGoogle,
   keLenGoogle,
@@ -45,7 +45,7 @@ describe("trang nào được lên Google", () => {
   });
 });
 
-describe("món gợi ý thêm", () => {
+describe("món gợi ý bày chung", () => {
   const m = (slug: string, dip: string[], trangThai: "nhan-dat" | "sap-co" = "nhan-dat") => ({ slug, dip, trangThai });
   const ds = [
     m("a", ["chau-cay"]),
@@ -54,11 +54,11 @@ describe("món gợi ý thêm", () => {
     m("d", ["binh-hoa"]),
     m("e", ["chau-cay"], "sap-co"),
   ];
-  it("món chung nhiều nhóm đứng trước, rồi tới món kế tiếp trong tệp", () => {
-    expect(monCungDip(ds[1]!, ds, 4).map((x) => x.slug)).toEqual(["c", "d", "a"]);
-    expect(monCungDip(ds[2]!, ds, 4).map((x) => x.slug)).toEqual(["a", "b"]);
+  it("món chung nhiều nhóm đứng trước, rồi tới món kế tiếp trong tệp, thiếu thì lấy món nhóm khác", () => {
+    expect(monBayChung(ds[1]!, ds, 4).map((x) => x.slug)).toEqual(["c", "d", "a"]);
+    expect(monBayChung(ds[2]!, ds, 4).map((x) => x.slug)).toEqual(["a", "b", "d"]);
   });
-  it("không gợi ý chính nó, không quá số cần", () => {
-    expect(monCungDip(ds[0]!, ds, 1).map((x) => x.slug)).toEqual(["b"]);
+  it("không gợi ý chính nó hay món sắp có, không quá số cần", () => {
+    expect(monBayChung(ds[0]!, ds, 1).map((x) => x.slug)).toEqual(["b"]);
   });
 });

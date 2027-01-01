@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { hienCao, hienGia, hienSoDo, hienSoNgay } from "@/domain/gia";
 import { monTu } from "@/domain/ke-bay-san";
 import { monLenGoogle } from "@/domain/len-google";
-import { monCungDip } from "@/domain/mon";
+import { monBayChung } from "@/domain/mon";
 import { MAC_DINH, type NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { gonMon, KhungMon, LuoiMon } from "@/features/mon";
@@ -34,7 +34,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
   const mon = await kho.mon(slug);
   if (!mon) notFound();
   const [ds, khoan] = await Promise.all([kho.dsMon(), kho.dieuKhoan()]);
-  const cungDip = monCungDip(mon, ds, 4);
+  const bayChung = monBayChung(mon, ds, 4);
   const chu = chuTheo(nn);
   const t = chu.mon;
   const tuKe = monTu(mon);
@@ -120,10 +120,10 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
           </>
         }
       />
-      {cungDip.length > 0 && (
+      {bayChung.length > 0 && (
         <section className="mt-20 lg:mt-28">
-          <h2 className="mb-7 text-[clamp(1.9rem,3vw,2.7rem)]">{t.cungDip}</h2>
-          <LuoiMon ds={cungDip} nn={nn} />
+          <h2 className="mb-7 text-[clamp(1.9rem,3vw,2.7rem)]">{t.bayChung}</h2>
+          <LuoiMon ds={bayChung} nn={nn} />
         </section>
       )}
     </article>

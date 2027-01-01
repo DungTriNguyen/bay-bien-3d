@@ -41,6 +41,8 @@ type Props = { nn: NgonNgu; mon: MonDayDu[]; dip: DipDayDu[]; ke: Trang[]; chinh
 /** Cuối trang là cái tên to hết bề ngang màn hình, đứng trên nét kệ của nó. */
 export function ChanTrang({ nn, mon, dip, ke, chinhSach }: Props) {
   const chu = chuTheo(nn);
+  // Chưa nhóm nào đủ món để có trang riêng thì dẫn thẳng tới từng món.
+  const monBan = mon.filter((m) => m.trangThai === "nhan-dat").slice(0, 6);
   const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
     <footer data-mau="dam" className="overflow-x-clip bg-dam bien pt-14 pb-28 text-tren-dam lg:pt-20 lg:pb-7">
@@ -52,7 +54,13 @@ export function ChanTrang({ nn, mon, dip, ke, chinhSach }: Props) {
           <NguoiBan nn={nn} className="text-phu" />
           <NutGiaoDien coChu className="mt-3 inline-flex min-h-11 items-center gap-2 hover:underline" />
         </div>
-        <Cot de={chu.chan.mon} ds={[...toi("/chu-de", dip), { ten: chu.chung.tatCaMon, href: "/mon" }]} />
+        <Cot
+          de={chu.chan.mon}
+          ds={[
+            ...(dip.length > 0 ? toi("/chu-de", dip) : toi("/mon", monBan)),
+            { ten: chu.chung.tatCaMon, href: "/mon" },
+          ]}
+        />
         <Cot de={chu.chung.keBaySan} ds={toi("/ke", ke)} />
         <Cot de={chu.chan.datHang} ds={TRANG_MENU.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` }))} />
         <Cot de={chu.chan.chinhSach} ds={toi("/chinh-sach", chinhSach)} />
