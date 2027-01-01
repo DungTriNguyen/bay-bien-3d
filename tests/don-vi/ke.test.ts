@@ -186,6 +186,25 @@ describe("một kệ, nhiều cỡ màn hình", () => {
       }
     }
   });
+  it("kệ thưa thì phóng to cùng một mức, không chạm tầng trên, không đè nhau", () => {
+    for (const k of [DT360, MT]) {
+      const ke = day([["P4-02"], ["P4-04"], ["P4-08"]], k);
+      const h = K.xepHinh(ke, tu, k);
+      expect(h.tiLe).toBeGreaterThan(1.1);
+      expect(h.tiLe).toBeLessThanOrEqual(K.PHONG_TO);
+      const donVi = k.cao * (k.hep ? 0.025 : 0.041);
+      for (const m of h.mon) expect(m.cao).toBeLessThanOrEqual(K.TANG_CAO * donVi + 0.01);
+      for (const m of K.xepHinh(K.danDeu(ke, tu, k), tu, k).mon) {
+        const [a, b] = K.vungTang(k, m.tang);
+        expect(m.giua - m.rong / 2).toBeGreaterThanOrEqual(a - 0.5);
+        expect(m.giua + m.rong / 2).toBeLessThanOrEqual(b + 0.5);
+      }
+    }
+  });
+  it("món đã cao gần đầy tầng thì không phóng, kệ trống không lỗi", () => {
+    expect(K.xepHinh(day([["P4-05"]]), tu, DT360).tiLe).toBe(1);
+    expect(K.xepHinh(K.KE_TRONG, tu, DT360).mon).toEqual([]);
+  });
   it("ít món thì không thu nhỏ, không đè nhau", () => {
     const h = K.xepHinh(day([["P4-05"], ["P4-07"], ["P4-02"], ["P4-08"]]), tu, DT360);
     expect(h.tiLe).toBe(1);

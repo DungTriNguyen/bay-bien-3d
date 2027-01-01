@@ -281,6 +281,7 @@ test.describe("máy tính", () => {
     await khay.first().click();
     await expect(page.locator(".ke-bao")).toContainText("Kệ đủ 18 món rồi");
     await expect(dsMon(page)).toHaveCount(18);
+    await yen(page);
     const ho = await page.evaluate(() => {
       const ds = [...document.querySelectorAll(".ke-dau .mon-ke-than")];
       return ds.filter((e) => {
