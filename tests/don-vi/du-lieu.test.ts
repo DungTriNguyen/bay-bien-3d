@@ -32,6 +32,12 @@ describe("nhóm món", () => {
       "sap-co-mau",
     ]);
   });
+  it("món rời nhóm thì vắng ở nhóm, quay lại thì về đúng chỗ cũ", async () => {
+    const roi = suaMon("binh-mau", { dip: ["nhom-thieu"] })();
+    expect((await roi.monCuaDip("nhom-du")).map((m) => m.slug)).toEqual(["hop-khac", "chau-mau", "sap-co-mau"]);
+    const sai = (duLieuMau.dip as object[]).map((d) => ({ ...d, monDau: ["khong-co"] }));
+    expect(() => voi({ dip: sai })).toThrow(/món đứng đầu khong-co không có/);
+  });
 });
 
 describe("dữ liệu sai thì dừng", () => {

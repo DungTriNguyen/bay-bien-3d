@@ -194,8 +194,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   const chinhSachDayDu = dsChinhSach.map((x) => ({ ...x, muc: mucDayDu(x.slug, x.muc) }));
   for (const d of dsDip)
     for (const m of d.monDau)
-      if (!dsMon.some((x) => x.slug === m && x.dip.includes(d.slug)))
-        throw new Error(`Nhóm ${d.slug}: món đứng đầu ${m} không có hoặc không thuộc nhóm này`);
+      if (!dsMon.some((x) => x.slug === m)) throw new Error(`Nhóm ${d.slug}: món đứng đầu ${m} không có`);
   const dipDayDu = dsDip
     .map((d): DipDayDu => ({
       ...d,

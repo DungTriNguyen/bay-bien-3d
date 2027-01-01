@@ -5,7 +5,6 @@ import { duongAnhShop, timAnhKe } from "@/domain/anh-shop";
 import {
   chuaDich,
   gopMon,
-  gopNhom,
   maKeTiep,
   monTrong,
   oDaSuaMon,
@@ -206,7 +205,6 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
       ...ban.noiDung,
       mon: monMoi,
       monEn: Object.fromEntries(moi.map((m) => [m.mon.slug, m.en])),
-      dip: gopNhom(dip, monMoi),
       anh: { ...anh, ...Object.fromEntries(anhMoi.map(([t, a]) => [t, a.thongSo])) },
     };
     try {

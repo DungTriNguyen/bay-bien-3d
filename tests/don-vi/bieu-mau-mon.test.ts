@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   chuaDich,
   gopMon,
-  gopNhom,
   maKeTiep,
   monTrong,
   oDaSuaMon,
@@ -10,12 +9,11 @@ import {
   thanhSlug,
   xetMon,
   type CapMon,
-  type DipTho,
   type GiaTriMon,
   type KeTho,
 } from "@/domain/bieu-mau-mon";
 import { ghiAnh, ghiHinh, type AnhNhap } from "@/domain/bieu-mau-anh";
-import { duLieuMau, keMot, monChau, monSapCo } from "../mau/du-lieu";
+import { keMot, monChau, monSapCo } from "../mau/du-lieu";
 
 const cap = {
   mon: {
@@ -121,14 +119,6 @@ describe("biểu mẫu món", () => {
     expect(loi({ mau: "dat" }, ke)).toEqual({ mau: { loai: "ke", ke: ["Kệ một", "Kệ ba"] } });
     expect(loi({ trangThai: "nhan-dat" }, ke)).toEqual({});
     expect(xetMon({ ...cap, mon: monSapCo as unknown as CapMon["mon"] }, ke)).not.toHaveProperty("trangThai");
-  });
-
-  it("món rời nhóm thì thôi đứng đầu nhóm đó, nhóm khác giữ nguyên", () => {
-    const [du, thieu] = duLieuMau.dip as DipTho[];
-    const nhom = [{ ...du!, monDau: ["chau-mau", "binh-mau"] }, thieu!];
-    const con = (dip: string) => [luu({ dip }).mon, { ...cap.mon, slug: "binh-mau" }];
-    expect(gopNhom(nhom, con("nhom-thieu"))).toEqual([{ ...du, monDau: ["binh-mau"] }, thieu]);
-    expect(gopNhom(nhom, con("nhom-du"))).toEqual(nhom);
   });
 });
 
