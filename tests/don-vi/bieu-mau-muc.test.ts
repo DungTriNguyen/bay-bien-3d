@@ -93,6 +93,13 @@ describe("phần đang sửa", () => {
     expect(gopNhap(moi, null)).toEqual(moi);
   });
 
+  it("hai nơi sửa hai ô khác nhau trong cùng một nhóm ô thì giữ cả hai", () => {
+    const goc = cau(1, { seo: { tieuDe: "Tiêu đề cũ", moTa: "Mô tả cũ" } });
+    const nhap = { goc: [goc], ds: [sua(goc, "seo.tieuDe", "Chủ shop sửa")] };
+    const ds = gopNhap([sua(sua(goc, "seo.moTa", "Nơi khác sửa"), "seo.tieuDe", "Cũng sửa")], nhap);
+    expect(ds[0]!.vi.seo).toEqual({ tieuDe: "Chủ shop sửa", moTa: "Nơi khác sửa" });
+  });
+
   it("mục chủ shop đã bỏ thì không tự quay lại, mục đang sửa dở thì không mất", () => {
     const nhap = { goc: nay, ds: [cau(1), sua(cau(2), "dap", "Đang sửa dở câu này.")] };
     expect(gopNhap([cau(1), cau(3)], nhap).map((m) => m.id)).toEqual(["Câu hỏi số 1?", "Câu hỏi số 2?"]);

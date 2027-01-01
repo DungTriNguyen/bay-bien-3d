@@ -110,8 +110,12 @@ describe("gửi ảnh và tách nền", () => {
     const f = giaGitHub(201, { sha: "a" });
     const gui = (than: Uint8Array<ArrayBuffer>) =>
       githubGhi(yc("github/git/blobs", { method: "POST", cookie, body: than }), nguCanh("git/blobs"));
-    expect((await gui(anh)).status).toBe(201);
-    expect(new Uint8Array(f.mock.calls[0]![1]!.body as ArrayBuffer)).toEqual(anh);
+    // Trình duyệt đã gói ảnh thành JSON như GitHub đòi, xem duaLen trong goi.ts. Máy chủ chỉ chuyển nguyên gói đó.
+    const goi = JSON.stringify({ encoding: "base64", content: btoa(String.fromCharCode(...anh)) });
+    expect((await gui(new TextEncoder().encode(goi))).status).toBe(201);
+    const di = f.mock.calls[0]![1]!;
+    expect(new TextDecoder().decode(di.body as ArrayBuffer)).toBe(goi);
+    expect(di.headers).toMatchObject({ "content-type": "application/json" });
     expect((await gui(new Uint8Array(KHOI_TOI_DA + 1))).status).toBe(400);
     expect(f).toHaveBeenCalledTimes(1);
   });

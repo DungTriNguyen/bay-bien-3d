@@ -3,7 +3,7 @@ import { COOKIE_XOA, docKhoa, goiGitHub, traLoi, tuWebNay } from "../../may-chu"
 
 type NguCanh = { params: Promise<{ duong: string[] }> };
 
-/** Ảnh thì chuyển nguyên khối, không đọc bên trong. */
+/** Ảnh đã được trình duyệt gói thành JSON base64. Gói này to nên chuyển nguyên, không đọc bên trong. */
 async function docYeuCau(yeuCau: Request, duong: string): Promise<Goi | null> {
   if (!laGuiAnh(yeuCau.method, duong))
     return docGoi(yeuCau.method, duong, new URL(yeuCau.url).searchParams, await yeuCau.text());

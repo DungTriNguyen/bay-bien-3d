@@ -11,6 +11,7 @@ const NGAY = 86_400_000;
 /** Trang nào cũng chỉ có vài dòng, nên chừng này là dư. */
 const NHIEU_NHAT = 1000;
 
+/** Nhiều lượt quá thì Cloudflare chỉ giữ một phần số dòng, và COUNT ở Analytics SQL tự nhân bù. Không dùng _sample_interval như ở SQL API cũ. */
 export const cauHoiSo = (ky: Ky, luc: number): { query: string; params: { tu: string } } => ({
   query: `SELECT blob1 AS viec, blob2 AS trang, blob3 AS kenh, COUNT(*) AS luot
 FROM events.analyticsEngine.shelf_3d_dem
