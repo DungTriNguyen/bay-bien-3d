@@ -71,7 +71,7 @@ export const chuEn: Chu = {
     kichThuoc: "Size",
     chatLieu: "Material",
     thoiGian: "Time to make",
-    cungDip: "From the same group",
+    bayChung: "Goes well with this",
     monMau: "Price, size and lead time are estimates. We confirm them after test printing.",
     boAnh: (n) => `${n} photos of this item, scroll sideways to see them`,
     monMauAnh:

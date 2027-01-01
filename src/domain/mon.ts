@@ -193,8 +193,8 @@ export type MonDayDu = Omit<Mon, "mau" | "anh" | "ke" | "dien"> & {
   ke?: Record<string, ThongSoAnh & { tep: string; caoAnhMm: number }>;
 };
 
-/** Món gợi ý thêm: chung nhiều nhóm hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
-export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(
+/** Món gợi ý bày chung: chung nhiều nhóm hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
+export function monBayChung<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(
   mon: T,
   ds: readonly T[],
   so: number,
@@ -202,7 +202,7 @@ export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(
   const i = ds.findIndex((m) => m.slug === mon.slug);
   const chung = (m: T) => m.dip.filter((d) => mon.dip.includes(d)).length;
   return [...ds.slice(i + 1), ...ds.slice(0, Math.max(i, 0))]
-    .filter((m) => m.trangThai === "nhan-dat" && chung(m) > 0)
+    .filter((m) => m.trangThai === "nhan-dat")
     .sort((a, b) => chung(b) - chung(a))
     .slice(0, so);
 }

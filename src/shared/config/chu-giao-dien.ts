@@ -72,7 +72,7 @@ export const chuVi = {
     kichThuoc: "Kích thước",
     chatLieu: "Chất liệu",
     thoiGian: "Thời gian làm",
-    cungDip: "Món cùng nhóm",
+    bayChung: "Bày chung với món này",
     monMau: "Giá, số đo và số ngày làm là dự kiến, shop chốt lại sau khi in thử.",
     boAnh: (n: number) => `${n} ảnh của món, cuộn ngang để xem`,
     monMauAnh:
