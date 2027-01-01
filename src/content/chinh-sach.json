@@ -143,7 +143,7 @@
       "tieuDe": "Tên và ảnh bạn gửi được dùng ra sao",
       "moTa": "Web không có tài khoản và không lưu cái kệ của bạn trên máy chủ. Tên, ảnh bạn gửi qua khung chat chỉ dùng để làm và giao món, muốn đăng ảnh thì shop hỏi."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2027-01-01",
     "muc": [
       {
         "de": "Trên web",
@@ -151,6 +151,7 @@
           "Cái kệ đang xếp, tên trên kệ và danh sách món đã lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.",
           "Link kệ chứa tên trên kệ, các món, màu và vị trí. Ai có link thì xem được, nên chỉ gửi cho người bạn muốn.",
           "Vì link kệ có thể có tên bạn, shop đã tắt phần ghi lại địa chỉ trang trong nhật ký của web.",
+          "Web đếm số lượt mở từng trang, lượt mở hộp nhắn shop và lượt gửi, để shop biết phần nào có người xem. Phần đếm không ghi bạn là ai, không ghi cái kệ hay lời nhắn, không đặt cookie.",
           "Web không gắn công cụ quảng cáo và không theo dõi bạn sang trang khác."
         ]
       },

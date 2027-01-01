@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DS_KENH, lienHe, type Kenh } from "@/shared/config/lien-he";
+import { dem } from "@/shared/lib/dem";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { chep } from "./chep";
@@ -44,7 +45,9 @@ function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
   const o = useRef<HTMLTextAreaElement>(null);
 
   const chepLoi = async (kenh?: Kenh) => {
-    if (await chep(loi)) {
+    const daChep = await chep(loi);
+    if (kenh || daChep) dem("gui", { kenh: kenh ?? "chep" });
+    if (daChep) {
       datBaoTin(kenh && !lienHe[kenh].nhanSan ? chu.nhanTin.daChepDan(lienHe[kenh].ten) : chu.nhanTin.daChep);
     } else {
       o.current?.focus();

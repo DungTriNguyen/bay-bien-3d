@@ -11,6 +11,7 @@ import { mauTrinhDuyet, thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { MA_DAT_GIAO_DIEN } from "@/shared/lib/giao-dien";
 import { diaChi } from "@/shared/lib/seo";
+import { DemXem } from "@/shared/ui/dem-xem";
 import "../globals.css";
 
 const phongDe = localFont({
@@ -73,6 +74,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
           <ChanTrang nn={nn} mon={mon} dip={dip} ke={ke} chinhSach={chinhSach} />
           <ThanhDay />
           <HopNhanTin />
+          {!khongThay && <DemXem />}
         </Nguon>
       </body>
     </html>
