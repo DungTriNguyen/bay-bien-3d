@@ -1,13 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type ComponentType } from "react";
 import { thuongHieu } from "@/shared/config/brand";
 import { chuQuanTri as chu } from "@/shared/config/chu-quan-tri";
 import { chuMon } from "@/shared/config/chu-quan-tri-mon";
+import { chuChinhSach, chuHoi, chuKeSan, chuSoLuot } from "@/shared/config/chu-quan-tri-noi-dung";
 import { Logo } from "@/shared/ui/logo";
+import { ChinhSachQuanTri } from "./chinh-sach";
 import { DangNhap } from "./dang-nhap";
 import { docPhien, thoat } from "./goi";
+import { HoiDapQuanTri } from "./hoi-dap";
+import { KeQuanTri } from "./ke-san";
 import { MonQuanTri } from "./mon";
+import { SoLuot } from "./so-luot";
 import { ThongTinShop } from "./thong-tin-shop";
 
 /** Phần đang mở nằm sau dấu #, nên nút quay lại của điện thoại dùng được mà không phải vào lại. */
@@ -15,25 +20,31 @@ const nghe = (goi: () => void) => {
   addEventListener("hashchange", goi);
   return () => removeEventListener("hashchange", goi);
 };
-const useMuc = (): [phan: "shop" | "mon", slug: string] => {
+/** Các phần, theo thứ tự trên thanh. Phần có nhiều trang thì nhận thêm slug sau dấu gạch. */
+type TrangProps = { slug: string; khiHetHan: () => void };
+const PHAN: { phan: string; ten: string; Trang: ComponentType<TrangProps> }[] = [
+  { phan: "shop", ten: chu.shop.de, Trang: ThongTinShop },
+  { phan: "mon", ten: chuMon.de, Trang: MonQuanTri },
+  { phan: "ke", ten: chuKeSan.de, Trang: KeQuanTri },
+  { phan: "hoi-dap", ten: chuHoi.de, Trang: HoiDapQuanTri },
+  { phan: "chinh-sach", ten: chuChinhSach.de, Trang: ChinhSachQuanTri },
+  { phan: "so-luot", ten: chuSoLuot.de, Trang: SoLuot },
+];
+const useMuc = () => {
   const muc = useSyncExternalStore(
     nghe,
     () => location.hash.slice(1),
     () => "",
   );
   const [phan, slug = ""] = muc.split("/");
-  return phan === "mon" ? ["mon", slug] : ["shop", ""];
+  return { ...(PHAN.find((p) => p.phan === phan) ?? PHAN[0]!), slug };
 };
-const PHAN = [
-  { phan: "shop", href: "#shop", ten: chu.shop.de },
-  { phan: "mon", href: "#mon", ten: chuMon.de },
-] as const;
 
 type Cho = "dang-mo" | "chua-vao" | "het-han" | "da-vao" | "loi";
 
 export function TrangQuanTri() {
   const [cho, datCho] = useState<Cho>("dang-mo");
-  const [phan, slug] = useMuc();
+  const { phan, slug, Trang } = useMuc();
   const mo = () =>
     docPhien().then(
       (p) => datCho(p.vao ? "da-vao" : "chua-vao"),
@@ -90,7 +101,7 @@ export function TrangQuanTri() {
               {PHAN.map((p) => (
                 <a
                   key={p.phan}
-                  href={p.href}
+                  href={`#${p.phan}`}
                   aria-current={p.phan === phan ? "page" : undefined}
                   className="inline-flex min-h-11 items-center text-[1.05rem] decoration-2 underline-offset-8 aria-[current]:font-bold aria-[current]:underline"
                 >
@@ -98,7 +109,7 @@ export function TrangQuanTri() {
                 </a>
               ))}
             </nav>
-            {phan === "mon" ? <MonQuanTri slug={slug} khiHetHan={hetHan} /> : <ThongTinShop khiHetHan={hetHan} />}
+            <Trang slug={slug} khiHetHan={hetHan} />
           </>
         )}
       </main>

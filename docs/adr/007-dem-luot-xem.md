@@ -28,7 +28,7 @@ Không chọn:
 
 ## Cách xem số
 
-Cloudflare, mở Worker, tab Metrics, Edit, Add panel, Build panel, rồi dán:
+Trang quản trị, mục Số lượt (ADR-010). Muốn hỏi kỹ hơn thì vào Cloudflare, mở Worker, tab Metrics, Edit, Add panel, Build panel, rồi dán:
 
 ```sql
 SELECT blob1 AS viec, blob2 AS trang, COUNT(*) AS luot

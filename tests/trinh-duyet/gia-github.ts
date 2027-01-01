@@ -19,6 +19,8 @@ export async function giaGitHub(page: Page, { vao = true, ban = "" } = {}) {
     /** Ảnh PNG mà máy chủ tách nền trả về. null là tách không được. */
     daTach: null as Buffer | null,
     lanTach: 0,
+    /** Sổ đếm theo số ngày. null là máy chủ chưa đọc được. */
+    so: null as Record<string, object[]> | null,
     commit: [{ ma: ma(1), tep: noiDungThat(), loi: "feat: bản đầu", luc: "2027-01-01T03:00:00Z" }] as Commit[],
     cay: new Map<string, Record<string, string>>(),
     cho: new Map<string, Commit>(),
@@ -47,6 +49,8 @@ export async function giaGitHub(page: Page, { vao = true, ban = "" } = {}) {
       gia.lanTach++;
       return gia.daTach ? r.fulfill({ body: gia.daTach, contentType: "image/png" }) : tra(503);
     }
+    if (u.pathname.endsWith("/so-luot"))
+      return gia.so ? tra(200, { so: gia.so[u.searchParams.get("ngay")!] }) : tra(503);
     const duong = u.pathname.split("/github/")[1]!;
     const than = yc.postDataJSON() as Record<string, never> | null;
     const cuoi = gia.commit.at(-1)!;

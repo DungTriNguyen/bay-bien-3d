@@ -51,3 +51,15 @@ export async function goiGitHub(khoa: string, cach: string, { duong, than }: Goi
     return null;
   }
 }
+
+/** Việc chỉ người ghi được repo mới làm được. Trả về câu từ chối, hoặc null là cho qua. */
+export async function chanNguoiLa(yeuCau: Request): Promise<Response | null> {
+  if (!tuWebNay(yeuCau)) return traLoi(403);
+  const khoa = docKhoa(yeuCau);
+  if (!khoa) return traLoi(401);
+  const repo = await goiGitHub(khoa, "GET", { duong: "" });
+  if (repo?.status === 401) return traLoi(401, undefined, COOKIE_XOA);
+  if (!repo?.ok) return traLoi(502);
+  const { permissions } = (await repo.json()) as { permissions?: { push?: boolean } };
+  return permissions?.push ? null : traLoi(403);
+}

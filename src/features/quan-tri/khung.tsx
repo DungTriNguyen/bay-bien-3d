@@ -53,6 +53,19 @@ export const LoiO = ({ id, ta, children }: { id: string; ta?: string; children?:
   </p>
 );
 
+type NhomOProps = { o: string; ten: string; anTen?: boolean; loi?: string; children: ReactNode };
+
+/** Nhóm nút chọn. Nhận con trỏ được, để lúc báo sai thì đưa chủ shop tới đúng chỗ. */
+export function NhomO({ o, ten, anTen, loi, children }: NhomOProps) {
+  return (
+    <fieldset id={`o-${o}`} tabIndex={-1} aria-describedby={`ta-${o}`} className="grid gap-2 outline-offset-8">
+      <legend className={anTen ? "sr-only" : "mb-1 text-[.95rem] font-semibold"}>{ten}</legend>
+      {children}
+      <LoiO id={`ta-${o}`}>{loi}</LoiO>
+    </fieldset>
+  );
+}
+
 /** Lúc nội dung chưa về. Không lấy được thì cho thử lại. */
 export function DangMo({ de, loi, thuLai }: { de: string; loi?: string; thuLai: () => void }) {
   return (

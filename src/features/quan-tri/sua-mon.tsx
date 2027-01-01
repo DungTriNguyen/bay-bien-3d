@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type ReactNode } from "react";
+import type { ChangeEvent } from "react";
 import { chuanGiaTriMon, type DipTho, type OChu, type OMon } from "@/domain/bieu-mau-mon";
 import { ghiGia } from "@/domain/gia";
 import { MON_TOI_THIEU } from "@/domain/kho";
@@ -8,9 +8,10 @@ import { conThieu, GIAY_PHEP, type MauNhua } from "@/domain/mon";
 import { cauLoiMon, chuMon as chu, tenOMon } from "@/shared/config/chu-quan-tri-mon";
 import type { AnhMoi } from "./anh-may";
 import { Hinh, type TimAnh } from "./hinh";
-import { Dong, LoiO, Muc } from "./khung";
+import { Dong, LoiO, Muc, NhomO } from "./khung";
 import type { MucMon } from "./mon";
 import { SuaAnh, SuaHinhKe } from "./sua-anh";
+import { TiengAnh } from "./tieng-anh";
 
 type Props = {
   muc: MucMon;
@@ -342,50 +343,5 @@ export function SuaMon({ muc, bangMau, bangNhom, daCham, khiCham, khiGo, ...prop
         )}
       </Muc>
     </>
-  );
-}
-
-type NhomOProps = { o: OMon; ten: string; anTen?: boolean; loi?: string; children: ReactNode };
-
-/** Nhóm nút chọn. Nhận con trỏ được, để lúc báo sai thì đưa chủ shop tới đúng chỗ. */
-function NhomO({ o, ten, anTen, loi, children }: NhomOProps) {
-  return (
-    <fieldset id={`o-${o}`} tabIndex={-1} aria-describedby={`ta-${o}`} className="grid gap-2 outline-offset-8">
-      <legend className={anTen ? "sr-only" : "mb-1 text-[.95rem] font-semibold"}>{ten}</legend>
-      {children}
-      <LoiO id={`ta-${o}`}>{loi}</LoiO>
-    </fieldset>
-  );
-}
-
-type TiengAnhProps = { can: boolean; chuaXem: boolean; dich: string; children: ReactNode };
-
-/** Bản tiếng Anh gập lại dưới ô tiếng Việt, tự mở khi cần xem lại hoặc đang sai. */
-function TiengAnh({ can, chuaXem, dich, children }: TiengAnhProps) {
-  const [tuMo, datTuMo] = useState(false);
-  return (
-    <details
-      open={tuMo || can}
-      onToggle={(e) => datTuMo(e.currentTarget.open)}
-      className="border-l-2 border-vien pl-4 [&[open]]:pb-2"
-    >
-      <summary className="flex min-h-11 cursor-pointer items-center gap-x-3 text-[.95rem]">
-        <span className="font-semibold underline underline-offset-4">{chu.tiengAnh.ten}</span>
-        {chuaXem && <span className="text-nhan">{chu.tiengAnh.xemLai}</span>}
-      </summary>
-      <div className="grid gap-2">
-        {children}
-        {dich.trim() && (
-          <a
-            href={`https://translate.google.com/?${new URLSearchParams({ sl: "vi", tl: "en", op: "translate", text: dich })}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-self-start text-[.95rem] underline underline-offset-4"
-          >
-            {chu.tiengAnh.dich}
-          </a>
-        )}
-      </div>
-    </details>
   );
 }

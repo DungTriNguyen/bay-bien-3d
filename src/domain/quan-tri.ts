@@ -27,7 +27,13 @@ export type TenTep = keyof typeof TEP;
 export const MOI_TEP = Object.keys(TEP) as TenTep[];
 
 /** Mỗi phần của trang quản trị ghi những tệp nào. */
-export const TEP_GHI = { shop: ["shop", "dieuKhoan"], mon: ["mon", "monEn", "anh"] } as const;
+export const TEP_GHI = {
+  shop: ["shop", "dieuKhoan"],
+  mon: ["mon", "monEn", "anh"],
+  ke: ["ke", "keEn"],
+  hoiDap: ["hoiDap", "hoiDapEn"],
+  chinhSach: ["chinhSach", "chinhSachEn"],
+} as const;
 
 const MA = /^[0-9a-f]{40}$/;
 const TEP_NOI_DUNG = /^src\/content\/(en\/)?[a-z0-9]+(-[a-z0-9]+)*\.json$/;
@@ -74,7 +80,8 @@ export type Goi = { duong: string; than?: string | ArrayBuffer };
  * Khối chưa được git/trees trỏ tới thì chưa đổi gì trên repo.
  */
 export const laGuiAnh = (cach: string, duong: string): boolean => cach === "POST" && duong === "git/blobs";
-export const KHOI_TOI_DA = 3_000_000;
+/** Vừa cho hình trên kệ nặng nhất có thể: 540 × 1100 điểm ảnh, PNG không nén được chút nào. */
+export const KHOI_TOI_DA = 3_200_000;
 
 /** Trả về lời gọi đã kiểm để chuyển tới GitHub, hoặc null nếu không cho. */
 export function docGoi(cach: string, duong: string, hoi: URLSearchParams, than: string): Goi | null {

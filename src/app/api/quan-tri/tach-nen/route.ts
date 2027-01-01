@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { KHOI_TOI_DA } from "@/domain/quan-tri";
-import { COOKIE_XOA, docKhoa, goiGitHub, traLoi, tuWebNay } from "../may-chu";
+import { chanNguoiLa, traLoi } from "../may-chu";
 
 /** Phần của binding Images mà trang này dùng. */
 type Images = {
@@ -21,14 +21,8 @@ function images(): Images | undefined {
 
 /** Nhận ảnh JPEG, trả ảnh PNG đã bỏ nền (ADR-009). Chỉ khóa ghi được repo mới dùng được, vì mỗi tháng có hạn số lượt. */
 export async function POST(yeuCau: Request) {
-  if (!tuWebNay(yeuCau)) return traLoi(403);
-  const khoa = docKhoa(yeuCau);
-  if (!khoa) return traLoi(401);
-  const repo = await goiGitHub(khoa, "GET", { duong: "" });
-  if (repo?.status === 401) return traLoi(401, undefined, COOKIE_XOA);
-  if (!repo?.ok) return traLoi(502);
-  const { permissions } = (await repo.json()) as { permissions?: { push?: boolean } };
-  if (!permissions?.push) return traLoi(403);
+  const chan = await chanNguoiLa(yeuCau);
+  if (chan) return chan;
 
   const anh = await yeuCau.arrayBuffer();
   if (!anh.byteLength || anh.byteLength > KHOI_TOI_DA) return traLoi(400);

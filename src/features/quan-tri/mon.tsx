@@ -12,10 +12,8 @@ import {
   thanhGiaTriMon,
   xetMon,
   type CapMon,
-  type DipTho,
   type DsLoiMon,
   type GiaTriMon,
-  type KeTho,
   type MonDich,
   type MonTho,
   type OMon,
@@ -23,31 +21,20 @@ import {
 import { hienGia } from "@/domain/gia";
 import { kiemTep } from "@/domain/kho";
 import { ngayVn } from "@/domain/lich";
-import type { MauNhua, ThongSoAnh } from "@/domain/mon";
-import { MOI_TEP, TEP_GHI, vietJson, type TenTep } from "@/domain/quan-tri";
+import { TEP_GHI, vietJson, type TenTep } from "@/domain/quan-tri";
 import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 import { chuMon as chu, tenOMon } from "@/shared/config/chu-quan-tri-mon";
 import { BanCu } from "./ban-cu";
 import { bayGio, useDua } from "./dung-dua";
-import { LoiGoi, taiTep, type BanTep } from "./goi";
+import { LoiGoi } from "./goi";
 import { Hinh, type AnhXem, type TimAnh } from "./hinh";
 import { useKhoAnh } from "./kho-anh";
 import { DangMo, Muc } from "./khung";
-import { MonMoi } from "./mon-moi";
 import { docNho, ghiNho, KHOA_NHAP_MON } from "./nho";
+import { taiHet, type Ban, type NoiDung } from "./noi-dung";
 import { SuaMon } from "./sua-mon";
 import { ThanhDua } from "./thanh-dua";
-
-/** Nội dung đã kiểm, nên đọc theo kiểu của từng tệp được. */
-type NoiDung = Record<TenTep, unknown> & {
-  mon: MonTho[];
-  monEn: Record<string, MonDich>;
-  dip: DipTho[];
-  ke: KeTho[];
-  mau: MauNhua[];
-  anh: Record<string, ThongSoAnh>;
-};
-type Ban = { noiDung: NoiDung; ma: BanTep["ma"] };
+import { ThemMoi } from "./them-moi";
 
 /** Các ô đang gõ dở của mọi món, khóa là <slug>/<ô>. Món chưa có trên web thì thêm dấu <slug>/moi. */
 type Nhap = Record<string, string>;
@@ -59,19 +46,6 @@ const nhapCua = (nhap: Nhap, slug: string): Partial<GiaTriMon> =>
 
 const moMon = (slug: string) => {
   location.hash = slug ? `#mon/${slug}` : "#mon";
-};
-
-const tepDung = (noiDung: Record<TenTep, unknown>): NoiDung => {
-  try {
-    kiemTep(noiDung);
-  } catch {
-    throw new LoiGoi("hong");
-  }
-  return noiDung as NoiDung;
-};
-const taiMon = async (commit?: string): Promise<Ban> => {
-  const { noiDung, ma } = await taiTep(MOI_TEP, commit);
-  return { noiDung: tepDung(noiDung), ma };
 };
 
 /** Mọi thứ cần để vẽ một món: bản đang trên web, phần đang sửa, bản sau khi ghép và các ô sai. */
@@ -98,7 +72,7 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
   const { trangThai, datTrangThai, hong, dua } = useDua(khiHetHan);
   const { ds: anhCho, them: themAnh, don: donAnh } = useKhoAnh();
 
-  const tai = useCallback((commit?: string) => taiMon(commit).then(datBan, hong), [hong]);
+  const tai = useCallback((commit?: string) => taiHet(commit).then(datBan, hong), [hong]);
   useEffect(() => void tai(), [tai]);
   useEffect(() => ghiNho(KHOA_NHAP_MON, nhap), [nhap]);
 
@@ -272,7 +246,9 @@ export function MonQuanTri({ slug, khiHetHan }: { slug: string; khiHetHan: () =>
         <>
           <h1>{chu.de}</h1>
           <p className="mt-4 max-w-[56ch] text-[1.1rem]">{slug ? chu.khongCo : chu.ta}</p>
-          <MonMoi
+          <ThemMoi
+            chu={chu.moi}
+            dau="/mon/"
             daDung={slugDangDung}
             khiTao={(s, ten) => {
               datNhap((cu) => ({ ...cu, [khoaO(s, MOI)]: "1", [khoaO(s, "ten")]: ten }));

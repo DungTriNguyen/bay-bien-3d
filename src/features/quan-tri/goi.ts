@@ -1,4 +1,5 @@
 import { TEP, type TenTep } from "@/domain/quan-tri";
+import type { DongSo, Ky } from "@/domain/so-luot";
 
 /** Đọc và ghi nội dung của web trên GitHub, đi qua /api/quan-tri (ADR-008). */
 export type LoaiLoi = "het-han" | "khong-quyen" | "xung-dot" | "khong-co" | "hong" | "mang";
@@ -166,4 +167,12 @@ export async function docBanCu(tep: readonly TenTep[]): Promise<BanGhi[]> {
     })
     .sort((a, b) => b.luc.localeCompare(a.luc))
     .slice(0, 10);
+}
+
+/** Sổ đếm của chừng này ngày qua. null là máy chủ chưa đọc được sổ. */
+export async function taiSoLuot(ky: Ky): Promise<DongSo[] | null> {
+  const r = await fetch(`/api/quan-tri/so-luot?ngay=${ky}`).catch(() => null);
+  if (r?.ok) return ((await r.json()) as { so: DongSo[] }).so;
+  if (r?.status === 503) return null;
+  throw new LoiGoi((r && THEO_MA[r.status]) ?? "mang");
 }

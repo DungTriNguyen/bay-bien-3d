@@ -3,8 +3,8 @@ import { laAnhShop } from "./anh-shop";
 import { chinhSachSchema, dienSo, type ChinhSach, type ChinhSachDayDu, type MucDayDu } from "./bai-viet";
 import { ghepBanDich } from "./ban-dich";
 import { dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "./dieu-khoan";
-import { danDeu, taoTu, X_TOI_DA, type Khung } from "./ke";
-import { keBaySanSchema, monTu, type KeBaySan, type KeBaySanDayDu, type MonTu } from "./ke-bay-san";
+import { taoTu, X_TOI_DA } from "./ke";
+import { keBaySanSchema, monTu, thanhKe, type KeBaySan, type KeBaySanDayDu, type MonTu } from "./ke-bay-san";
 import { xepDip } from "./lich";
 import {
   dipSchema,
@@ -68,9 +68,6 @@ function dienHet<T>(x: T, khoan: DieuKhoan, nn: NgonNgu): T {
     return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, dienHet(y as unknown, khoan, nn)])) as T;
   return x;
 }
-
-/** Khung điện thoại phổ biến, để dàn đều kệ bày sẵn lúc build. Vị trí lưu theo tỉ lệ nên máy khác vẫn đúng. */
-const KHUNG_MAU: Khung = { rong: 390, cao: 560, hep: true };
 
 function kiemTrung(ten: string, ds: string[]): void {
   const trung = ds.filter((x, i) => ds.indexOf(x) !== i);
@@ -164,18 +161,15 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   const tu = taoTu(tuKe);
   const keDayDu = dsKeTho
     .map((k): KeBaySanDayDu => {
-      const mon = k.mon.map((x, i) => {
+      for (const x of k.mon) {
         const m = timMon(`Kệ ${k.slug}`, x.slug);
         if (!tu.get(m.ma)?.mau.some((c) => c.id === x.mau))
           throw new Error(`Kệ ${k.slug}: ${x.slug} màu ${x.mau} chưa bày lên kệ được`);
-        return { id: i + 1, ma: m.ma, mau: x.mau, tang: x.tang, x: x.x ?? -1, khac: "" };
-      });
-      const xep = mon.map((m) => ({ ...m, x: Math.max(0, m.x) })).sort((a, b) => a.tang - b.tang);
-      const tho = { ten: "", tuong: k.tuong, mon: xep };
-      const thieuX = mon.some((m) => m.x < 0);
-      if (!thieuX && xep.some((m, i) => i && xep[i - 1]!.tang === m.tang && xep[i - 1]!.x > m.x))
+      }
+      const keXong = thanhKe(k, tuKe);
+      const coX = k.mon.every((m) => m.x !== undefined);
+      if (coX && keXong.mon.some((m, i, ds) => i && ds[i - 1]!.tang === m.tang && ds[i - 1]!.x > m.x))
         throw new Error(`Kệ ${k.slug}: x phải tăng dần từ trái sang phải, trong khoảng 0 đến ${X_TOI_DA}`);
-      const keXong = thieuX ? danDeu(tho, tu, KHUNG_MAU) : tho;
       const rieng = [...new Set(k.mon.map((x) => x.slug))].map((s) => timMon(k.slug, s));
       return { ...k, ke: keXong, mon: rieng, ...tongKe(keXong, tuKe) };
     })

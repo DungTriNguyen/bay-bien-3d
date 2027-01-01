@@ -233,8 +233,8 @@ export function cauLoiMon(o: OMon, loi: LoiMon | undefined): string | undefined 
   if (loi.loai === "ke") {
     const ke = loi.ke.map((k) => `“${k}”`).join(", ");
     return o === "trangThai"
-      ? `Kệ bày sẵn ${ke} đang có món này, nên chưa chuyển sang “Sắp có” được. Cần đổi kệ trước, phần sửa kệ sẽ có sau.`
-      : `Kệ bày sẵn ${ke} đang dùng màu vừa bỏ. Cần đổi kệ trước, phần sửa kệ sẽ có sau.`;
+      ? `Kệ bày sẵn ${ke} đang có món này, nên chưa chuyển sang “Sắp có” được. Bạn đổi kệ đó trước, ở phần Kệ bày sẵn.`
+      : `Kệ bày sẵn ${ke} đang dùng màu vừa bỏ. Bạn đổi kệ đó trước, ở phần Kệ bày sẵn.`;
   }
   return chuMon.sai[goc(o)];
 }

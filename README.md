@@ -31,15 +31,15 @@ Tệp `.env` chỉ nằm trên máy. `DEPLOY_ENV=preview` thì mọi trang chặ
 
 ## Trang quản trị
 
-Mở `/quan-tri` trên web, làm theo ba bước để tạo khóa GitHub và dán vào, mỗi máy một lần. Hiện sửa được link chat, người bán, con số cam kết và các món, thêm được món mới và ảnh chụp bằng điện thoại. Bấm "Đưa lên web" là thành một commit trên `main`, khoảng 2 phút sau khách thấy bản mới. Cuối trang có các bản cũ để lấy lại.
+Mở `/quan-tri` trên web, làm theo ba bước để tạo khóa GitHub và dán vào, mỗi máy một lần. Ở đó sửa được link chat, người bán, con số cam kết, món và ảnh, kệ bày sẵn, hỏi đáp, chính sách, và xem số lượt. Bấm "Đưa lên web" là thành một commit trên `main`, khoảng 2 phút sau khách thấy bản mới. Cuối trang có các bản cũ để lấy lại.
 
 Mất máy hay lộ khóa thì xóa khóa ở [danh sách khóa của GitHub](https://github.com/settings/personal-access-tokens).
 
 ## Thêm món, thêm kệ
 
-Món thì thêm và sửa ở `/quan-tri`, cả ảnh. Kệ bày sẵn thì còn sửa trong tệp:
+Làm ở `/quan-tri` là đủ. Muốn sửa thẳng trong tệp thì:
 
-1. Thêm kệ vào `src/content/ke.json`, phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
+1. Món ở `src/content/mon.json`, kệ ở `src/content/ke.json`, phần chữ tiếng Anh ở tệp cùng tên trong `src/content/en/`.
 2. Ảnh gốc làm trên máy tính thì để vào `assets-src/` rồi chạy `npm run anh`. Ảnh tải lên từ `/quan-tri` nằm ở `anh-shop/`, web tự làm các cỡ mỗi lần dựng.
 3. Chạy `npm test`. Thiếu ảnh, thiếu bản dịch, sai mã hay trùng địa chỉ thì có câu báo chỗ sai.
 

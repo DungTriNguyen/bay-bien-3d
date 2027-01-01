@@ -3,14 +3,21 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { thanhSlug } from "@/domain/bieu-mau-mon";
 import { slugSchema } from "@/domain/mon";
-import { chuMon } from "@/shared/config/chu-quan-tri-mon";
 import { Dong } from "./khung";
 
-const chu = chuMon.moi;
-type Props = { daDung: (slug: string) => boolean; khiTao: (slug: string, ten: string) => void };
+type ChuMoi = Record<"nut" | "ten" | "diaChi" | "diaChiTa" | "tao" | "thoi", string> & {
+  sai: Record<"ten" | "diaChi" | "trung", string>;
+};
+type Props = {
+  chu: ChuMoi;
+  /** Phần đầu của địa chỉ trang, ví dụ /mon/. */
+  dau: string;
+  daDung: (slug: string) => boolean;
+  khiTao: (slug: string, ten: string) => void;
+};
 
-/** Đặt tên và địa chỉ cho món mới. Địa chỉ tự lấy từ tên cho tới khi chủ shop sửa tay. */
-export function MonMoi({ daDung, khiTao }: Props) {
+/** Đặt tên và địa chỉ cho món hay kệ mới. Địa chỉ tự lấy từ tên cho tới khi chủ shop sửa tay. */
+export function ThemMoi({ chu, dau, daDung, khiTao }: Props) {
   const [mo, datMo] = useState(false);
   const [ten, datTen] = useState("");
   const [tay, datTay] = useState<string | null>(null);
@@ -59,7 +66,7 @@ export function MonMoi({ daDung, khiTao }: Props) {
       </Dong>
       <Dong o="dia-chi-moi" ten={chu.diaChi} ta={chu.diaChiTa} loi={daBam && !saiTen ? saiSlug : undefined}>
         <span className="flex items-center gap-1.5">
-          <span aria-hidden="true">/mon/</span>
+          <span aria-hidden="true">{dau}</span>
           <input
             id="o-dia-chi-moi"
             type="text"

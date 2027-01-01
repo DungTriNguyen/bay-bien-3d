@@ -45,6 +45,8 @@ Trình duyệt → `/api/quan-tri/github/…` → GitHub. Chặng giữa chỉ g
 - `dieu-khoan.json` thêm `capNhat`, tự đổi khi sửa con số, để sitemap báo đúng ngày.
 - Phần món tải trọn bộ tệp nội dung, ghép chỗ vừa sửa vào rồi chạy `kiemTep` trong `domain/kho.ts`, đúng phần kiểm lúc dựng web ở cả hai ngôn ngữ. Nhờ vậy giá, kệ bày sẵn, nhóm và tiêu đề trùng nhau được báo ngay, không phải đợi bản dựng hỏng.
 - Món đang đứng trên kệ bày sẵn thì chưa chuyển sang "Sắp có" hay bỏ màu đang dùng trên kệ được. Món rời nhóm thì thứ tự đứng đầu của nhóm vẫn giữ, để lấy lại bản cũ là món về đúng chỗ.
+- Kệ bày sẵn, hỏi đáp và chính sách là danh sách mục, dùng chung một cách nhớ, kiểm và ghi. Nơi khác vừa sửa mục khác thì hai phần được ghép lại theo từng trường.
+- Bỏ một kệ thì địa chỉ của nó chuyển vào `slugCu` của kệ mở sẵn, để link khách đã lưu vẫn mở được. Kệ mở sẵn thì không bỏ được.
 - Đổi chiều cao món thì `caoAnhMm` của ảnh trên kệ đổi theo cùng tỉ lệ.
 - Đổi câu tiếng Việt mà chưa sửa câu tiếng Anh thì trang nhắc, không chặn. Thiếu câu tiếng Anh, lệch số đoạn hoặc còn chữ tiếng Việt thì chặn.
 - Trang chỉ có tiếng Việt, không thuộc ADR-004, và luôn `noindex`.
