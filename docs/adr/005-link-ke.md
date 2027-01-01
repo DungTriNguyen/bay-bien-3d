@@ -33,7 +33,7 @@
 - Chỗ đứng tính theo phần nghìn, không theo điểm ảnh. Điện thoại và máy tính mở cùng một link thì thấy cùng thứ tự món.
 - Nhích một món mà không đổi thứ tự thì mã đối chiếu giữ nguyên. Đổi tên trên kệ cũng không đổi mã.
 
-**2. Người lạ có thể sửa link, nên sai phần nào bỏ phần đó.** Màu tường lạ thì về màu hồng. Món nghỉ bán hoặc hết màu thì bỏ khỏi kệ và báo cho người xem (`biBo`). Mã ở cuối thiếu hoặc không khớp thì báo link bị thiếu (`thieu`). Giá không nằm trong link, luôn tính lại từ dữ liệu của shop.
+**2. Người lạ có thể sửa link, nên sai phần nào bỏ phần đó.** Màu tường lạ thì về màu hồng. Món nghỉ bán hoặc hết màu thì bỏ khỏi kệ và báo cho người xem (`biBo`). Món chưa mở bán (`sap-co`) vẫn vẽ trên kệ, nhưng không tính tiền, không vào mã và lời nhắn, kèm câu báo (`tachCho`, thêm ngày 01/01/2027). Mã ở cuối thiếu hoặc không khớp thì báo link bị thiếu (`thieu`). Giá không nằm trong link, luôn tính lại từ dữ liệu của shop.
 
 **3. Không dùng lại mã.** Mã món, id màu nhựa và id màu tường nằm trong link đã gửi đi. Gán lại cho thứ khác thì link cũ mở ra món khác mà không báo gì. Món nghỉ bán thì mã nghỉ theo. Màu bỏ thì id bỏ theo.
 

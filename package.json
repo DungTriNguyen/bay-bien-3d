@@ -7,7 +7,7 @@
     "dev": "next dev",
     "anh": "tsx scripts/anh.ts && tsx scripts/anh-chia-se.ts",
     "prebuild:next": "tsx scripts/anh-chia-se.ts",
-    "build:next": "next build",
+    "build:next": "next build && tsx scripts/goi-y-bien-dich.ts",
     "build": "opennextjs-cloudflare build",
     "preview": "npm run build && opennextjs-cloudflare preview",
     "typecheck": "next typegen && tsc --noEmit",

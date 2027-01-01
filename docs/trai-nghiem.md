@@ -1,6 +1,6 @@
 # Trải nghiệm và hình ảnh web Bày Biện
 
-> 30/12/2026. Bản đang làm theo. Chỗ nào khác `ke-hoach.md` thì theo `ke-hoach.md`. Tương phản tính bằng script theo WCAG 2.x. Chưa thử trên điện thoại thật.
+> 01/01/2027. Bản đang làm theo. Chỗ nào khác `ke-hoach.md` thì theo `ke-hoach.md`. Tương phản tính bằng script theo WCAG 2.x. Chưa thử trên điện thoại thật.
 
 ## Tóm tắt quyết định
 
@@ -19,9 +19,9 @@
 | # | Phần | Khách thấy gì | Vì sao ở đây |
 |---|---|---|---|
 | 1 | **Cái kệ** | Chữ "Bày một góc cho riêng mình", hai tầng món, khay món, sáu màu tường, tổng tiền, "Nhắn shop cả kệ" | Là lý do khách ở lại |
-| 2 | **Kệ bày sẵn** | Năm kệ trên máy tính, ba trên điện thoại, mỗi kệ một mảng tường. Không lặp cái kệ mở sẵn ở đầu trang. Mỗi kệ ghi chỗ bày, số món, tổng tiền, "Bày thử" và link xem kệ | Trả lời "bày ở đâu, hết bao nhiêu" trước khi nói tới món lẻ |
+| 2 | **Kệ bày sẵn** | Năm kệ trên máy tính, ba trên điện thoại, mỗi kệ một mảng tường. Không lặp cái kệ mở sẵn ở đầu trang. Mỗi kệ ghi chỗ bày, số món, tổng tiền, "Bày thử" và link xem kệ. Có cả kệ 3 món và kệ 5 món | Trả lời "bày ở đâu, hết bao nhiêu" trước khi nói tới món lẻ |
 | 3 | **Ảnh thật** | Một ảnh lớn shop tự chụp, chấm để xem từng món. Cạnh đó là chính bộ ấy trên kệ của web. **Chưa có ảnh nên chưa làm** | Hình xem thử chỉ đáng tin khi có ảnh thật đứng cạnh |
-| 4 | **Tủ của shop** | Mảng mận, mỗi món một ô tủ sơn một màu tường. 8 món trên máy tính, 6 trên điện thoại, có giá và số cm. Rồi "Xem cả 12 món" | Dành cho khách đã biết mình tìm món gì |
+| 4 | **Tủ của shop** | Mảng mận, mỗi món một ô tủ sơn một màu tường. 6 món đang bán, có giá và số cm. Đủ 12 món thì hiện 8 trên máy tính, 6 trên điện thoại. Rồi "Xem cả" số món đang bán | Dành cho khách đã biết mình tìm món gì |
 | 5 | **Một dáng, nhiều màu nhựa** | Mảng vàng bơ, một món bày đủ các màu đang có | Cho thấy đổi màu được, trước khi khách phải hỏi |
 | 6 | **Kệ nhà bạn dài bao nhiêu?** | Mảng xanh trời, thước kéo, món vẽ đúng tỉ lệ | Bù cho kệ đầu trang đã chỉnh cỡ món |
 | 7 | **Cách đặt và khi nào nhận** | Bốn bước đứng trên một mặt kệ: nhắn, duyệt hình, in, giao. Mỗi bước có số ngày đã chốt | Trả lời "khi nào có" ở một chỗ |
@@ -33,7 +33,7 @@ Chân trang giữ mảng mận và logo lớn tràn hai mép.
 
 Nét ngang dưới logo kéo dài hết màn hình. Mục thực đơn và nút "Nhắn shop" đứng trên nét đó như món đứng trên kệ. Trang đang mở có một chấm son dưới nét. Không có hàng biểu tượng, không có dải thông báo khi không có dịp nào. Nút đổi sáng tối nằm ở chân trang và trong thực đơn. Trên điện thoại chỉ còn logo và chữ "Thực đơn", mở ra một trang mận kín màn hình.
 
-**Khi chưa đủ hàng:** có 8 đến 11 món thì phần 4 hiện 6 món. Dưới 8 món thì phần 2 đứng đầu trang, đúng như `ke-hoach.md`. Phần 3 chưa có ảnh shop tự chụp thì **ẩn**, không dùng ảnh mượn.
+**Khi chưa đủ hàng:** dưới 12 món đang bán thì phần 4 hiện 6 món. Dưới 6 món thì phần 2 đứng đầu trang. Món "Sắp có" không nằm trong khay và không tính vào số món. Phần 3 chưa có ảnh shop tự chụp thì **ẩn**, không dùng ảnh mượn.
 
 ### Màn đầu ở 390 px
 
@@ -272,7 +272,7 @@ Nhìn web mẫu, cảm giác đồ chơi đến từ thú mắt to có mặt ở
 9. Khoảng giữa hai phần: 64 px trên điện thoại, 112 đến 128 px trên máy tính. Bên trong phần thì dày: tên, giá, cm, màu đi sát nhau.
 10. Bo góc nhiều nhất 6 px, ảnh và ô món không bo. Không viên thuốc, không vòng tròn trang trí.
 11. Nét ngang của kệ là chi tiết trang trí duy nhất. Không hoa văn, đốm, tim, sao, mặt cười.
-12. Món rơi thẳng xuống, không nảy, không lắc, không pháo giấy.
+12. Món rơi thẳng xuống trong 190 ms, chạm kệ thì nhún một lần 250 ms rồi đứng yên, bóng hiện dần. Tổng tiền chạy tới số mới trong 300 ms. Không lắc, không pháo giấy. Máy bật giảm chuyển động thì tắt hết.
 
 **Ảnh**
 13. Mỗi phần có ảnh thì ít nhất một ảnh thật trong phòng. Ảnh thật rộng hết màn hình trên điện thoại.

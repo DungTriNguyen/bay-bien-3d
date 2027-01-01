@@ -1,1 +1,1 @@
-export { ThuocDo } from "./thuoc-do";
+export { ThuocDoTre } from "./thuoc-do-tre";

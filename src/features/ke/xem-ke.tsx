@@ -20,6 +20,7 @@ const khongDoi = () => () => {};
 /**
  * Kệ người khác gửi, chỉ xem. Kệ nằm trong địa chỉ nên trang dựng sẵn chỉ có khung, trình duyệt đọc xong mới vẽ món.
  * Không đụng tới kệ khách đang lưu, trừ khi bấm "Sửa kệ này".
+ * mon có cả món tạm chưa nhận đặt: kệ cũ vẫn vẽ đủ món, nhưng giá, mã, lời nhắn và nút sửa chỉ tính món đặt được.
  */
 export function XemKe({ mon, chu }: { mon: MonTu[]; chu: ChuKe }) {
   const nn = useNn();
@@ -32,6 +33,8 @@ export function XemKe({ mon, chu }: { mon: MonTu[]; chu: ChuKe }) {
   const gui = useGuiViec();
   const tu = useMemo(() => K.taoTu(mon), [mon]);
   const doc = useMemo(() => (may ? null : K.docLinkKe(tim, tu)), [may, tim, tu]);
+  const ban = useMemo(() => mon.filter((m) => !m.sapCo), [mon]);
+  const tach = useMemo(() => (doc ? K.tachCho(doc.ke, K.taoTu(ban)) : null), [doc, ban]);
   const c = chu.xem;
   const nghi = doc?.biBo.filter((b) => b.vi !== "het-khac") ?? [];
   const nghiKhac = (doc?.biBo.length ?? 0) - nghi.length;
@@ -54,11 +57,13 @@ export function XemKe({ mon, chu }: { mon: MonTu[]; chu: ChuKe }) {
     );
 
   const ke = doc?.ke ?? K.KE_TRONG;
-  const doiMa = Boolean(doc && (doc.thieu || doc.biBo.length));
+  const keDat = tach?.ke ?? K.KE_TRONG;
+  const cho = tach?.cho ?? [];
+  const doiMa = Boolean(doc && (doc.thieu || doc.biBo.length || cho.length));
   const hoiThay = () =>
     moNhanTin(
       dien(c.hoiThayTin, {
-        ma: [...new Set(nghi.map((b) => b.ma))].join(", "),
+        ma: [...new Set([...nghi.map((b) => b.ma), ...cho])].join(", "),
         link: location.origin + duongTheo(nn, "/xem-ke") + location.search,
       }),
     );
@@ -78,7 +83,7 @@ export function XemKe({ mon, chu }: { mon: MonTu[]; chu: ChuKe }) {
           {chu.ke.ghiChu} {chu.ke.ghiChuCm}
         </p>
       </section>
-      <div className="bien ke-tin py-10 lg:py-16">
+      <div className="ke-tin bien py-10 lg:py-16">
         <div>
           {may && (
             <>
@@ -89,9 +94,10 @@ export function XemKe({ mon, chu }: { mon: MonTu[]; chu: ChuKe }) {
             </>
           )}
           {doc?.thieu && <p className="ke-luu-y">{c.thieu}</p>}
-          {nghi.length > 0 && (
+          {(nghi.length > 0 || cho.length > 0) && (
             <div className="ke-luu-y">
-              <p>{dien(c.nghiBan, { so: nghi.length })}</p>
+              {nghi.length > 0 && <p>{dien(c.nghiBan, { so: nghi.length })}</p>}
+              {cho.length > 0 && <p>{dien(c.chuaNhan, { so: cho.length })}</p>}
               <button type="button" className="nut nut-vien mt-3" onClick={hoiThay}>
                 {c.hoiThay}
               </button>
@@ -106,18 +112,18 @@ export function XemKe({ mon, chu }: { mon: MonTu[]; chu: ChuKe }) {
             </>
           )}
         </div>
-        {ke.mon.length > 0 && (
+        {keDat.mon.length > 0 && (
           <div className="ke-tin-nut">
             <p>
-              {doiMa ? c.maMoi : c.ma}: <b className="font-semibold tracking-wider">{K.maKe(ke)}</b>
+              {doiMa ? c.maMoi : c.ma}: <b className="font-semibold tracking-wider">{K.maKe(keDat)}</b>
             </p>
-            <NutNhanKe ke={ke} mon={mon} className="nut nut-chinh w-full">
+            <NutNhanKe ke={keDat} mon={ban} className="nut nut-chinh w-full">
               {chu.sanh.nhanKe}
             </NutNhanKe>
             <button
               type="button"
               className="nut nut-vien w-full"
-              onClick={() => gui({ loai: "thay", ke, chu: chu.ke.daThayLink, giuTen: false })}
+              onClick={() => gui({ loai: "thay", ke: keDat, chu: chu.ke.daThayLink, giuTen: false })}
             >
               {c.sua}
             </button>

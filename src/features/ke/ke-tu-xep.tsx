@@ -24,6 +24,7 @@ import { useManHinh } from "@/shared/lib/dung-trinh-duyet";
 import { useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { BangDuoi } from "./bang-duoi";
+import { chay, giamDong } from "./chuyen-dong";
 import { useKeo } from "./dung-keo";
 import { AnhKe, ChuKeTo, coAnh, KhungKe, kieuMon } from "./hinh-ke";
 import { Khay } from "./khay";
@@ -32,6 +33,7 @@ import { daDoiBaoGio, khoViec, nhoDaDoi, taoKhoKe, useKe, type CauBao } from "./
 import { useThanhDay } from "./thanh-day-ke";
 import { TheMon } from "./the-mon";
 import { ThongBao } from "./thong-bao";
+import { TongChay } from "./tong-chay";
 
 type Props = {
   mon: MonTu[];
@@ -47,17 +49,6 @@ type Props = {
 
 /** Từ món thứ mấy thì hàng tổng ghi thêm mức tối đa. */
 const GAN_DAY = 16;
-const ROI = { duration: 190, easing: "cubic-bezier(.55, 0, .85, .55)" };
-const giamDong = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const chay = (el: HTMLElement, dx: number, dy: number, tre = 0) => {
-  if (giamDong() || (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
-  el.getAnimations().forEach((a) => a.cancel());
-  el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
-    ...ROI,
-    delay: tre,
-    fill: "backwards",
-  });
-};
 
 /** Chỗ con trỏ bàn phím phải tới sau khi kệ vẽ lại: một món, hoặc khay. */
 type ConTro = { id: number } | "khay";
@@ -200,7 +191,7 @@ export function KeTuXep({ mon, macDinh, chu, soMon, neo, giu }: Props) {
   useKeo(khung, {
     nhac: () => datChon(null),
     cham: mo,
-    huy: (el, dx, dy) => chay(el, dx, dy),
+    huy: (el, dx, dy) => chay(el, dx, dy, { nhun: true }),
     tha(id, dx, dy, el) {
       const o = khung.current!.getBoundingClientRect();
       const m = ke.mon.find((x) => x.id === id);
@@ -216,7 +207,7 @@ export function KeTuXep({ mon, macDinh, chu, soMon, neo, giu }: Props) {
       // Thả đúng chỗ cũ thì kệ không đổi, món tự về chỗ.
       if (kho.lay() === cu) {
         vuaTha.current = null;
-        chay(el, dx, dy);
+        chay(el, dx, dy, { nhun: true });
       }
     },
   });
@@ -237,10 +228,12 @@ export function KeTuXep({ mon, macDinh, chu, soMon, neo, giu }: Props) {
         const el = goc.querySelector<HTMLElement>(`[data-id="${m.id}"]`);
         if (!el) return;
         const x = truoc.dot === dot ? truoc.cho.get(m.id)?.[kieu] : undefined;
-        if (!x) return chay(el, 0, -Math.min(90, buoc / 2), truoc.dot === dot ? 0 : i * 22);
+        if (!x) return chay(el, 0, -Math.min(90, buoc / 2), { tre: truoc.dot === dot ? 0 : i * 22, nhun: true });
         const tangCu = truoc.ke.mon.find((y) => y.id === m.id)!.tang;
         const keo = tha?.id === m.id ? tha : { dx: 0, dy: 0 };
-        chay(el, (x.x - cho.get(m.id)![kieu].x) * pt + keo.dx, (tangCu - m.tang) * buoc + keo.dy);
+        chay(el, (x.x - cho.get(m.id)![kieu].x) * pt + keo.dx, (tangCu - m.tang) * buoc + keo.dy, {
+          nhun: tha?.id === m.id || tangCu !== m.tang,
+        });
       });
     }
     const toi = conTro.current;
@@ -412,7 +405,7 @@ export function KeTuXep({ mon, macDinh, chu, soMon, neo, giu }: Props) {
                 <b>{c.chuaCo}</b>
               ) : (
                 <>
-                  {dem}, <b>{tien}</b>
+                  {dem}, <TongChay gia={tong.gia} giaTu={tong.giaTu} yen={Boolean(may)} />
                   <small>{c.chuaPhi}</small>
                 </>
               )}

@@ -3,10 +3,10 @@
     "slug": "ban-lam-viec",
     "ten": "Bàn làm việc",
     "tieuDe": "Decor bàn làm việc",
-    "cauTa": "Tám món cho mặt bàn và kệ phía trên màn hình.",
+    "cauTa": "Ba món cho mặt bàn và kệ phía trên màn hình.",
     "moDau": [
-      "Decor bàn làm việc khó ở chỗ bàn còn phải làm việc. Bày nhiều thì vướng tay, bày ít thì nhìn như chưa dọn xong. Kệ này chia làm hai: thứ dùng mỗi giờ ở tầng dưới, thứ để nhìn ở tầng trên.",
-      "Màu giữ ở xám đá, kem và rêu, chỉ chiếc đồng hồ là cam đất. Mắt nhìn một lượt là gặp nó, nên xem giờ không phải tìm."
+      "Decor bàn làm việc khó ở chỗ bàn còn phải làm việc. Bày nhiều thì vướng tay, bày ít thì nhìn như chưa dọn xong. Kệ này chỉ có ba món: một chậu cây, một bình hoa khô và một ống bút.",
+      "Màu giữ ở xám đá, rêu và kem. Ba món đủ cho bàn rộng 1 m. Bàn rộng hơn thì thêm một bục kê hoặc một bình cao."
     ],
     "cachBay": [
       {
@@ -15,15 +15,15 @@
       },
       {
         "de": "Để bút ở phía tay thuận",
-        "ta": "Ống bút cao 9,5 cm đặt cách mép bàn phím 10 đến 15 cm, bên tay bạn cầm bút. Hộp vuông thứ hai để kéo, thước và dây sạc, có thể đẩy sát chân màn hình. Đừng để món nào cao hơn mép dưới màn hình ở ngay trước mặt."
+        "ta": "Ống bút cao 10 cm đặt cách mép bàn phím 10 đến 15 cm, bên tay bạn cầm bút. Kéo, thước ngắn và cọ lau phím cắm chung được. Đừng để món nào cao hơn mép dưới màn hình ở ngay trước mặt."
       },
       {
-        "de": "Xếp cao thấp xen kẽ",
-        "ta": "Bình 20 cm và chậu có cây là hai món cao, để ở hai đầu hoặc lệch một bên. Giữa chúng là đồng hồ 11 cm và lọ 11 cm. Mỗi món cách nhau 3 đến 5 cm, hở hơn nữa thì nhìn rời rạc."
+        "de": "Một cao, một vừa, một thấp",
+        "ta": "Chậu có cây cao khoảng 23 cm, bình 15 cm, ống bút 10 cm. Để chậu ở góc bàn, bình cách chậu 3 đến 5 cm, ống bút đứng riêng bên tay thuận. Hở hơn nữa thì chậu và bình nhìn rời rạc."
       },
       {
-        "de": "Một màu nổi là đủ",
-        "ta": "Màn hình, dây và giấy tờ đã nhiều màu, nên đồ bày nên trầm. Chọn hai màu nền như xám đá và kem cho khoảng hai phần ba số món. Phần còn lại dành cho một màu ấm, ở đây là cam đất."
+        "de": "Màu trầm là chính",
+        "ta": "Màn hình, dây và giấy tờ đã nhiều màu, nên đồ bày nên trầm. Xám đá và kem làm nền, rêu đi cùng màu lá. Bàn gỗ tối thì đổi ống bút kem sang rêu cho bớt chói."
       }
     ],
     "tuong": "hong",
@@ -34,37 +34,12 @@
         "tang": 0
       },
       {
-        "slug": "dong-ho-de-ban-kieu-xua",
-        "mau": "cam-dat",
-        "tang": 0
-      },
-      {
-        "slug": "binh-hoa-xoay-bau",
-        "mau": "kem",
-        "tang": 0
-      },
-      {
-        "slug": "lo-hoa-gan-nho",
-        "mau": "xam-da",
-        "tang": 0
-      },
-      {
-        "slug": "ong-but-may-dan",
-        "mau": "xam-da",
-        "tang": 1
-      },
-      {
-        "slug": "khoi-vong-mobius",
-        "mau": "kem",
-        "tang": 1
-      },
-      {
         "slug": "binh-hoa-xoan-sau-canh",
         "mau": "reu",
-        "tang": 1
+        "tang": 0
       },
       {
-        "slug": "chau-cay-gan-song",
+        "slug": "ong-but-gan-xoan",
         "mau": "kem",
         "tang": 1
       }
@@ -72,10 +47,10 @@
     "macDinh": true,
     "thuTu": 1,
     "seo": {
-      "tieuDe": "Decor bàn làm việc: kệ 8 món, có số đo",
-      "moTa": "Cách decor bàn làm việc với 8 món in 3D: ống bút, đồng hồ, chậu cây, bình. Chừa bao nhiêu cm, đặt món nào cạnh món nào, có tổng tiền."
+      "tieuDe": "Decor bàn làm việc: kệ 3 món, có số đo",
+      "moTa": "Cách decor bàn làm việc với 3 món in 3D: chậu cây, bình hoa khô, ống bút. Chừa bao nhiêu cm, đặt món nào cạnh món nào, có tổng tiền."
     },
-    "capNhat": "2026-12-29"
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "phong-khach",
@@ -96,8 +71,8 @@
         "ta": "Nếu phía trên có tranh, chừa ít nhất 15 cm từ đỉnh món cao nhất tới mép dưới khung. Trên kệ treo, món cao nên bằng khoảng hai phần ba khoảng cách tới tầng trên. Cành hoa khô cũng tính vào chiều cao này."
       },
       {
-        "de": "Bàn trà để món thấp",
-        "ta": "Khối vòng Mobius cao chưa tới 6 cm, đặt giữa bàn trà không che mặt người ngồi đối diện. Kê lên hai cuốn sách nằm ngang thì thành một cụm. Chừa ít nhất 30 cm trống mỗi bên để ly và điều khiển."
+        "de": "Hai bình cùng dáng, khác màu",
+        "ta": "Hai bình sáu cạnh cao 15 cm đặt sát nhau, cách 3 đến 4 cm, nhìn thành một cụm. Kê một chiếc lên bục cao 5 cm để hai miệng bình không bằng nhau. Bàn trà thì chỉ cần cụm này, chừa 30 cm trống mỗi bên."
       },
       {
         "de": "Lặp lại một màu có sẵn",
@@ -117,7 +92,7 @@
         "tang": 0
       },
       {
-        "slug": "lo-hoa-gan-nho",
+        "slug": "binh-hoa-xoan-sau-canh",
         "mau": "kem",
         "tang": 0
       },
@@ -127,27 +102,80 @@
         "tang": 1
       },
       {
-        "slug": "khoi-vong-mobius",
+        "slug": "buc-ke-chu-u",
         "mau": "kem",
         "tang": 1
       }
     ],
     "trangChu": true,
-    "thuTu": 6,
+    "thuTu": 2,
     "seo": {
       "tieuDe": "Đồ decor phòng khách: kệ 5 món, cách bày",
       "moTa": "Đồ decor phòng khách cho tủ thấp, bàn trà, kệ treo: 5 món in 3D màu kem và nâu đất. Có khoảng cách, chiều cao và tổng tiền cả kệ."
     },
-    "capNhat": "2026-12-29"
+    "capNhat": "2027-01-01"
+  },
+  {
+    "slug": "goc-cay",
+    "ten": "Bệ cửa sổ",
+    "tieuDe": "Góc chậu cây trong nhà",
+    "cauTa": "Hai chậu và một bục cho bệ cửa sổ hoặc kệ gần sáng.",
+    "moDau": [
+      "Một góc cây đẹp thường không cần nhiều cây, mà cần nhiều tầng cao. Hai chậu ở đây cùng cỡ 10 cm, một chậu sáu cạnh và một chậu gân sóng. Bục kê đưa một chậu lên cao hơn 5 cm.",
+      "Tường xanh rêu làm nền cho lá, chậu màu kem và xám đá nên nhìn rõ. Shop chỉ làm chậu, cây bạn tự chọn theo ánh sáng nhà mình."
+    ],
+    "cachBay": [
+      {
+        "de": "Chọn chỗ theo ánh sáng",
+        "ta": "Sen đá và xương rồng cần chỗ có nắng khoảng 4 giờ mỗi ngày, cách cửa sổ không quá 1 m. Cây lá xanh chịu được chỗ sáng gián tiếp. Đứng ở chỗ định đặt, nếu đọc sách không cần bật đèn vào buổi trưa là tạm đủ cho cây lá."
+      },
+      {
+        "de": "Cây cao phía sau, cây thấp trên bục",
+        "ta": "Cây thân cao để sát kính hoặc ở đầu hàng. Cây thấp đặt lên bục dài 20 cm, phần trống còn lại để bình tưới nhỏ hoặc kéo cắt lá. Bục chưa thử tải nên chỉ kê một chậu cỡ này."
+      },
+      {
+        "de": "Chừa khe cho gió và cho tay",
+        "ta": "Để hai chậu cách nhau 4 đến 6 cm, lá không cọ nhau và đất khô nhanh hơn. Cách kính cửa sổ khoảng 5 cm vì kính nóng vào trưa. Nắng gắt chiếu thẳng cả buổi cũng làm nhựa PLA mềm, nên có rèm mỏng."
+      },
+      {
+        "de": "Tưới sao cho không ướt kệ",
+        "ta": "Tưới từng chậu một lượng nhỏ, chờ khoảng 15 phút rồi đổ nước đọng ở đĩa. Vài lần đầu, lót một tấm nhựa bên dưới để xem có ẩm không, vì shop chưa thử nước qua đêm. Chậu gân sóng có khoang nước riêng thì tưới thưa hơn."
+      }
+    ],
+    "tuong": "reu",
+    "mon": [
+      {
+        "slug": "chau-cay-sau-canh",
+        "mau": "kem",
+        "tang": 0
+      },
+      {
+        "slug": "chau-cay-gan-song",
+        "mau": "xam-da",
+        "tang": 0
+      },
+      {
+        "slug": "buc-ke-chu-u",
+        "mau": "kem",
+        "tang": 1
+      }
+    ],
+    "trangChu": true,
+    "thuTu": 3,
+    "seo": {
+      "tieuDe": "Góc chậu cây mini trong nhà, cách bày 3 món",
+      "moTa": "Bày hai chậu cây mini và một bục kê thành một góc gọn: cách cửa sổ bao xa, chậu nào đứng cao, tưới sao cho không ướt kệ. Kèm tổng tiền."
+    },
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "ke-sach",
     "ten": "Kệ sách",
     "tieuDe": "Trang trí kệ sách",
-    "cauTa": "Năm món chen giữa sách, không che gáy sách.",
+    "cauTa": "Ba món chen giữa sách, không che gáy sách.",
     "moDau": [
-      "Trang trí kệ sách là chừa chỗ, không phải lấp chỗ. Kệ kín sách thì nặng mắt, kệ toàn đồ bày thì thành tủ trưng bày. Năm món này đủ cho một kệ bốn đến năm ô.",
-      "Tường vàng bơ, món màu nâu đất, xám đá và kem. Một khối đen nhỏ đặt cạnh sách bìa sẫm cho ăn màu."
+      "Trang trí kệ sách là chừa chỗ, không phải lấp chỗ. Kệ kín sách thì nặng mắt, kệ toàn đồ bày thì thành tủ trưng bày. Ba món này đủ cho một kệ ba đến bốn ô.",
+      "Tường vàng bơ, món màu xám đá và nâu đất. Hai màu này đứng cạnh gáy sách màu nào cũng không tranh nhau."
     ],
     "cachBay": [
       {
@@ -156,11 +184,11 @@
       },
       {
         "de": "Đo ô kệ trước khi chọn",
-        "ta": "Ô kệ sách thường cao 28 đến 35 cm. Món cao 11 đến 15 cm đặt vừa, trên đầu còn hở hơn 10 cm. Kệ sâu 25 cm thì kéo sách ra sát mép trước rồi đặt món cùng hàng, đừng để món thụt vào trong bóng tối."
+        "ta": "Ô kệ sách thường cao 28 đến 35 cm. Bình cao 15 cm đặt vừa, trên đầu còn hở hơn 10 cm cho cành hoa khô ngắn. Kệ sâu 25 cm thì kéo sách ra sát mép trước rồi đặt món cùng hàng, đừng để món thụt vào trong bóng tối."
       },
       {
-        "de": "Dùng sách nằm làm bệ",
-        "ta": "Xếp hai ba cuốn nằm ngang, cao chừng 6 cm, rồi đặt khối Mobius lên trên. Không có sách khổ lớn thì dùng bục chữ U cao 5 cm, dưới bục còn để được sổ tay. Món thấp nhờ vậy ngang tầm với gáy sách bên cạnh."
+        "de": "Dùng bục làm tầng phụ",
+        "ta": "Bục chữ U dài 20 cm, cao 5 cm, đặt món lên trên và để sổ tay hoặc kính bên dưới. Món thấp nhờ vậy ngang tầm với gáy sách bên cạnh. Bục chưa thử tải, đừng xếp sách dày lên."
       },
       {
         "de": "Cây chỉ để ô gần cửa sổ",
@@ -180,28 +208,18 @@
         "tang": 0
       },
       {
-        "slug": "lo-hoa-gan-nho",
-        "mau": "kem",
-        "tang": 1
-      },
-      {
         "slug": "buc-ke-chu-u",
         "mau": "nau-dat",
-        "tang": 1
-      },
-      {
-        "slug": "khoi-vong-mobius",
-        "mau": "den",
         "tang": 1
       }
     ],
     "trangChu": true,
     "thuTu": 4,
     "seo": {
-      "tieuDe": "Trang trí kệ sách với 5 món nhỏ, có số đo",
-      "moTa": "Trang trí kệ sách sao cho thoáng: chừa bao nhiêu chỗ trống, món cao bao nhiêu thì vừa ô, dùng sách làm bệ. Kèm kệ mẫu 5 món và tổng tiền."
+      "tieuDe": "Trang trí kệ sách với 3 món nhỏ, có số đo",
+      "moTa": "Trang trí kệ sách sao cho thoáng: chừa bao nhiêu chỗ trống, món cao bao nhiêu thì vừa ô, dùng bục làm tầng phụ. Kèm kệ mẫu 3 món và tổng tiền."
     },
-    "capNhat": "2026-12-29"
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "ke-tivi",
@@ -209,7 +227,7 @@
     "tieuDe": "Trang trí kệ tivi",
     "cauTa": "Năm món đặt hai bên, không che màn hình.",
     "moDau": [
-      "Trang trí kệ tivi có một luật trước hết: không che màn hình và không che mắt nhận điều khiển. Vì vậy đồ dồn về hai bên, phần giữa để thấp hoặc để trống.",
+      "Trang trí kệ tivi có một luật trước hết: không che màn hình và không che mắt nhận điều khiển. Vì vậy đồ dồn về hai bên, phần giữa để trống.",
       "Tường đỏ mận, món màu kem và xám đá để nổi trên nền tối. Khi tivi bật, các món sáng màu không bị chìm mất."
     ],
     "cachBay": [
@@ -219,11 +237,11 @@
       },
       {
         "de": "Cách màn hình bao nhiêu",
-        "ta": "Để món cách mép tivi ít nhất 10 cm. Món cao như bình 20 cm đẩy ra sát đầu kệ. Trước màn hình chỉ đặt món dưới 6 cm như khối Mobius, và lệch khỏi chỗ có mắt nhận điều khiển, thường ở giữa hoặc góc phải mép dưới tivi."
+        "ta": "Để món cách mép tivi ít nhất 10 cm. Món cao như bình 20 cm đẩy ra sát đầu kệ. Trước màn hình nên để trống, vì mắt nhận điều khiển thường ở giữa hoặc góc phải mép dưới tivi."
       },
       {
         "de": "Tránh nóng và rung",
-        "ta": "Đầu phát, cục phát wifi và loa tỏa nhiệt, nhựa PLA lại mềm khi nóng. Để món cách các thiết bị này 10 cm và không đặt lên trên. Cạnh loa trầm thì chọn món thấp, đáy rộng, vì bình nhẹ có thể xê dịch khi mở to."
+        "ta": "Đầu phát, cục phát wifi và loa tỏa nhiệt, nhựa PLA lại mềm khi nóng. Để món cách các thiết bị này 10 cm và không đặt lên trên. Cạnh loa trầm thì chọn chậu thấp, đáy rộng, vì bình nhẹ có thể xê dịch khi mở to."
       },
       {
         "de": "Giấu dây bằng món rộng",
@@ -238,12 +256,12 @@
         "tang": 0
       },
       {
-        "slug": "lo-hoa-gan-nho",
+        "slug": "binh-hoa-xoan-sau-canh",
         "mau": "xam-da",
         "tang": 0
       },
       {
-        "slug": "khoi-vong-mobius",
+        "slug": "chau-cay-gan-song",
         "mau": "xam-da",
         "tang": 1
       },
@@ -264,33 +282,33 @@
       "tieuDe": "Trang trí kệ tivi: 5 món, không che màn hình",
       "moTa": "Trang trí kệ tivi bằng 5 món in 3D: cách màn hình bao nhiêu cm, chia hai bên thế nào, che dây ra sao. Có số đo từng món và tổng tiền."
     },
-    "capNhat": "2026-12-29"
+    "capNhat": "2027-01-01"
   },
   {
     "slug": "phong-ngu",
     "ten": "Phòng ngủ",
     "tieuDe": "Đồ decor phòng ngủ",
-    "cauTa": "Năm món cho tủ đầu giường và bàn trang điểm.",
+    "cauTa": "Ba món cho tủ đầu giường và bàn trang điểm.",
     "moDau": [
       "Đồ decor phòng ngủ nên ít và thấp. Bạn với tay trong bóng tối để tắt đèn, tìm điện thoại, nên món cao và nhẹ đặt sát mép là dễ rơi.",
-      "Tường xanh trời, đồ màu kem và trắng đá, thêm một lọ nâu đất. Buổi tối dưới đèn vàng, mấy màu này ngả ấm và không gắt mắt."
+      "Tường xanh trời, hai món màu kem và một chậu nâu đất. Buổi tối dưới đèn vàng, mấy màu này ngả ấm và không gắt mắt."
     ],
     "cachBay": [
       {
-        "de": "Tủ đầu giường tối đa ba món",
-        "ta": "Mặt tủ thường chỉ 40 × 40 cm. Để đồng hồ, một lọ nhỏ và chừa ít nhất một nửa mặt tủ cho ly nước, điện thoại, sách. Món nào cũng nên cách mép ngoài 5 cm trở lên."
-      },
-      {
-        "de": "Đồng hồ quay về phía gối",
-        "ta": "Đặt đồng hồ lệch về phía cửa, mặt xoay khoảng 30 độ về phía gối để nằm vẫn thấy. Máy kim có thể có tiếng tích tắc, ai khó ngủ thì để ở bàn trang điểm. Đừng đặt đồng hồ ngay dưới đèn ngủ sợi đốt vì nhựa sợ nóng."
+        "de": "Tủ đầu giường chỉ một món",
+        "ta": "Mặt tủ thường chỉ 40 × 40 cm. Để bình 15 cm ở góc sau, sát tường, và chừa ít nhất một nửa mặt tủ cho ly nước, điện thoại, sách. Món nào cũng nên cách mép ngoài 5 cm trở lên."
       },
       {
         "de": "Bàn trang điểm gom vào một ống",
         "ta": "Ống gân xoắn cao 10 cm vừa cọ trang điểm và lược nhỏ. Đặt ở góc sau, bên tay thuận, cách gương 5 cm để không in bóng đôi. Phía trước để trống khoảng 30 cm cho tay."
       },
       {
-        "de": "Sen đá để gần cửa sổ",
-        "ta": "Chậu sen đá bầu dục dài 18 cm nên ở bệ cửa sổ hoặc nóc tủ có nắng, không ở đầu giường. Sen đá thiếu sáng sẽ vươn dài và nhạt màu. Phòng không có nắng thì cắm hoa khô vào bình sáu cạnh là đủ."
+        "de": "Chậu cây để gần cửa sổ",
+        "ta": "Chậu 10 cm nên ở bệ cửa sổ hoặc nóc tủ có ánh sáng, không ở đầu giường vì dễ gạt trúng lúc tối. Phòng không có nắng thì bỏ chậu, cắm hoa khô vào bình sáu cạnh là đủ."
+      },
+      {
+        "de": "Tránh đặt ngay dưới đèn",
+        "ta": "Nhựa PLA mềm khi nóng. Đèn ngủ bóng sợi đốt thì để món cách chao đèn ít nhất 15 cm. Hoa khô cũng dễ bắt lửa, nên đừng để cành chạm bóng đèn."
       }
     ],
     "tuong": "troi",
@@ -301,12 +319,7 @@
         "tang": 0
       },
       {
-        "slug": "dong-ho-de-ban-kieu-xua",
-        "mau": "kem",
-        "tang": 0
-      },
-      {
-        "slug": "lo-hoa-gan-nho",
+        "slug": "chau-cay-gan-song",
         "mau": "nau-dat",
         "tang": 0
       },
@@ -314,82 +327,14 @@
         "slug": "ong-but-gan-xoan",
         "mau": "kem",
         "tang": 1
-      },
-      {
-        "slug": "chau-sen-da-co-khay",
-        "mau": "trang-da",
-        "tang": 1
       }
     ],
     "trangChu": true,
-    "thuTu": 3,
+    "thuTu": 6,
     "seo": {
-      "tieuDe": "Đồ decor phòng ngủ: 5 món cho đầu giường",
-      "moTa": "Đồ decor phòng ngủ màu kem và nâu đất: đồng hồ, lọ hoa khô, chậu sen đá, ống cọ. Cách đặt trên tủ đầu giường 40 cm và bàn trang điểm."
+      "tieuDe": "Đồ decor phòng ngủ: 3 món cho đầu giường",
+      "moTa": "Đồ decor phòng ngủ màu kem và nâu đất: bình hoa khô, chậu cây, ống cọ. Cách đặt trên tủ đầu giường 40 cm và bàn trang điểm, có tổng tiền."
     },
-    "capNhat": "2026-12-29"
-  },
-  {
-    "slug": "goc-cay",
-    "ten": "Bệ cửa sổ",
-    "tieuDe": "Góc chậu cây trong nhà",
-    "cauTa": "Ba chậu, một bục, một lọ cho bệ cửa sổ hoặc kệ gần sáng.",
-    "moDau": [
-      "Một góc cây đẹp thường không cần nhiều cây, mà cần nhiều tầng cao. Ba chậu ở đây có ba dáng: cây thân cao, sen đá đơn và một chậu dài trồng nhiều cây thấp.",
-      "Tường xanh rêu làm nền cho lá, chậu màu kem và trắng đá nên nhìn rõ. Shop chỉ làm chậu, cây bạn tự chọn theo ánh sáng nhà mình."
-    ],
-    "cachBay": [
-      {
-        "de": "Chọn chỗ theo ánh sáng",
-        "ta": "Sen đá và xương rồng cần chỗ có nắng khoảng 4 giờ mỗi ngày, cách cửa sổ không quá 1 m. Cây lá xanh chịu được chỗ sáng gián tiếp. Đứng ở chỗ định đặt, nếu đọc sách không cần bật đèn vào buổi trưa là tạm đủ cho cây lá."
-      },
-      {
-        "de": "Cây cao phía sau, chậu dài phía trước",
-        "ta": "Chậu sáu cạnh có cây cao khoảng 23 cm để sau hoặc đầu hàng. Chậu bầu dục dài 18 cm nằm trước, thấp hơn 15 cm nên không che. Chậu nào khuất thì kê lên bục cao 5 cm."
-      },
-      {
-        "de": "Chừa khe cho gió và cho tay",
-        "ta": "Để các chậu cách nhau 4 đến 6 cm, lá không cọ nhau và đất khô nhanh hơn. Cách kính cửa sổ khoảng 5 cm vì kính nóng vào trưa. Nắng gắt chiếu thẳng cả buổi cũng làm nhựa PLA mềm, nên có rèm mỏng."
-      },
-      {
-        "de": "Tưới sao cho không ướt kệ",
-        "ta": "Tưới từng chậu một lượng nhỏ, chờ khoảng 15 phút rồi đổ nước đọng ở đĩa và khay. Vài lần đầu, lót một tấm nhựa bên dưới để xem có ẩm không, vì shop chưa thử nước qua đêm. Chậu gân sóng có khoang nước riêng thì tưới thưa hơn."
-      }
-    ],
-    "tuong": "reu",
-    "mon": [
-      {
-        "slug": "chau-cay-sau-canh",
-        "mau": "kem",
-        "tang": 0
-      },
-      {
-        "slug": "chau-cay-gan-song",
-        "mau": "xam-da",
-        "tang": 0
-      },
-      {
-        "slug": "chau-sen-da-co-khay",
-        "mau": "trang-da",
-        "tang": 1
-      },
-      {
-        "slug": "buc-ke-chu-u",
-        "mau": "kem",
-        "tang": 1
-      },
-      {
-        "slug": "lo-hoa-gan-nho",
-        "mau": "nau-dat",
-        "tang": 1
-      }
-    ],
-    "trangChu": true,
-    "thuTu": 2,
-    "seo": {
-      "tieuDe": "Góc chậu cây mini trong nhà, cách bày 5 món",
-      "moTa": "Bày chậu cây mini và chậu sen đá thành một góc gọn: cách cửa sổ bao xa, chậu nào đứng trước, tưới sao cho không ướt kệ. Kèm tổng tiền."
-    },
-    "capNhat": "2026-12-29"
+    "capNhat": "2027-01-01"
   }
 ]

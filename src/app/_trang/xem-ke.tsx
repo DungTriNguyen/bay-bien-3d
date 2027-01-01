@@ -11,5 +11,5 @@ export async function seo(nn: NgonNgu) {
 }
 
 export async function Trang({ nn }: { nn: NgonNgu }) {
-  return <XemKe mon={await getKho(nn).tuKe()} chu={chuKeTheo(nn)} />;
+  return <XemKe mon={await getKho(nn).tuXem()} chu={chuKeTheo(nn)} />;
 }
