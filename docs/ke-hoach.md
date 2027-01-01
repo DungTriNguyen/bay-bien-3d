@@ -1,6 +1,6 @@
-# BÀY BIỆN: KẾ HOẠCH WEB (v0.5)
+# BÀY BIỆN: KẾ HOẠCH WEB (v0.6)
 
-> Cập nhật: 30/12/2026. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
+> Cập nhật: 01/01/2027. dung đã giao tự lên kế hoạch và tự làm, nên bản này **đang được làm theo**, không chờ duyệt.
 >
 > ❓ chỉ dung trả lời được. 🧪 số tạm, phải thay trước khi bán.
 >
@@ -11,7 +11,7 @@
 - **Làm gì:** web trưng bày đồ in 3D để bày kệ, bày bàn. Khách tự xếp món lên một cái kệ, đổi màu tường, rồi nhắn shop đặt cả kệ. Không giỏ hàng, không thanh toán.
 - **Repo:** https://github.com/DungTriNguyen/bay-bien-3d, công khai. Thư mục trên máy: `D:\bay-bien-3d`.
 - **Cách làm:** phần kỹ thuật (SEO, hai ngôn ngữ, luật giá, bài thử) chép từ web Khắc. **Phần nhìn thấy theo bộ nhận diện Bày Biện, không theo Khắc**, kể cả đầu trang.
-- **Mở web:** sau Khắc, khi đủ 12 món thật có ảnh. Mốc tạm là cuối tháng 4/2027.
+- **Mở web:** sau Khắc, khi đủ 6 món mở bán đã in thật và có ảnh. Mốc nhắm tới là cuối tháng 4/2027.
 
 ## 2. Đã chốt
 
@@ -33,7 +33,14 @@
 | Nhật ký máy chủ | Không ghi địa chỉ trang khách mở | Link kệ có tên khách |
 | Mã món, id màu, id tường | Không bao giờ dùng lại mã cũ cho món khác | Link khách đã gửi phải còn đúng |
 
-## 3. Mười hai món mở web
+## 3. Sáu món mở bán, sáu món sắp có
+
+**Mở bán trước:** hai chậu P4-04 và P4-05, hai bình P4-07 và P4-08, ống bút P4-02, bục P4-12. Sáu món còn lại vẫn có trang, ghi "Sắp có", chưa đặt được và không có trên khay.
+
+- Chọn chậu P4-05 thay cho P4-06 vì P4-06 mới có một màu và có người báo tệp lỗi khi cắt lớp.
+- Chọn ống bút P4-02 vì giá vừa tầm nhất để ghép kệ ba món khoảng 350.000đ.
+- **Chậu phải giữ nước qua đêm không thấm rồi mới bán.** Chưa thử thì web không nói chậu giữ được nước.
+- Thêm một món vào đợt bán: đổi `trangThai` của món đó trong `mon.json` thành `nhan-dat`.
 
 Mẫu đều là CC0, CC BY hoặc CC BY-SA. Số đo và giá là số tạm 🧪 cho tới khi in thử. Chưa món nào được shop in.
 
@@ -60,7 +67,16 @@ Mẫu đều là CC0, CC BY hoặc CC BY-SA. Số đo và giá là số tạm �
 - **Chưa bán:** đèn, thú nhỏ, món có khớp cử động.
 - Trang Noel và Tết 2028 lên từ tháng 10/2027.
 
-**Sáu kệ bày sẵn:** bàn làm việc, bệ cửa sổ, phòng khách, kệ tivi, phòng ngủ, kệ sách. Mỗi kệ một màu tường.
+**Sáu kệ bày sẵn**, mỗi kệ một màu tường, chỉ dùng sáu món mở bán. Giá 🧪 là cộng từng món, không giảm.
+
+| Kệ | Số món | Tổng 🧪 |
+|---|---|---|
+| Bàn làm việc, mở sẵn trên trang chủ | 3 | 347.000đ |
+| Phòng khách | 5 | 635.000đ |
+| Bệ cửa sổ | 3 | 317.000đ |
+| Kệ sách | 3 | 307.000đ |
+| Kệ tivi | 5 | 665.000đ |
+| Phòng ngủ | 3 | 327.000đ |
 
 **Ảnh mỗi món:** chụp ngang tầm món, nền trắng hoặc xám trơn, bóng đổ sang phải, cùng tầm máy, cạnh dài từ 1.000 px. Thêm ảnh trên tay, cận chất nhựa, trong phòng thật. Đo bằng thước, ghi milimét.
 
@@ -98,7 +114,7 @@ Tôi đã xem trang kết quả của 11 từ khóa. Điều nên biết trướ
 
 **Trang khác, không nhắm từ khóa:** `/lam-rieng`, `/cach-dat`, `/hoi-dap`, `/lien-he`, `/nguon-mau`, `/chinh-sach/[slug]`. **Không lên Google:** `/xem-ke`, `/danh-sach`. Mỗi trang có bản tiếng Anh ở `/en`, như Khắc.
 
-Nhóm nào dưới 3 món thì trang nhóm tự ẩn. Với 12 món ở mục 3, lúc mở web có đủ trang hộp đựng bút, chậu cây và bình hoa.
+Nhóm nào dưới 3 món thì trang nhóm tự ẩn. Với 6 món mở bán thì chưa nhóm nào đủ, nên lúc mở web **chưa có trang hộp đựng bút, chậu cây, bình hoa**. Trang nào đủ 3 món thì tự hiện lại. Trang chậu cây và bình hoa chỉ thiếu một món mỗi trang.
 
 ## 5. Trang chủ
 
@@ -119,9 +135,11 @@ Màn đầu trên điện thoại phải thấy đủ cái kệ, khay món, tổ
 | PR | Nội dung | Chờ |
 |---|---|---|
 | 1. Bản đầu | Nhận diện, sáng tối, 12 món mẫu, 6 kệ bày sẵn, cái kệ kéo thả, `/xem-ke`, lời nhắn cả kệ, "Bày thử lên kệ", thước đo kệ nhà bạn, chính sách nháp, hai ngôn ngữ | |
-| 2. Soát trên máy | Tốc độ, giấy phép, hợp quy. Đang làm | |
-| 3. Hàng thật | In thử P4-04, thay ảnh, số đo, giá. Ổn thì làm 11 món còn lại | dung in và chụp |
-| 4. Soát trên mạng | Tốc độ thật, Safari, trình duyệt trong Zalo | dung đồng ý đưa bản xem thử lên |
+| 2. Soát trên máy | Tốc độ, giấy phép, hợp quy. Xong | |
+| 3. Theo bộ nhận diện | Làm lại phần nhìn thấy. Xong | |
+| 4. Mở bán 6 món | Kệ 3 món, trang chủ nhẹ hơn, khối người bán | |
+| 5. Hàng thật | In thử P4-04 và thử nước qua đêm, thay ảnh, số đo, giá. Ổn thì làm 5 món còn lại của đợt mở bán | dung in và chụp |
+| 6. Soát trên mạng | Tốc độ thật, Safari, trình duyệt trong Zalo | dung đồng ý đưa bản xem thử lên |
 
 dung tự gộp từng PR. Chưa đưa lên tên miền thật và chưa mở cho Google khi còn dữ liệu mẫu.
 
@@ -133,6 +151,7 @@ Không câu nào chặn việc viết code.
 |---|---|---|
 | Tự in hay đặt xưởng, máy gì, khổ, mấy màu? | Tự in, FDM, khổ 256 mm | In thử |
 | Link Zalo, Messenger, Instagram, Telegram? | Để trống, có nút chép lời nhắn | Mở web |
+| Tên, địa chỉ, mã số thuế của người bán? | Để trống, web ghi "đang cập nhật". Điền vào `src/shared/config/nguoi-ban.ts` | Mở web |
 | Cọc, đổi trả, giao hàng? | Nháp: cọc 50%, báo lỗi trong 7 ngày, sửa hình 2 lần, giao 1 đến 3 ngày. Trang ghi rõ là nháp | Mở web |
 | Gửi hình cho khách duyệt trước khi in? | Có | Mở web |
 | Khi nào mở? | Cuối tháng 4/2027 | Hẹn lịch chụp |
@@ -143,6 +162,7 @@ Trang quản trị, thanh toán, giỏ hàng, đánh giá, đồ Tết và Noel,
 
 ## Nhật ký
 
+- **v0.6 (01/01/2027):** mở bán 6 món thay vì 12. Kệ mở sẵn còn 3 món, 347.000đ. Sáu kệ bày sẵn soạn lại thành loại 3 món và 5 món. Link kệ cũ có món chưa mở bán vẫn hiện đủ kệ, chỉ tính tiền và đặt phần đang bán. Món nhún khi chạm kệ, tổng tiền chạy số. Thêm khối người bán để trống. Trang chủ bớt bận máy (ADR-006).
 - **v0.5 (30/12/2026):** dung thấy web khác bộ nhận diện và giống web Khắc. Làm lại đầu trang, trang chủ, danh sách món, đầu trang món và chân trang theo bộ nhận diện. Đưa lại các mảng màu, ô tủ nhiều màu, vệt nắng và mảng đỏ mà bản đầu đã bỏ. Ba kệ bày sẵn ở trang chủ thành năm trên máy tính, không lặp cái kệ đầu trang.
 - **v0.4 (30/12/2026):** dung chưa muốn đưa web lên mạng, nên phần soát trên mạng lùi xuống sau in thử. Chốt nguồn gốc hai mẫu và kết luận hợp quy của đồng hồ.
 - **v0.3 (29/12/2026):** gộp ba PR đầu thành một bản đầu, vì tách ra thì PR nào cũng chỉ có nửa web. Đối chiếu giấy phép trên trang mẫu. Kệ "Góc cây" đổi tên thành "Bệ cửa sổ", địa chỉ giữ nguyên.

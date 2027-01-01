@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { taoKho, type DuLieuTho } from "@/data";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
-import { dsMon, duLieuMau, hoiMau, keHai, keMot, monBinh, monChau, monKhac } from "../mau/du-lieu";
+import { dsMon, duLieuMau, hoiMau, keHai, keMot, monBinh, monChau, monKhac, monSapCo } from "../mau/du-lieu";
 
 const voi = (sua: Partial<DuLieuTho>) => taoKho({ ...duLieuMau, ...sua });
 /** Thay một món rồi dựng lại kho dữ liệu. */
@@ -96,6 +96,11 @@ describe("kệ bày sẵn", () => {
       expect(x).toEqual([...x].sort((a, b) => a - b));
       expect(new Set(x).size).toBe(2);
     }
+  });
+  it("món sắp có không vào khay, nhưng vẫn có để vẽ lại kệ cũ", async () => {
+    const kho = voi({});
+    expect((await kho.tuKe()).some((m) => m.slug === monSapCo.slug)).toBe(false);
+    expect((await kho.tuXem()).find((m) => m.slug === monSapCo.slug)?.sapCo).toBe(true);
   });
   it("trỏ tới món không có, màu chưa có ảnh, hoặc món sắp có thì dừng", () => {
     expect(suaKe(thay(1, { slug: "khong-co" }))).toThrow(/ke-mot: không có món khong-co/);

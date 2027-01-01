@@ -68,10 +68,11 @@ test("món đã lưu ở bản tiếng Việt vẫn còn khi sang tiếng Anh", 
 
 test("điện thoại đổi ngôn ngữ trong thực đơn", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto(`/chu-de/${nhomDau.slug}`, { waitUntil: "networkidle" });
+  const duong = nhomDau ? `/chu-de/${nhomDau.slug}` : `/mon/${monDau.slug}`;
+  await page.goto(duong, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Mở thực đơn" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "English" }).click();
-  await expect(page).toHaveURL(new RegExp(`/en/chu-de/${nhomDau.slug}$`));
+  await expect(page).toHaveURL(new RegExp(`/en${duong}$`));
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 

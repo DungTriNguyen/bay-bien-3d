@@ -10,9 +10,11 @@ import { AnhKe } from "./hinh-ke";
 
 type Props = { ke: Ke; mon: readonly MonTu[]; nn: NgonNgu; chu: ChuKe["sanh"]; the: ChuKe["the"] };
 
-/** Bảng món của một kệ: ảnh nhỏ, tên, màu, số cm, giá, rồi tổng. Dùng ở trang kệ bày sẵn và trang xem kệ. */
+/** Bảng món của một kệ: ảnh nhỏ, tên, màu, số cm, giá, rồi tổng. Dùng ở trang kệ bày sẵn và trang xem kệ.
+ * Món tạm chưa nhận đặt vẫn có trong bảng nhưng không tính vào tổng. */
 export function DsMonKe({ ke, mon, nn, chu, the }: Props) {
-  const tong = tongKe(ke, mon);
+  const dat = { ...ke, mon: ke.mon.filter((m) => !mon.find((x) => x.ma === m.ma)?.sapCo) };
+  const tong = tongKe(dat, mon);
   return (
     <>
       <ul className="ds-mon-ke">
@@ -33,23 +35,30 @@ export function DsMonKe({ ke, mon, nn, chu, the }: Props) {
                 <AnhKe mau={mau} sizes="56px" cho />
               </span>
               <span className="min-w-0">
-                <LienKet href={`/mon/${m.slug}`} className="inline-flex min-h-11 items-center font-semibold hover:underline">
+                <LienKet
+                  href={`/mon/${m.slug}`}
+                  className="inline-flex min-h-11 items-center font-semibold hover:underline"
+                >
                   {m.ten}
                 </LienKet>
                 <span className="-mt-1.5 block text-[.95rem] text-phu">{ta.join(", ")}</span>
               </span>
               <b className="font-semibold whitespace-nowrap tabular-nums">
-                {ghiGia((m.gia + (d.khac ? m.congKhac : 0)) * d.soLuong, m.giaTu, nn)}
+                {m.sapCo ? chu.sapCo : ghiGia((m.gia + (d.khac ? m.congKhac : 0)) * d.soLuong, m.giaTu, nn)}
               </b>
             </li>,
           ];
         })}
       </ul>
-      <p className="mt-4 flex items-baseline justify-between gap-4 text-[1.15rem] font-semibold">
-        <span>{dien(chu.tong, { so: ke.mon.length })}</span>
-        <span className="tabular-nums">{ghiGia(tong.gia, tong.giaTu, nn)}</span>
-      </p>
-      <p className="text-[.95rem] text-phu">{chu.tongTa}</p>
+      {dat.mon.length > 0 && (
+        <>
+          <p className="mt-4 flex items-baseline justify-between gap-4 text-[1.15rem] font-semibold">
+            <span>{dien(chu.tong, { so: dat.mon.length })}</span>
+            <span className="tabular-nums">{ghiGia(tong.gia, tong.giaTu, nn)}</span>
+          </p>
+          <p className="text-[.95rem] text-phu">{chu.tongTa}</p>
+        </>
+      )}
     </>
   );
 }

@@ -40,6 +40,7 @@ test("món sắp có không cho đặt, chỉ nhận báo tin", async ({ page })
   await page.goto(`/mon/${monSapCo!.slug}`);
   await expect(page.locator("main")).toContainText("chưa nhận đặt");
   await expect(page.getByRole("button", { name: "Nhắn shop đặt món này" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Bày thử lên kệ" })).toHaveCount(0);
   await page.getByRole("button", { name: "Báo tôi khi có món này" }).click();
   await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(/nhận đặt thì báo mình/);
 });
@@ -53,16 +54,20 @@ test("thực đơn điện thoại mở, đóng bằng Esc, chọn thì sang tra
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(mo).toBeFocused();
   await mo.click();
-  await page.getByRole("dialog").getByRole("link", { name: nhomDau.ten, exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(nhomDau.tieuDe);
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: nhomDau?.ten ?? "Cách đặt", exact: true })
+    .click();
+  await expect(page).toHaveURL(nhomDau ? `/chu-de/${nhomDau.slug}` : "/cach-dat");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("lọc món theo nhóm, thẻ món ghi chiều cao", async ({ page }) => {
+test("thẻ món ghi chiều cao, lọc được theo nhóm khi có nhóm", async ({ page }) => {
   await page.goto("/mon", { waitUntil: "networkidle" });
   const the = page.locator(".luoi-mon > li");
   await expect(the).toHaveCount(dsMon.length);
   await expect(the.filter({ hasText: monDau.ten }).first()).toContainText(cao(monDau));
+  if (!nhomDau) return expect(page.locator(".nut-loc")).toHaveCount(0);
   await page.getByRole("button", { name: nhomDau.ten, exact: true }).click();
   await expect(the).toHaveCount(monCuaNhom(nhomDau.slug).length);
 });

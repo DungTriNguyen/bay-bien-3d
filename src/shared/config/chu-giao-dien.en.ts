@@ -76,7 +76,7 @@ export const chuEn: Chu = {
     boAnh: (n) => `${n} photos of this item, scroll sideways to see them`,
     monMauAnh:
       "Photos are by the designer and show their own print, so colours and surface may differ. We will replace them with photos of our prints.",
-    chuaNhan: "Still in test printing, not open for orders yet.",
+    chuaNhan: "Not open for orders yet.",
   },
   ghiCong: {
     mauGoc: "Original design",
@@ -140,6 +140,13 @@ export const chuEn: Chu = {
     hong: "This page did not load",
     hongTa: "Please reload it. If that does not help, message us.",
     thuLai: "Reload",
+  },
+  nguoiBan: {
+    de: "Seller",
+    ten: "Name",
+    diaChi: "Address",
+    maSoThue: "Tax code",
+    dangCapNhat: "to be added",
   },
   chan: {
     gioiThieu:

@@ -2,10 +2,10 @@
   "ban-lam-viec": {
     "ten": "Work desk",
     "tieuDe": "Desk decor that leaves room to work",
-    "cauTa": "Eight pieces for the desk and the shelf above the monitor.",
+    "cauTa": "Three pieces for the desk and the shelf above the monitor.",
     "moDau": [
-      "The hard part of decorating a desk is that you still have to work at it. Too much gets in the way, too little looks unfinished. This shelf splits the job: things you use every hour on the lower row, things to look at on the upper one.",
-      "Colours stay with stone grey, cream and moss. Only the clock is terracotta, so your eye finds it at once when you want the time."
+      "The hard part of decorating a desk is that you still have to work at it. Too much gets in the way, too little looks unfinished. This shelf has only three pieces: a planter, a dried flower vase and a pencil cup.",
+      "Colours stay with stone grey, moss and cream. Three pieces are enough for a desk 1 m wide. On a wider desk, add a riser or a tall vase."
     ],
     "cachBay": [
       {
@@ -14,20 +14,20 @@
       },
       {
         "de": "Pens on your writing side",
-        "ta": "Stand the 9.5 cm pencil cup 10 to 15 cm from the keyboard, on the side you write with. A second square pot can take scissors, a ruler and cables, pushed up to the monitor stand. Keep anything right in front of you below the bottom edge of the screen."
+        "ta": "Stand the 10 cm pencil cup 10 to 15 cm from the keyboard, on the side you write with. Scissors, a short ruler and a keyboard brush fit in too. Keep anything right in front of you below the bottom edge of the screen."
       },
       {
-        "de": "Mix the heights",
-        "ta": "The 20 cm vase and the planted pot are the tall ones, so put them at the ends or off to one side. The clock and small vase, both around 11 cm, go between. Leave 3 to 5 cm between pieces. Any wider and they stop reading as a group."
+        "de": "One tall, one medium, one low",
+        "ta": "The planted pot reaches about 23 cm, the vase 15 cm, the cup 10 cm. Put the pot in a corner, the vase 3 to 5 cm beside it, and the cup alone on your writing side. Any wider and the pot and vase stop reading as a pair."
       },
       {
-        "de": "One strong colour is enough",
-        "ta": "Screens, cables and paper already bring plenty of colour, so keep the decor quiet. Use two base colours such as stone grey and cream for about two thirds of the pieces. Give the rest to one warm colour, terracotta here."
+        "de": "Keep the colours quiet",
+        "ta": "Screens, cables and paper already bring plenty of colour, so keep the decor quiet. Stone grey and cream are the base, and moss sits well with leaves. On a dark wooden desk, swap the cream cup for moss."
       }
     ],
     "seo": {
-      "tieuDe": "Desk decor ideas: an 8-piece shelf with sizes",
-      "moTa": "How to decorate a work desk with 8 printed pieces: pencil cup, clock, planters and vases. What to leave clear in cm, what goes where, and the total."
+      "tieuDe": "Desk decor ideas: a 3-piece shelf with sizes",
+      "moTa": "How to decorate a work desk with 3 printed pieces: a planter, a dried flower vase and a pencil cup. What to leave clear in cm, what goes where, and the total."
     }
   },
   "phong-khach": {
@@ -35,7 +35,7 @@
     "tieuDe": "Living room decor",
     "cauTa": "Five pieces for a low cabinet, tea table or wall shelf.",
     "moDau": [
-      "You usually look at living room decor from the sofa, 2 to 3 m away. At that distance small details vanish and only shape and colour remain. So this shelf uses clear outlines: a twisted vase, a six-sided vase and a planted pot.",
+      "You usually look at living room decor from the sofa, 2 to 3 m away. At that distance small details vanish and only shape and colour remain. So this shelf uses clear outlines: a twisted vase, six-sided vases and a planted pot.",
       "The wall is sage, the pieces are cream and earth brown. One terracotta vase stands off to the side so the group is not too even."
     ],
     "cachBay": [
@@ -48,8 +48,8 @@
         "ta": "If there is a picture above, leave at least 15 cm between the tallest piece and the bottom of the frame. On a wall shelf, the tall piece should reach about two thirds of the gap to the next shelf. Dried stems count towards that height."
       },
       {
-        "de": "Low pieces on the tea table",
-        "ta": "The Mobius ring is under 6 cm tall, so it never blocks the person opposite. Set it on two stacked books to make a small group. Leave at least 30 cm free on each side for cups and the remote."
+        "de": "Two vases, one shape, two colours",
+        "ta": "Set the two 15 cm six-sided vases 3 to 4 cm apart so they read as one group. Lift one on the 5 cm riser so the rims are not level. On a tea table this pair is enough, with 30 cm left free on each side."
       },
       {
         "de": "Repeat a colour you already have",
@@ -64,58 +64,58 @@
   "ke-sach": {
     "ten": "Bookshelf",
     "tieuDe": "Bookshelf decor",
-    "cauTa": "Five pieces that sit among books without hiding the spines.",
+    "cauTa": "Three pieces between the books, with the spines still visible.",
     "moDau": [
-      "Decorating a bookshelf means leaving gaps, not filling them. A shelf packed with books feels heavy, and one with only ornaments becomes a display cabinet. These five are enough for four or five compartments.",
-      "The wall is butter yellow, the pieces earth brown, stone grey and cream. One small black sculpture goes beside dark book covers."
+      "Decorating a bookshelf means leaving room, not filling it. Packed shelves feel heavy, and shelves with only ornaments look like a display case. These three pieces suit a shelf with three or four compartments.",
+      "The wall is butter yellow, the pieces are stone grey and earth brown. Neither colour competes with the book spines beside it."
     ],
     "cachBay": [
       {
-        "de": "Split books and empty space",
-        "ta": "Fill about two thirds of each compartment with books and keep the rest for one piece or nothing. Not every compartment needs an ornament, so skip one between them. From a distance the pieces should form a diagonal, not a straight line."
+        "de": "Divide books and empty space",
+        "ta": "Fill about two thirds of each compartment with books and leave the rest for one piece or nothing. Not every compartment needs decor, so skip one before placing the next. From a distance the pieces should form a diagonal, not a straight line."
       },
       {
         "de": "Measure the compartment first",
-        "ta": "Bookshelf compartments are usually 28 to 35 cm high. A piece of 11 to 15 cm fits and leaves more than 10 cm above it. If the shelf is 25 cm deep, pull the books to the front edge and line the piece up with them, so it does not sit in the dark."
+        "ta": "Bookshelf compartments are often 28 to 35 cm tall. A 15 cm vase fits, with more than 10 cm left above for short dried stems. On a 25 cm deep shelf, pull the books to the front edge and line the piece up with them so it does not sink into shadow."
       },
       {
-        "de": "Use flat books as a base",
-        "ta": "Stack two or three books flat, about 6 cm high, and put the Mobius ring on top. No large books? The 5 cm U riser does the same and leaves room for a notebook underneath. Low pieces then reach the level of the spines beside them."
+        "de": "Use the riser as an extra level",
+        "ta": "The U-shaped riser is 20 cm long and 5 cm high. Put a piece on top and a notebook or glasses underneath. Low pieces then line up with the spines beside them. It has not been load tested, so do not stack thick books on it."
       },
       {
         "de": "Plants only near the window",
-        "ta": "Keep a planter in a compartment with daylight, and below the books so water never drips on paper. Take the pot right out to water it. In a dark compartment, use a vase with dried stems."
+        "ta": "Put the planter in a compartment with light, and below the books so water never drips on paper. Lift the pot out to water it. In a dark compartment use a vase with dried flowers instead."
       }
     ],
     "seo": {
-      "tieuDe": "Bookshelf decor with 5 small pieces and sizes",
-      "moTa": "How to decorate a bookshelf and keep it airy: how much space to leave, what height fits a compartment, books as a base. With a sample 5-piece shelf."
+      "tieuDe": "Bookshelf decor with 3 small pieces and sizes",
+      "moTa": "How to decorate a bookshelf and keep it airy: how much space to leave, what height fits a compartment, a riser as an extra level. With a 3-piece shelf."
     }
   },
   "ke-tivi": {
     "ten": "TV stand",
     "tieuDe": "TV stand decor",
-    "cauTa": "Five pieces on either side that never block the screen.",
+    "cauTa": "Five pieces on the two sides, clear of the screen.",
     "moDau": [
-      "TV stand decor has one rule above the rest: do not cover the screen or the remote sensor. So the pieces go to the two sides, and the middle stays low or empty.",
-      "The wall is plum, the pieces cream and stone grey so they stand out on the dark background. They stay visible even with the TV on."
+      "One rule comes first when you decorate a TV stand: do not block the screen or the remote sensor. So the pieces go to the two sides and the middle stays empty.",
+      "The wall is plum, and cream and stone grey pieces stand out against it. When the TV is on, the light pieces do not disappear."
     ],
     "cachBay": [
       {
-        "de": "Make the two sides uneven",
-        "ta": "Three pieces on the left and two on the right, or the other way round. The fuller side gets one tall, one medium and one low piece. Two matching sides look stiff, and a small imbalance feels more natural."
+        "de": "Split the sides unevenly",
+        "ta": "Three pieces on the left and two on the right, or the other way round. The fuller side gets one tall, one medium and one low piece. Two identical sides look stiff, and a small difference feels more natural."
       },
       {
         "de": "How far from the screen",
-        "ta": "Keep pieces at least 10 cm from the edge of the TV. Push tall ones, like the 20 cm vase, out to the end of the stand. In front of the screen use only pieces under 6 cm, like the Mobius ring, and keep clear of the remote sensor, usually at the centre or right of the bottom edge."
+        "ta": "Keep pieces at least 10 cm from the edge of the TV. Push tall ones, like the 20 cm vase, to the ends of the stand. Leave the front of the screen empty, as the remote sensor usually sits in the middle or at the lower right."
       },
       {
         "de": "Avoid heat and vibration",
-        "ta": "Media boxes, routers and speakers give off heat, and PLA softens when hot. Keep pieces 10 cm away and never on top. Beside a subwoofer choose low pieces with a wide base, since a light vase can creep when the volume is up."
+        "ta": "Media players, routers and speakers give off heat, and PLA softens when hot. Keep pieces 10 cm away and never on top. Next to a subwoofer choose a low pot with a wide base, as a light vase can shift when the volume is up."
       },
       {
-        "de": "Hide cables behind a wide piece",
-        "ta": "Cables tend to show at the two back corners. A planted pot or a round vase set slightly in front hides most of them. Do not tie cables to a piece, or it will come down when you dust."
+        "de": "Hide cables behind wide pieces",
+        "ta": "Cables usually show at the two back corners of the TV. A planted pot or a round vase set slightly in front hides most of them. Do not tie cables to a piece, or it will fall when you dust the stand."
       }
     ],
     "seo": {
@@ -126,41 +126,41 @@
   "phong-ngu": {
     "ten": "Bedroom",
     "tieuDe": "Bedroom decor",
-    "cauTa": "Five pieces for the bedside table and dressing table.",
+    "cauTa": "Three pieces for the bedside table and dressing table.",
     "moDau": [
-      "Bedroom decor should be sparse and low. You reach out in the dark to switch off a lamp or find your phone, so tall light pieces near the edge will fall.",
-      "The wall is sky blue, the pieces cream and speckled white with one earth brown vase. Under a warm lamp at night these colours soften and stay easy on the eyes."
+      "Bedroom decor should be sparse and low. You reach out in the dark for the lamp or your phone, so tall light pieces near the edge fall easily.",
+      "The wall is sky blue, with two cream pieces and one earth brown planter. Under a warm lamp in the evening these colours turn warmer and stay easy on the eyes."
     ],
     "cachBay": [
       {
-        "de": "Three pieces at most by the bed",
-        "ta": "A bedside table is often only 40 × 40 cm. Put the clock and one small vase there and leave at least half the top for a glass of water, your phone and a book. Keep everything 5 cm or more from the outer edge."
-      },
-      {
-        "de": "Turn the clock to the pillow",
-        "ta": "Set the clock towards the door side and turn it about 30 degrees to the pillow so you can read it lying down. Quartz movements can tick, so light sleepers may prefer it on the dressing table. Do not put it right under a filament lamp, since the plastic dislikes heat."
+        "de": "One piece on the bedside table",
+        "ta": "The top is often only 40 × 40 cm. Put the 15 cm vase in the back corner against the wall and leave at least half the top for a glass of water, a phone and a book. Keep every piece 5 cm or more from the edge."
       },
       {
         "de": "One cup for the dressing table",
-        "ta": "The 10 cm ribbed cup fits make-up brushes and a small comb. Stand it in the back corner on your better side, 5 cm from the mirror so it does not double up. Leave about 30 cm clear in front for your hands."
+        "ta": "The ribbed cup is 10 cm tall and holds make-up brushes and a small comb. Stand it in the back corner on your stronger side, 5 cm from the mirror so it does not show twice. Leave about 30 cm clear in front for your hands."
       },
       {
-        "de": "Succulents by the window",
-        "ta": "The 18 cm oval planter belongs on the sill or on top of a sunny cabinet, not beside the bed. Without light, succulents stretch and lose colour. If the room gets no sun, dried stems in the six-sided vase are enough."
+        "de": "Planter near the window",
+        "ta": "The 10 cm planter belongs on a window sill or a bright cabinet top, not beside the bed where you may knock it in the dark. If the room gets no sun, skip the planter and put dried flowers in the six-sided vase."
+      },
+      {
+        "de": "Not right under a lamp",
+        "ta": "PLA softens when hot. With an incandescent bedside lamp, keep pieces at least 15 cm from the shade. Dried flowers also catch fire easily, so never let stems touch the bulb."
       }
     ],
     "seo": {
-      "tieuDe": "Bedroom decor: 5 pieces for the bedside",
-      "moTa": "Bedroom decor in cream and earth brown: clock, dried flower vase, succulent planter and brush cup. How to set a 40 cm bedside table and a dressing table."
+      "tieuDe": "Bedroom decor: 3 pieces for the bedside",
+      "moTa": "Bedroom decor in cream and earth brown: a dried flower vase, a planter and a brush cup. How to set a 40 cm bedside table and a dressing table, with the total."
     }
   },
   "goc-cay": {
     "ten": "Plant corner",
     "tieuDe": "An indoor plant corner",
-    "cauTa": "Three planters, a riser and a vase for a window sill or a bright shelf.",
+    "cauTa": "Two planters and a riser for a window sill or a bright shelf.",
     "moDau": [
-      "A good plant corner needs different heights more than it needs many plants. These three pots cover it: one for a taller stem, one for a single succulent and a long one for a group of low plants.",
-      "The moss green wall sets off the leaves, and the cream and speckled white pots stay easy to see. We make the pots, and you choose plants to suit your light."
+      "A good plant corner needs different heights more than it needs many plants. Both pots here are about 10 cm, one hexagonal and one wavy. The riser lifts one of them by 5 cm.",
+      "The moss green wall sets off the leaves, and the cream and stone grey pots stay easy to see. We make the pots, and you choose plants to suit your light."
     ],
     "cachBay": [
       {
@@ -168,21 +168,21 @@
         "ta": "Succulents and cacti need around 4 hours of sun a day, no more than 1 m from the window. Leafy plants cope with indirect light. Stand where you plan to put them: if you can read at noon without a lamp, it is roughly enough for leafy plants."
       },
       {
-        "de": "Tall at the back, long at the front",
-        "ta": "The hexagonal pot reaches about 23 cm with its plant, so it goes at the back or the end. The 18 cm oval lies in front and stays under 15 cm, so it hides nothing. If a pot disappears, lift it on the 5 cm riser."
+        "de": "Tall at the back, low on the riser",
+        "ta": "A taller stem goes near the glass or at the end of the row. A low plant goes on the 20 cm riser, and the free half takes a small watering can or snips. The riser has not been load tested, so keep it to one pot of this size."
       },
       {
         "de": "Leave gaps for air and hands",
-        "ta": "Keep 4 to 6 cm between pots so leaves do not rub and soil dries faster. Stay about 5 cm from the glass, which gets hot at noon. Hours of harsh direct sun can also soften PLA, so a thin curtain helps."
+        "ta": "Keep 4 to 6 cm between the pots so leaves do not rub and soil dries faster. Stay about 5 cm from the glass, which gets hot at noon. Hours of harsh direct sun can also soften PLA, so a thin curtain helps."
       },
       {
         "de": "Water without wetting the shelf",
-        "ta": "Give each pot a small amount, wait about 15 minutes, then empty the saucer and tray. For the first few times put a plastic sheet underneath and check for damp, as we have not tested them overnight. The wavy pot has its own water chamber and needs watering less often."
+        "ta": "Give each pot a small amount, wait about 15 minutes, then empty the saucer. For the first few times put a plastic sheet underneath and check for damp, as we have not tested them overnight. The wavy pot has its own water chamber and needs watering less often."
       }
     ],
     "seo": {
-      "tieuDe": "Indoor plant corner: how to set 5 pieces",
-      "moTa": "Set small planters and a succulent pot into one tidy corner: distance from the window, which pot goes in front, watering without wetting the shelf."
+      "tieuDe": "Indoor plant corner: how to set 3 pieces",
+      "moTa": "Set two small planters and a riser into one tidy corner: distance from the window, which pot stands higher, watering without wetting the shelf. Total shown."
     }
   }
 }

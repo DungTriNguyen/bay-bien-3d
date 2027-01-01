@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { RONG } from "./trang";
+import { linkKe } from "@/domain/ke";
+import { gia, monDau, monSapCo, RONG } from "./trang";
 
 /** Các tiêu chí đạt của cái kệ. Không gọi tên món nào, để đổi hàng không phải sửa bài thử. */
 
@@ -27,7 +28,11 @@ async function tay(page: Page) {
   const gui = (type: "touchStart" | "touchMove" | "touchEnd" | "touchCancel", x?: number, y?: number) =>
     cdp.send("Input.dispatchTouchEvent", { type, touchPoints: x === undefined ? [] : [{ x, y: y! }] });
   return {
-    async keo(tu: { x: number; y: number }, den: { x: number; y: number }, { giu = 0, cuoi = "touchEnd" as const } = {}) {
+    async keo(
+      tu: { x: number; y: number },
+      den: { x: number; y: number },
+      { giu = 0, cuoi = "touchEnd" as const } = {},
+    ) {
       await gui("touchStart", tu.x, tu.y);
       if (giu) await page.waitForTimeout(giu);
       for (let i = 1; i <= 10; i++) {
@@ -320,6 +325,42 @@ test.describe("máy tính", () => {
     await khac.close();
   });
 
+  test("kệ cũ có món nay chưa nhận đặt: vẫn vẽ đủ, giá và lời nhắn chỉ tính món đặt được", async ({ page }) => {
+    test.skip(!monSapCo, "Hiện không có món nào sắp có");
+    const mon = [monDau, monSapCo!].map((m, i) => ({
+      id: i + 1,
+      ma: m.ma,
+      mau: m.mau[0]!,
+      tang: 0 as const,
+      x: 200 + i * 500,
+      khac: "",
+    }));
+    await page.goto(linkKe({ ten: "", tuong: "troi", mon }));
+    await expect(page.locator(".khung-ke .mon-ke")).toHaveCount(2);
+    await expect(page.locator("main")).toContainText("1 món trên kệ này shop chưa nhận đặt");
+    await expect(page.locator(".ds-mon-ke li").nth(1)).toContainText("Sắp có");
+    await expect(page.locator("main")).toContainText(`Tổng 1 món${gia(monDau)}`);
+    await page.getByRole("button", { name: "Nhắn shop kệ này" }).click();
+    const tin = await page.getByRole("dialog").getByRole("textbox").inputValue();
+    expect(tin).toContain(monDau.ma);
+    expect(tin).not.toContain(monSapCo!.ma);
+  });
+
+  test("bấm Bày thử ngay lúc phần đó chưa kịp chạy mã thì vẫn bày", async ({ page }) => {
+    await moKe(page);
+    // Bấm thẳng bằng mã, không cuộn tới trước, nên phần kệ bày sẵn còn là HTML của máy chủ.
+    await page.evaluate(() => document.querySelector<HTMLButtonElement>("#ke-bay-san button")!.click());
+    await expect(page.locator(".ke-bao")).toContainText("Đã thay bằng kệ");
+  });
+
+  test("thêm món thì tổng tiền dừng đúng bằng giá mọi món trên kệ", async ({ page }) => {
+    await moKe(page);
+    const so = async () => Number((await page.locator(".ke-tong b").textContent())!.replace(/\D/g, ""));
+    const cu = await so();
+    await page.locator(".khay button").first().click();
+    await expect.poll(so).toBe(cu + monDau.gia);
+  });
+
   test("link kệ bị cắt, bị hỏng", async ({ page }) => {
     await moKe(page);
     await page.locator(".khay-o").first().click();
@@ -389,7 +430,10 @@ test.describe("máy tính", () => {
   test("trang món có nút bày thử lên kệ", async ({ page }) => {
     await moKe(page);
     const so = await dsMon(page).count();
-    const mon = await dsMon(page).first().click().then(() => page.locator(".the-ke a").getAttribute("href"));
+    const mon = await dsMon(page)
+      .first()
+      .click()
+      .then(() => page.locator(".the-ke a").getAttribute("href"));
     await page.goto(mon!);
     await page.getByRole("button", { name: "Bày thử lên kệ" }).click();
     await expect(dsMon(page)).toHaveCount(so + 1);
@@ -399,11 +443,16 @@ test.describe("máy tính", () => {
     await moKe(page);
     const thuoc = page.locator("#thuoc-do input[type=range]");
     const dem = () => page.locator("#thuoc-do .thuoc-mon").count();
+    // Thước chỉ chạy mã khi khách tới gần. Con trỏ phải còn ở thước sau khi mã chạy, nên bấm phím là thước đổi.
     await thuoc.focus();
-    await page.keyboard.press("End");
-    const nhieu = await dem();
+    const bam = (phim: string) => async () => {
+      await page.keyboard.press(phim);
+      return dem();
+    };
+    await expect.poll(bam("Home")).toBeLessThan(await dem());
+    const it = await dem();
+    await expect.poll(bam("End")).toBeGreaterThan(it);
     await page.keyboard.press("Home");
-    expect(await dem()).toBeLessThan(nhieu);
     await expect(page.locator("#thuoc-do [role=status]")).toContainText("Kệ 30 cm");
   });
 });
@@ -453,7 +502,13 @@ for (const giaoDien of ["sang", "toi"])
           .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"])
           .analyze();
         expect(
-          kq.violations.map((v) => `${ten} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`),
+          kq.violations.map(
+            (v) =>
+              `${ten} ${v.id}: ${v.nodes
+                .map((n) => n.target.join(" "))
+                .slice(0, 3)
+                .join(" | ")}`,
+          ),
         ).toEqual([]);
       };
       await moKe(page);

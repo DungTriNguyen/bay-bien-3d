@@ -182,7 +182,7 @@ export function KhungMon({ mon, dau, anh, than, bay }: Props) {
               {loi.mon.maDoiTa}
             </p>
           )}
-          {bay && (
+          {bay && !sapCo && (
             <NutBayMon ma={mon.ma} mau={hinh!.id} khac={kq.loi ? "" : chon.chu} className="nut nut-vien w-full">
               {bay.chu}
             </NutBayMon>

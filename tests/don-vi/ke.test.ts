@@ -93,6 +93,17 @@ describe("link cả kệ", () => {
     const hetMau = K.taoTu([{ ...ban("P4-05", 400, 0.72), mau: [] }, ban("P4-03", 40, 4.5)]);
     expect(K.docKe(K.ghiKe(ke), hetMau)!.biBo.map((b) => b.vi)).toEqual(["het-mau", "het-mau"]);
   });
+  it("món tạm chưa nhận đặt thì kệ vẫn vẽ đủ, phần đặt được bỏ món đó và có mã mới", () => {
+    const d = K.docKe(K.ghiKe(ke), tu)!;
+    const con = new Map([...tu].filter(([ma]) => ma !== "P4-03"));
+    const t = K.tachCho(d.ke, con);
+    expect(d.biBo).toEqual([]);
+    expect(d.ke.mon).toHaveLength(3);
+    expect(t.cho).toEqual(["P4-03"]);
+    expect(t.ke.mon.map((m) => m.ma)).toEqual(["P4-05", "P4-05"]);
+    expect(K.maKe(t.ke)).not.toBe(d.ma);
+    expect(K.tachCho(d.ke, tu)).toEqual({ ke: d.ke, cho: [] });
+  });
   it("độ dài link", () => {
     const goc = (k: K.Ke) => `https://shop.example${duongTheo("en", K.linkKe(k))}`.length;
     const ten = { ...muoiTam(), ten: "Nguyễn Phượ" };

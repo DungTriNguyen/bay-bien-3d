@@ -49,8 +49,10 @@ export interface Kho {
   dsDip(luc?: number): Promise<DipDayDu[]>;
   dip(slug: string): Promise<DipDayDu | null>;
   monCuaDip(slug: string): Promise<MonDayDu[]>;
-  /** Mọi món bày được lên kệ, theo thứ tự trong mon.json. */
+  /** Mọi món bày được lên kệ và đang nhận đặt, theo thứ tự trong mon.json. */
   tuKe(): Promise<MonTu[]>;
+  /** Thêm cả món tạm chưa nhận đặt, chỉ để vẽ lại kệ trong link cũ. */
+  tuXem(): Promise<MonTu[]>;
   dsKe(): Promise<KeBaySanDayDu[]>;
   ke(slug: string): Promise<KeBaySanDayDu | null>;
   /** Kệ khách thấy khi mở web lần đầu. */
@@ -156,7 +158,8 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     if (!m) throw new Error(`${noi}: không có món ${slug}`);
     return m;
   };
-  const tuKe = monDayDu.flatMap((m) => monTu(m) ?? []);
+  const tuXem = monDayDu.flatMap((m) => monTu(m) ?? []);
+  const tuKe = tuXem.filter((m) => !m.sapCo);
   const tu = taoTu(tuKe);
   const keDayDu = dsKeTho
     .map((k): KeBaySanDayDu => {
@@ -204,6 +207,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     dsMon: async () => monDayDu,
     mon: async (slug) => monDayDu.find((m) => m.slug === slug) ?? null,
     tuKe: async () => tuKe,
+    tuXem: async () => tuXem,
     dsKe: async () => keDayDu,
     ke: async (slug) => keDayDu.find((k) => k.slug === slug) ?? null,
     keMacDinh: async () => keDayDu.find((k) => k.macDinh)!,

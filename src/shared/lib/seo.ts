@@ -3,6 +3,7 @@ import type { AnhDayDu, MonDayDu } from "@/domain/mon";
 import { duongTheo, MAC_DINH, NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
 import { thuongHieu } from "@/shared/config/brand";
 import { lienHe } from "@/shared/config/lien-he";
+import { nguoiBan } from "@/shared/config/nguoi-ban";
 import bieuTuong from "@brand/logo/bieu-tuong/icon-512.png";
 import { duongDanAnh } from "@/shared/ui/anh";
 
@@ -79,6 +80,9 @@ export function shopLd(nn: NgonNgu) {
     image: diaChi("/og/trang-chu.jpg"),
     areaServed: { "@type": "Country", name: "Vietnam" },
     ...(kenh.length && { sameAs: kenh }),
+    ...(nguoiBan.ten && { legalName: nguoiBan.ten }),
+    ...(nguoiBan.diaChi && { address: nguoiBan.diaChi }),
+    ...(nguoiBan.maSoThue && { taxID: nguoiBan.maSoThue }),
   };
 }
 

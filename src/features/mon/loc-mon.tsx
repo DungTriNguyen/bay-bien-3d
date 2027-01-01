@@ -24,7 +24,8 @@ export function LocMon({ ds, dip }: { ds: Muc[]; dip: { slug: string; ten: strin
           aria-label={chu.mon.loc}
           className="-mx-(--le) flex cuon-ngang gap-1.5 px-(--le) md:mx-0 md:px-0"
         >
-          {[{ slug: "", ten: chu.chung.tatCaMon }, ...dip].map((d) => (
+          {/* Chưa nhóm nào đủ món thì không có gì để lọc. */}
+          {(dip.length ? [{ slug: "", ten: chu.chung.tatCaMon }, ...dip] : []).map((d) => (
             <button
               key={d.slug}
               type="button"

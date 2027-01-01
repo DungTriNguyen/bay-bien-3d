@@ -77,7 +77,7 @@ export const chuVi = {
     boAnh: (n: number) => `${n} ảnh của món, cuộn ngang để xem`,
     monMauAnh:
       "Ảnh do người vẽ mẫu chụp bản in của họ, nên màu và mặt nhựa có thể khác. Shop sẽ thay bằng ảnh món shop in.",
-    chuaNhan: "Mẫu này đang in thử, chưa nhận đặt.",
+    chuaNhan: "Món này chưa nhận đặt.",
   },
   ghiCong: {
     mauGoc: "Mẫu gốc",
@@ -137,6 +137,13 @@ export const chuVi = {
     hong: "Trang chưa mở được",
     hongTa: "Bạn thử tải lại. Nếu vẫn vậy, nhắn shop giúp.",
     thuLai: "Tải lại",
+  },
+  nguoiBan: {
+    de: "Người bán",
+    ten: "Tên",
+    diaChi: "Địa chỉ",
+    maSoThue: "Mã số thuế",
+    dangCapNhat: "đang cập nhật",
   },
   chan: {
     gioiThieu:

@@ -49,10 +49,12 @@ export type MonTu = Omit<MonBan, "mau"> & {
   caoMonMm: number;
   ngangMm: number;
   khongKem?: string;
+  /** Món tạm chưa nhận đặt. Không có trong khay, chỉ vẽ lại khi khách mở một kệ cũ có món này. */
+  sapCo?: true;
   mau: { id: string; ten: string; hex: string; caoMm: number; tiLe: number; anh: AnhKe }[];
 };
 
-/** Món bày được: đang nhận đặt và có ít nhất một màu còn hàng, đã có ảnh tách nền. */
+/** Món vẽ được lên kệ: có ít nhất một màu còn hàng, đã có ảnh tách nền. Món chưa nhận đặt thì ghi sapCo. */
 export function monTu(m: MonDayDu): MonTu | null {
   const mau = m.mau.flatMap((c) => {
     const k = m.ke?.[c.id];
@@ -60,7 +62,7 @@ export function monTu(m: MonDayDu): MonTu | null {
     const { tep, ma, rong, cao, co, caoAnhMm } = k;
     return [{ id: c.id, ten: c.ten, hex: c.hex, caoMm: caoAnhMm, tiLe: rong / cao, anh: { tep, ma, rong, cao, co } }];
   });
-  if (m.trangThai !== "nhan-dat" || !mau.length) return null;
+  if (!mau.length) return null;
   return {
     slug: m.slug,
     ma: m.ma,
@@ -72,6 +74,7 @@ export function monTu(m: MonDayDu): MonTu | null {
     caoMonMm: m.soDo.caoMm,
     ngangMm: m.soDo.ngangMm,
     khongKem: m.khongKem,
+    ...(m.trangThai !== "nhan-dat" && { sapCo: true as const }),
     mau,
   };
 }

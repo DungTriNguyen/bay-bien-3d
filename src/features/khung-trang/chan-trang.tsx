@@ -7,6 +7,7 @@ import { lienHe } from "@/shared/config/lien-he";
 import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { NguoiBan } from "@/shared/ui/nguoi-ban";
 import { NutGiaoDien } from "./nut-giao-dien";
 import { NutNgonNgu } from "./nut-ngon-ngu";
 
@@ -47,6 +48,8 @@ export function ChanTrang({ nn, mon, dip, ke, chinhSach }: Props) {
         <div className="col-span-2 lg:col-span-1">
           <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
+          <h3 className="mt-5 mb-1 font-b text-base font-semibold tracking-normal text-tren-dam">{chu.nguoiBan.de}</h3>
+          <NguoiBan nn={nn} className="text-phu" />
           <NutGiaoDien coChu className="mt-3 inline-flex min-h-11 items-center gap-2 hover:underline" />
         </div>
         <Cot de={chu.chan.mon} ds={[...toi("/chu-de", dip), { ten: chu.chung.tatCaMon, href: "/mon" }]} />

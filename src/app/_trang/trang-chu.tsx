@@ -6,7 +6,7 @@ import { getKho } from "@/data";
 import { AnhKe, DsMonKe, GiuKe, HangKe, KeTuXep, LuoiKe } from "@/features/ke";
 import { LuoiMon } from "@/features/mon";
 import { NutNhan } from "@/features/nhan-tin";
-import { ThuocDo } from "@/features/thuoc-do";
+import { ThuocDoTre } from "@/features/thuoc-do";
 import { chuKeTheo } from "@/shared/config/chu-ke-theo";
 import { chuTrangTheo } from "@/shared/config/chu-theo";
 import { thuongHieu } from "@/shared/config/brand";
@@ -14,6 +14,7 @@ import { dien } from "@/shared/lib/dien-chu";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { pageMetadata, shopLd, webLd } from "@/shared/lib/seo";
 import { HoiDap } from "@/shared/ui/hoi-dap";
+import { KhiToi } from "@/shared/ui/khi-toi";
 import { LienKet } from "@/shared/ui/lien-ket";
 
 export async function seo(nn: NgonNgu) {
@@ -29,11 +30,11 @@ export async function seo(nn: NgonNgu) {
 }
 
 /** Ít món quá thì cái kệ tự xếp chưa có gì để chơi, nên kệ bày sẵn đứng trước. */
-const DU_KHAY = 8;
+const DU_KHAY = 6;
 const SO_HOI = 4;
 
 /** Bốn bước, mỗi bước một món đứng trên kệ, lấy rải đều trong tủ. */
-const monBuoc = (tu: readonly MonTu[], i: number) => tu[(i * 3 + 1) % tu.length]!.mau[0]!;
+const monBuoc = (tu: readonly MonTu[], i: number) => tu[Math.floor((i * tu.length) / 4)]!.mau[0]!;
 
 /** Thứ tự và màu từng mảng theo docs/trai-nghiem.md mục 1. Phần ảnh thật chưa có vì shop chưa chụp ảnh. */
 export async function Trang({ nn }: { nn: NgonNgu }) {
@@ -62,11 +63,13 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
 
   const sanh = (
     <section key="sanh" id="ke-bay-san" className="mang">
-      <div className="dau-phan">
-        <h2>{chu.sanh.de}</h2>
-        <p>{chu.sanh.ta}</p>
-      </div>
-      <LuoiKe ds={dsKe.filter((k) => k.trangChu).slice(0, 5)} mon={tuKe} nn={nn} chu={chu} className="luoi-ke-nha" />
+      <KhiToi>
+        <div className="dau-phan">
+          <h2>{chu.sanh.de}</h2>
+          <p>{chu.sanh.ta}</p>
+        </div>
+        <LuoiKe ds={dsKe.filter((k) => k.trangChu).slice(0, 5)} mon={tuKe} nn={nn} chu={chu} className="luoi-ke-nha" />
+      </KhiToi>
     </section>
   );
   /** Tắt JavaScript thì các nút của kệ không chạy, nên ghi rõ tên, giá, link từng món trên kệ. */
@@ -83,7 +86,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       mon={tuKe}
       macDinh={macDinh.ke}
       chu={{ ke: chu.ke, the: chu.the }}
-      soMon={dsMon.length}
+      soMon={nhan.length}
       neo={{ sanh: "#ke-bay-san", thuoc: "#thuoc-do" }}
       giu={<GiuKe />}
     />
@@ -104,7 +107,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           <LuoiMon ds={nhan.slice(0, nhan.length < 12 ? 6 : 8)} nn={nn} />
         </div>
         <LienKet href="/mon" className="nut nut-vien mt-8">
-          {dien(t.xemCa, { so: dsMon.length })}
+          {dien(t.xemCa, { so: nhan.length })}
         </LienKet>
       </section>
 
@@ -122,7 +125,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       )}
 
       <section id="thuoc-do" data-tuong="troi" className="mang mang-tuong">
-        <ThuocDo mon={tuKe} chu={chu.thuoc} />
+        <KhiToi>
+          <ThuocDoTre mon={tuKe} chu={chu.thuoc} />
+        </KhiToi>
       </section>
 
       <section className="mang">

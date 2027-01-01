@@ -364,6 +364,12 @@ export function docKe(chuoi: string | null | undefined, tu: TuKe): KeDoc | null 
   return { ke: { ...goc, mon }, ma, thieu: !coMa || ma !== cuoi, biBo };
 }
 
+/** Phần đặt được của một kệ, và mã các món tạm chưa nhận đặt. Giá, lời nhắn và nút sửa chỉ tính phần đặt được. */
+export function tachCho(ke: Ke, nhanDat: TuKe): { ke: Ke; cho: string[] } {
+  const cho = ke.mon.filter((m) => !nhanDat.has(m.ma)).map((m) => m.ma);
+  return { ke: cho.length ? { ...ke, mon: ke.mon.filter((m) => nhanDat.has(m.ma)) } : ke, cho };
+}
+
 /** Lấy phần kệ khỏi địa chỉ. Bỏ qua các tham số app chat tự gắn thêm. */
 export const docLinkKe = (tim: string, tu: TuKe): KeDoc | null => docKe(new URLSearchParams(tim).get("k"), tu);
 
