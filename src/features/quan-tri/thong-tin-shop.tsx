@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   chuanGiaTri,
   docGiaTri,
@@ -11,20 +11,33 @@ import {
   type NoiDungShop,
   type Truong,
 } from "@/domain/bieu-mau-shop";
+import { dieuKhoanSchema } from "@/domain/dieu-khoan";
 import { KENH } from "@/domain/kenh";
 import { ngayVn } from "@/domain/lich";
-import { vietJson } from "@/domain/quan-tri";
-import { chuQuanTri, type LoiDua } from "@/shared/config/chu-quan-tri";
+import { TEP_GHI, vietJson } from "@/domain/quan-tri";
+import { shopSchema } from "@/domain/shop";
+import { chuQuanTri } from "@/shared/config/chu-quan-tri";
 import { BanCu } from "./ban-cu";
-import { duaLen, loaiLoi, taiShop, type BanShop } from "./goi";
-import { docNho, ghiNho, KHOA_NHAP, KHOA_VUA_DUA } from "./nho";
-import { ThanhDua, type TrangThai } from "./thanh-dua";
+import { bayGio, useDua } from "./dung-dua";
+import { LoiGoi, taiTep, type BanTep } from "./goi";
+import { DangMo, Dong, LoiO, Muc } from "./khung";
+import { docNho, ghiNho, KHOA_NHAP } from "./nho";
+import { ThanhDua } from "./thanh-dua";
 
 const chu = chuQuanTri.shop;
 type Sua = Partial<GiaTri>;
 
-/** Để ngoài thành phần vì React không cho gọi đồng hồ trong lúc vẽ. */
-const bayGio = () => Date.now();
+type BanShop = { noiDung: NoiDungShop; ma: BanTep<keyof NoiDungShop>["ma"] };
+
+function docNoiDung(x: Record<keyof NoiDungShop, unknown>): NoiDungShop {
+  const [shop, dieuKhoan] = [shopSchema.safeParse(x.shop), dieuKhoanSchema.safeParse(x.dieuKhoan)];
+  if (!shop.success || !dieuKhoan.success) throw new LoiGoi("hong");
+  return { shop: shop.data, dieuKhoan: dieuKhoan.data };
+}
+const taiShop = async (commit?: string): Promise<BanShop> => {
+  const { noiDung, ma } = await taiTep(TEP_GHI.shop, commit);
+  return { noiDung: docNoiDung(noiDung), ma };
+};
 
 const docNhap = (): Sua =>
   Object.fromEntries(Object.entries(docNho(KHOA_NHAP)).filter(([t]) => (TRUONG as readonly string[]).includes(t)));
@@ -34,19 +47,7 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
   const [sua, datSua] = useState<Sua>(docNhap);
   /** Ô đã gõ xong hoặc đã bấm đưa lên thì mới báo sai, không báo khi đang gõ dở. */
   const [daCham, datDaCham] = useState<ReadonlySet<Truong>>(new Set());
-  const [trangThai, datTrangThai] = useState<TrangThai>(() => {
-    const { ma, luc } = docNho(KHOA_VUA_DUA);
-    return ma ? { loai: "cho", ma, luc: Number(luc) } : { loai: "yen" };
-  });
-
-  const hong = useCallback(
-    (e: unknown) => {
-      const loai = loaiLoi(e);
-      if (loai === "het-han") return khiHetHan();
-      datTrangThai({ loai: "loi", loi: loai === "khong-co" ? "hong" : (loai satisfies LoiDua) });
-    },
-    [khiHetHan],
-  );
+  const { trangThai, datTrangThai, hong, dua } = useDua(khiHetHan);
   const tai = useCallback((commit?: string) => taiShop(commit).then(datBan, hong), [hong]);
   useEffect(() => void tai(), [tai]);
   useEffect(() => ghiNho(KHOA_NHAP, sua), [sua]);
@@ -62,28 +63,14 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
 
   if (!ban)
     return (
-      <div className="grid min-h-[50svh] content-start justify-items-start gap-5 pb-24">
-        <h1>{chu.de}</h1>
-        {trangThai.loai === "loi" ? (
-          <>
-            <p role="alert">{chuQuanTri.dua.loi[trangThai.loi]}</p>
-            <button
-              type="button"
-              className="nut nut-chinh"
-              onClick={() => {
-                datTrangThai({ loai: "yen" });
-                void tai();
-              }}
-            >
-              {chuQuanTri.thuLai}
-            </button>
-          </>
-        ) : (
-          <p role="status" className="text-phu">
-            {chuQuanTri.dangMo}
-          </p>
-        )}
-      </div>
+      <DangMo
+        de={chu.de}
+        loi={trangThai.loai === "loi" ? chuQuanTri.dua.loi[trangThai.loi] : undefined}
+        thuLai={() => {
+          datTrangThai({ loai: "yen" });
+          void tai();
+        }}
+      />
     );
 
   const goc = thanhGiaTri(ban.noiDung);
@@ -96,34 +83,27 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
   const gui = async (e: FormEvent) => {
     e.preventDefault();
     if (!daSua.length) return;
-    const luc = bayGio();
-    const kq = docGiaTri(gt, ban.noiDung.dieuKhoan, ngayVn(luc));
+    const kq = docGiaTri(gt, ban.noiDung.dieuKhoan, ngayVn(bayGio()));
     if ("loi" in kq) {
       datDaCham(new Set(TRUONG));
       datTrangThai({ loai: "con-sai" });
       document.getElementById(`o-${TRUONG.find((t) => sai.has(t))}`)?.focus();
       return;
     }
-    const cu: NoiDungShop = ban.noiDung;
-    const khac = (k: keyof NoiDungShop) => (vietJson(cu[k]) === vietJson(kq.noiDung[k]) ? {} : { [k]: kq.noiDung[k] });
-    const tep = Object.fromEntries(
-      Object.entries({ ...khac("shop"), ...khac("dieuKhoan") }).map(([k, x]) => [k, vietJson(x)]),
-    );
-    datTrangThai({ loai: "dang" });
-    try {
-      const ten = daSua.map((t) => chuQuanTri.o[t]).join(", ");
-      const ma = await duaLen(tep, ban.ma, `${chuQuanTri.loiGhi}\n\n${ten}`);
-      ghiNho(KHOA_VUA_DUA, { ma, luc: String(luc) });
-      // Chỉ bỏ những ô vừa gửi, ô nào gõ thêm trong lúc đợi thì giữ.
-      datSua((cu) => Object.fromEntries(Object.entries(cu).filter(([t, x]) => x !== sua[t as Truong])));
-      datBan({ ...ban, noiDung: kq.noiDung });
-      datTrangThai({ loai: "cho", ma, luc });
-      // Lấy lại mã tệp mới để sửa tiếp được ngay, chờ mạng cũng không sao.
-      await tai(ma);
-    } catch (e) {
-      if (loaiLoi(e) === "xung-dot") await tai();
-      hong(e);
-    }
+    const khac = (k: keyof NoiDungShop) =>
+      vietJson(ban.noiDung[k]) === vietJson(kq.noiDung[k]) ? {} : { [k]: vietJson(kq.noiDung[k]) };
+    const ma = await dua({
+      tep: { ...khac("shop"), ...khac("dieuKhoan") },
+      ma: ban.ma,
+      loiGhi: [chuQuanTri.loiGhi, daSua.map((t) => chuQuanTri.o[t]).join(", ")],
+      taiLai: tai,
+    });
+    if (!ma) return;
+    // Chỉ bỏ những ô vừa gửi, ô nào gõ thêm trong lúc đợi thì giữ.
+    datSua((cu) => Object.fromEntries(Object.entries(cu).filter(([t, x]) => x !== sua[t as Truong])));
+    datBan({ ...ban, noiDung: kq.noiDung });
+    // Lấy lại mã tệp mới để sửa tiếp được ngay, chờ mạng cũng không sao.
+    await tai(ma);
   };
 
   const o = (t: Truong) => ({
@@ -154,7 +134,13 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
         {KENH.map((k) => {
           const link = chuanGiaTri(k, gt[k]);
           return (
-            <Dong key={k} truong={k} loi={loi(k)} ta={link && !sai.has(k) ? undefined : chu.kenh.vd[k]}>
+            <Dong
+              key={k}
+              o={k}
+              ten={chuQuanTri.o[k]}
+              loi={loi(k)}
+              ta={link && !sai.has(k) ? undefined : chu.kenh.vd[k]}
+            >
               <input
                 type="text"
                 inputMode="url"
@@ -180,10 +166,10 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
       </Muc>
 
       <Muc de={chu.nguoiBan.de} ta={chu.nguoiBan.ta}>
-        <Dong truong="ten" loi={loi("ten")}>
+        <Dong o="ten" ten={chuQuanTri.o.ten} loi={loi("ten")}>
           <input type="text" autoComplete="off" maxLength={120} className="o-nhap" {...o("ten")} />
         </Dong>
-        <Dong truong="diaChi" loi={loi("diaChi")}>
+        <Dong o="diaChi" ten={chuQuanTri.o.diaChi} loi={loi("diaChi")}>
           <textarea
             rows={2}
             autoComplete="off"
@@ -192,7 +178,7 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
             {...o("diaChi")}
           />
         </Dong>
-        <Dong truong="maSoThue" loi={loi("maSoThue")} ta={chu.nguoiBan.maSoThueTa}>
+        <Dong o="maSoThue" ten={chuQuanTri.o.maSoThue} loi={loi("maSoThue")} ta={chu.nguoiBan.maSoThueTa}>
           <input
             type="text"
             inputMode="numeric"
@@ -206,7 +192,7 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
 
       <Muc de={chu.camKet.de} ta={chu.camKet.ta}>
         {(["datCocPhanTram", "suaHinhLan", "baoLoiNgay"] as const).map((t) => (
-          <Dong key={t} truong={t} loi={loi(t)}>
+          <Dong key={t} o={t} ten={chuQuanTri.o[t]} loi={loi(t)}>
             <span className="flex items-center gap-3">
               <input className={oSo} {...so(t)} />
               {chu.donVi[t]}
@@ -244,10 +230,16 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
       <Muc de={chuQuanTri.banCu.de} ta={chuQuanTri.banCu.ta}>
         <BanCu
           key={`${ban.ma.shop} ${ban.ma.dieuKhoan}`}
-          dangDung={ban.noiDung}
+          tep={TEP_GHI.shop}
           khiHong={hong}
           khiLay={(cu) => {
-            const moi = thanhGiaTri(cu);
+            // Lúc đó chưa có tệp hay mục nào thì lấy theo bản đang dùng.
+            const moi = thanhGiaTri(
+              docNoiDung({
+                shop: { ...ban.noiDung.shop, ...cu.shop },
+                dieuKhoan: { ...ban.noiDung.dieuKhoan, ...cu.dieuKhoan },
+              }),
+            );
             const khac = Object.fromEntries(TRUONG.filter((t) => moi[t] !== goc[t]).map((t) => [t, moi[t]]));
             datSua(khac);
             datTrangThai({ loai: "yen" });
@@ -260,44 +252,3 @@ export function ThongTinShop({ khiHetHan }: { khiHetHan: () => void }) {
     </form>
   );
 }
-
-function Muc({ de, ta, children }: { de: string; ta: string; children: ReactNode }) {
-  const id = useId();
-  return (
-    <section
-      aria-labelledby={id}
-      className="mt-12 grid gap-x-[5vw] gap-y-6 border-t border-vien pt-7 lg:mt-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
-    >
-      <div>
-        <h2 id={id} className="text-[clamp(1.75rem,2.7vw,2.5rem)]">
-          {de}
-        </h2>
-        <p className="mt-3 max-w-[44ch] text-phu">{ta}</p>
-      </div>
-      <div className="grid max-w-[60ch] content-start gap-6">{children}</div>
-    </section>
-  );
-}
-
-type DongProps = { truong: Truong; loi?: string; ta?: string; children: ReactNode };
-
-function Dong({ truong, loi, ta, children }: DongProps) {
-  return (
-    <div className="grid gap-2">
-      <label htmlFor={`o-${truong}`} className="text-[.95rem] font-semibold">
-        {chuQuanTri.o[truong]}
-      </label>
-      {children}
-      <LoiO id={`ta-${truong}`} ta={ta}>
-        {loi}
-      </LoiO>
-    </div>
-  );
-}
-
-/** Câu báo sai thay cho câu giải thích, để ô không bị đẩy xuống khi báo. */
-const LoiO = ({ id, ta, children }: { id: string; ta?: string; children?: string }) => (
-  <p id={id} className={`text-[.95rem] empty:hidden ${children ? "text-nhan" : "text-phu"}`}>
-    {children ?? ta}
-  </p>
-);

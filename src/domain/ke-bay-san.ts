@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TUONG, X_TOI_DA, type Ke, type MonBan } from "./ke";
+import { danDeu, taoTu, TUONG, X_TOI_DA, type Ke, type Khung, type MonBan } from "./ke";
 import { ngaySchema, seoSchema, slugSchema, type MonDayDu, type ThongSoAnh } from "./mon";
 
 /** Kệ bày sẵn: dữ liệu riêng ở content/ke.json. Giá luôn cộng từ giá món, nên không có trường giá ở đây. */
@@ -34,6 +34,9 @@ export const keBaySanSchema = z.object({
   capNhat: ngaySchema,
 });
 export type KeBaySan = z.infer<typeof keBaySanSchema>;
+
+/** Trang chủ hiện nhiều nhất chừng này kệ. */
+export const KE_TRANG_CHU = 5;
 
 /** Ảnh tách nền của một màu, cho kệ và thước đo. */
 export type AnhKe = Pick<ThongSoAnh, "ma" | "rong" | "cao" | "co"> & { tep: string };
@@ -80,3 +83,16 @@ export function monTu(m: MonDayDu): MonTu | null {
 }
 
 export type KeBaySanDayDu = Omit<KeBaySan, "mon"> & { ke: Ke; mon: MonDayDu[]; gia: number; giaTu: boolean };
+
+/** Khung điện thoại phổ biến, để dàn đều kệ bày sẵn lúc build. Vị trí lưu theo tỉ lệ nên máy khác vẫn đúng. */
+const KHUNG_MAU: Khung = { rong: 390, cao: 560, hep: true };
+
+/** Kệ để vẽ. Có món chưa ghi chỗ đứng thì dàn đều cả kệ. Món không có trong tu thì bỏ qua. */
+export function thanhKe({ tuong, mon }: Pick<KeBaySan, "tuong" | "mon">, tu: readonly MonTu[]): Ke {
+  const ds = mon.flatMap((x, i) => {
+    const m = tu.find((t) => t.slug === x.slug && t.mau.some((c) => c.id === x.mau));
+    return m ? [{ id: i + 1, ma: m.ma, mau: x.mau, tang: x.tang, x: x.x ?? 0, khac: "" }] : [];
+  });
+  const ke: Ke = { ten: "", tuong, mon: ds.sort((a, b) => a.tang - b.tang) };
+  return mon.some((x) => x.x === undefined) ? danDeu(ke, taoTu(tu), KHUNG_MAU) : ke;
+}

@@ -48,6 +48,8 @@ export type ThietKe = z.infer<typeof thietKeSchema>;
 /** Ảnh không phải ảnh món: ghi tên người chụp ở trang nguồn mẫu. */
 export const nguonAnhSchema = z.object({
   anh: z.string().min(8),
+  /** Ảnh của món nào. Shop thay hết ảnh đó bằng ảnh của mình thì dòng này tự ẩn. */
+  mon: slugSchema.optional(),
   nguoiChup: z.string().min(2),
   link: z.url({ protocol: /^https$/ }),
   doi: z.string().min(8).optional(),
@@ -117,17 +119,36 @@ export const monSchema = z
       if (!m.mau.includes(mau)) loi("ke", `ảnh trên kệ có màu ${mau} nhưng món không bán màu đó`);
       if (a.caoAnhMm < m.soDo.caoMm) loi("ke", `ảnh màu ${mau} thấp hơn chiều cao món`);
     }
-    if (!m.demo) {
-      if (!Object.keys(m.ke ?? {}).length) loi("ke", "món thật phải có ảnh tách nền để bày lên kệ");
-      if (!m.anh.some((a) => a.loai === "that")) loi("anh", "món thật phải có ảnh món thật");
-      if (m.anh.some((a) => a.loai === "tam" || a.loai === "tac-gia"))
-        loi("anh", "còn ảnh của người khác, phải thay bằng ảnh món shop in");
-      if (!m.ngayInThu) loi("ngayInThu", "chưa ghi ngày in thử");
-      if (m.dien && !m.dien.ketLuan && m.trangThai === "nhan-dat")
-        loi("dien", "món có điện chưa có kết luận hợp quy, chưa được mở bán");
-    }
+    if (m.dien && !m.dien.ketLuan && m.trangThai === "nhan-dat")
+      loi("dien", "món có điện chưa có kết luận hợp quy, chưa được mở bán");
+    if (!m.demo) for (const x of conThieu(m)) loi(CHO_THIEU[x], `chưa phải món thật vì ${CAU_THIEU[x]}`);
   });
 export type Mon = z.infer<typeof monSchema>;
+
+/** Những thứ một món còn thiếu để thôi là hàng mẫu. */
+export type ConThieu = "ngay-in" | "anh-that" | "anh-nguoi-khac" | "hinh-ke";
+const CHO_THIEU: Record<ConThieu, string> = {
+  "ngay-in": "ngayInThu",
+  "anh-that": "anh",
+  "anh-nguoi-khac": "anh",
+  "hinh-ke": "ke",
+};
+const CAU_THIEU: Record<ConThieu, string> = {
+  "ngay-in": "chưa ghi ngày in thử",
+  "anh-that": "chưa có ảnh món shop in",
+  "anh-nguoi-khac": "còn ảnh của người khác",
+  "hinh-ke": "chưa có ảnh tách nền để bày lên kệ",
+};
+type MonXet = { ngayInThu?: string; anh: readonly { loai: string }[]; ke?: object };
+export function conThieu(m: MonXet): ConThieu[] {
+  const ds: [ConThieu, boolean][] = [
+    ["ngay-in", !m.ngayInThu],
+    ["anh-that", !m.anh.some((a) => a.loai === "that")],
+    ["anh-nguoi-khac", m.anh.some((a) => a.loai === "tam" || a.loai === "tac-gia")],
+    ["hinh-ke", !Object.keys(m.ke ?? {}).length],
+  ];
+  return ds.flatMap(([x, thieu]) => (thieu ? [x] : []));
+}
 
 export const dipSchema = z
   .object({
@@ -173,7 +194,7 @@ export const mauNhuaSchema = z.object({
 });
 export type MauNhua = z.infer<typeof mauNhuaSchema>;
 
-/** Thông số ảnh đã thu nhỏ, do scripts/anh.ts ghi ra. */
+/** Thông số ảnh đã thu nhỏ, do scripts/anh.ts hoặc trang quản trị ghi ra. Ảnh tải lên có mã bắt đầu bằng s (ADR-009). */
 export const thongSoAnhSchema = z.object({
   ma: z.string(),
   rong: z.number().int().positive(),

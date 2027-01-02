@@ -40,10 +40,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .sort()
     .at(-1);
   const ds: Muc[] = [
-    ...(trangChungLenGoogle(mon) ? ["/", "/mon"].map((d) => ({ duong: d, lastModified: moiNhat })) : []),
+    ...(trangChungLenGoogle(mon)
+      ? [
+          { duong: "/", lastModified: moiHon(moiNhat ?? "") },
+          { duong: "/mon", lastModified: moiNhat },
+        ]
+      : []),
     ...that.map((m) => ({
       duong: `/mon/${m.slug}`,
-      lastModified: m.capNhat,
+      lastModified: moiHon(m.capNhat),
       images: m.anh.map((a) => diaChi(duongDanAnh(a, 1200))),
     })),
     ...keThat.map((k) => ({ duong: `/ke/${k.slug}`, lastModified: k.capNhat })),

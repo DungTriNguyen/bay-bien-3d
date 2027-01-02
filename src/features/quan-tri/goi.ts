@@ -1,7 +1,5 @@
-import { dieuKhoanSchema } from "@/domain/dieu-khoan";
-import type { NoiDungShop } from "@/domain/bieu-mau-shop";
-import { TEP } from "@/domain/quan-tri";
-import { shopSchema } from "@/domain/shop";
+import { TEP, type TenTep } from "@/domain/quan-tri";
+import type { DongSo, Ky } from "@/domain/so-luot";
 
 /** Đọc và ghi nội dung của web trên GitHub, đi qua /api/quan-tri (ADR-008). */
 export type LoaiLoi = "het-han" | "khong-quyen" | "xung-dot" | "khong-co" | "hong" | "mang";
@@ -28,6 +26,22 @@ async function goi<T>(duong: string, cach = "GET", than?: object): Promise<T> {
   return (await r.json()) as T;
 }
 
+/** Bỏ nền một ảnh JPEG, trả về PNG. Máy chủ không tách được, hoặc hết lượt trong tháng, thì trả null. */
+export async function tachNen(anh: Blob): Promise<Blob | null> {
+  const r = await fetch("/api/quan-tri/tach-nen", { method: "POST", body: anh }).catch(() => null);
+  if (r?.ok) return r.blob();
+  if (r?.status === 503) return null;
+  throw new LoiGoi((r && THEO_MA[r.status]) ?? "mang");
+}
+
+const base64 = (blob: Blob): Promise<string> =>
+  new Promise((xong, hong) => {
+    const doc = new FileReader();
+    doc.onload = () => xong(String(doc.result).split(",")[1] ?? "");
+    doc.onerror = () => hong(doc.error);
+    doc.readAsDataURL(blob);
+  });
+
 export type Phien = { vao: boolean; ban: string };
 export type LoiVao = "sai" | "loai-cu" | "khong-quyen" | "mang";
 
@@ -49,9 +63,8 @@ export async function vao(khoa: string): Promise<LoiVao | null> {
 
 export const thoat = () => fetch("/api/quan-tri/phien", { method: "DELETE" }).catch(() => null);
 
-type TenTep = keyof typeof TEP;
 /** ma: mã của từng tệp lúc đọc, để lúc ghi biết có ai sửa trước không. */
-export type BanShop = { noiDung: NoiDungShop; ma: Record<TenTep, string> };
+export type BanTep<T extends TenTep = TenTep> = { noiDung: Record<T, unknown>; ma: Record<T, string> };
 
 const docDau = async () => (await goi<{ object: { sha: string } }>("git/ref/heads/main")).object.sha;
 
@@ -70,48 +83,61 @@ function docJson(chu: string): object {
 }
 
 /** Bản mới nhất trên main, hoặc bản ở một commit vừa ghi. */
-export async function taiShop(commit?: string): Promise<BanShop> {
+export async function taiTep<T extends TenTep>(ds: readonly T[], commit?: string): Promise<BanTep<T>> {
   const dau = commit ?? (await docDau());
-  const [shop, khoan] = await Promise.all([docTep("shop", dau), docTep("dieuKhoan", dau)]);
-  const [a, b] = [shopSchema.safeParse(docJson(shop.chu)), dieuKhoanSchema.safeParse(docJson(khoan.chu))];
-  if (!a.success || !b.success) throw new LoiGoi("hong");
-  return { noiDung: { shop: a.data, dieuKhoan: b.data }, ma: { shop: shop.ma, dieuKhoan: khoan.ma } };
+  const tep = await Promise.all(ds.map(async (ten) => [ten, await docTep(ten, dau)] as const));
+  return {
+    noiDung: Object.fromEntries(tep.map(([ten, t]) => [ten, docJson(t.chu)])) as Record<T, unknown>,
+    ma: Object.fromEntries(tep.map(([ten, t]) => [ten, t.ma])) as Record<T, string>,
+  };
 }
 
-/** Nội dung ở một commit cũ. Lúc đó chưa có tệp hay mục nào thì lấy theo bản đang dùng. */
-export async function taiBanCu(commit: string, dangDung: NoiDungShop): Promise<NoiDungShop> {
-  const cu = async (ten: TenTep) => {
-    try {
-      return docJson((await docTep(ten, commit)).chu);
-    } catch (e) {
-      if (loaiLoi(e) === "khong-co") return {};
-      throw e;
-    }
-  };
-  const [shop, khoan] = await Promise.all([cu("shop"), cu("dieuKhoan")]);
-  const a = shopSchema.safeParse({ ...dangDung.shop, ...shop });
-  const b = dieuKhoanSchema.safeParse({ ...dangDung.dieuKhoan, ...khoan });
-  if (!a.success || !b.success) throw new LoiGoi("hong");
-  return { shop: a.data, dieuKhoan: b.data };
+/** Các tệp ở một commit cũ. Lúc đó chưa có tệp nào thì bỏ qua tệp đó. */
+export async function taiBanCu(commit: string, ds: readonly TenTep[]): Promise<Partial<Record<TenTep, object>>> {
+  const tep = await Promise.all(
+    ds.map(async (ten) => {
+      try {
+        return [[ten, docJson((await docTep(ten, commit)).chu)] as const];
+      } catch (e) {
+        if (loaiLoi(e) === "khong-co") return [];
+        throw e;
+      }
+    }),
+  );
+  return Object.fromEntries(tep.flat());
 }
 
 /**
  * Ghi các tệp đã đổi thành một commit trên main, trả về mã commit. Chỉ cần so các tệp sắp ghi:
- * main có thêm việc khác thì cứ nối vào sau.
+ * main có thêm việc khác thì cứ nối vào sau. anh: ảnh mới, theo đường dẫn trong repo.
  */
 export async function duaLen(
   tep: Partial<Record<TenTep, string>>,
-  maLucDoc: BanShop["ma"],
+  maLucDoc: Partial<Record<TenTep, string>>,
   loiGhi: string,
+  anh: Record<string, Blob> = {},
 ): Promise<string> {
   const ds = Object.entries(tep) as [TenTep, string][];
   const dau = await docDau();
   const nay = await Promise.all(ds.map(([ten]) => docTep(ten, dau)));
   if (nay.some((t, i) => t.ma !== maLucDoc[ds[i]![0]])) throw new LoiGoi("xung-dot");
+  // Gửi lần lượt, vì GitHub hạn chế ghi nhiều thứ cùng lúc.
+  const khoi: { path: string; sha: string }[] = [];
+  for (const [path, blob] of Object.entries(anh)) {
+    const { sha } = await goi<{ sha: string }>("git/blobs", "POST", {
+      encoding: "base64",
+      content: await base64(blob),
+    });
+    khoi.push({ path, sha });
+  }
   const goc = await goi<{ tree: { sha: string } }>(`git/commits/${dau}`);
   const cay = await goi<{ sha: string }>("git/trees", "POST", {
     base_tree: goc.tree.sha,
-    tree: ds.map(([ten, content]) => ({ path: TEP[ten], mode: "100644", type: "blob", content })),
+    tree: [...ds.map(([ten, content]) => ({ path: TEP[ten], content })), ...khoi].map((x) => ({
+      ...x,
+      mode: "100644",
+      type: "blob",
+    })),
   });
   const moi = await goi<{ sha: string }>("git/commits", "POST", { message: loiGhi, tree: cay.sha, parents: [dau] });
   await goi("git/refs/heads/main", "PATCH", { sha: moi.sha, force: false });
@@ -127,11 +153,11 @@ export async function daLenWeb(ma: string, ban: string): Promise<boolean> {
 
 export type BanGhi = { ma: string; luc: string; ten: string };
 
-/** Các lần sửa thông tin shop, mới nhất trước. */
-export async function docBanCu(): Promise<BanGhi[]> {
+/** Các lần sửa những tệp này, mới nhất trước. */
+export async function docBanCu(tep: readonly TenTep[]): Promise<BanGhi[]> {
   type Commit = { sha: string; commit: { message: string; committer: { date: string } } };
   const ds = await Promise.all(
-    Object.values(TEP).map((t) => goi<Commit[]>(`commits?sha=main&path=${encodeURIComponent(t)}&per_page=10`)),
+    tep.map((t) => goi<Commit[]>(`commits?sha=main&path=${encodeURIComponent(TEP[t])}&per_page=10`)),
   );
   return [...new Map(ds.flat().map((c) => [c.sha, c])).values()]
     .map(({ sha, commit: { message, committer } }) => {
@@ -141,4 +167,12 @@ export async function docBanCu(): Promise<BanGhi[]> {
     })
     .sort((a, b) => b.luc.localeCompare(a.luc))
     .slice(0, 10);
+}
+
+/** Sổ đếm của chừng này ngày qua. null là máy chủ chưa đọc được sổ. */
+export async function taiSoLuot(ky: Ky): Promise<DongSo[] | null> {
+  const r = await fetch(`/api/quan-tri/so-luot?ngay=${ky}`).catch(() => null);
+  if (r?.ok) return ((await r.json()) as { so: DongSo[] }).so;
+  if (r?.status === 503) return null;
+  throw new LoiGoi((r && THEO_MA[r.status]) ?? "mang");
 }

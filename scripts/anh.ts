@@ -10,14 +10,14 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, parse } from "node:path";
 import sharp from "sharp";
-import type { ThongSoAnh } from "../src/domain/mon";
+import { cacCo } from "@/domain/anh-shop";
+import type { ThongSoAnh } from "@/domain/mon";
+import { vietJson } from "@/domain/quan-tri";
+import { DUOI_ANH, lamCo } from "./lam-co";
 
 const GOC = "assets-src";
 const RA = "public/anh";
 const BANG = "src/content/anh.json";
-const CO = [360, 540, 800, 1200, 1800, 2600];
-/** Ảnh tách nền cho kệ, tên bắt đầu bằng ke-. Một món trên kệ chỉ rộng vài chục tới hai trăm điểm ảnh. */
-const CO_KE = [96, 160, 240, 360, 540];
 
 async function main() {
   await mkdir(RA, { recursive: true });
@@ -29,33 +29,19 @@ async function main() {
     if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Tên ảnh chỉ gồm chữ thường không dấu, số, gạch nối: ${f}`);
     const duLieu = await readFile(join(GOC, f));
     const ma = createHash("sha256").update(duLieu).digest("hex").slice(0, 8);
-    const anh = sharp(duLieu).rotate();
-    const { width: rong = 0, height: cao = 0 } = await sharp(await anh.toBuffer()).metadata();
-    const bac = name.startsWith("ke-") ? CO_KE : CO;
-    const co = [...new Set([...bac.filter((c) => c < rong), Math.min(rong, bac.at(-1)!)])];
-    if (bang[name]?.ma !== ma || !co.every((c) => existsSync(join(RA, `${name}.${ma}-${c}.avif`)))) {
-      await Promise.all(
-        co.flatMap((c) => {
-          const nho = anh.clone().resize({ width: c, withoutEnlargement: true });
-          const ra = join(RA, `${name}.${ma}-${c}`);
-          return [
-            nho.clone().avif({ quality: 58, effort: 5 }).toFile(`${ra}.avif`),
-            nho.clone().webp({ quality: 80, effort: 5 }).toFile(`${ra}.webp`),
-          ];
-        }),
-      );
-    }
+    const { width: rong = 0, height: cao = 0 } = await sharp(await sharp(duLieu).rotate().toBuffer()).metadata();
+    const co = cacCo(name, rong);
+    const ra = join(RA, `${name}.${ma}`);
+    if (bang[name]?.ma !== ma || !co.every((c) => existsSync(`${ra}-${c}.avif`))) await lamCo(duLieu, co, ra, 5);
     const { dominant: d } = await sharp(duLieu).resize(64).stats();
     const nen = `#${[d.r, d.g, d.b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
     bang[name] = { ma, rong, cao, co, nen };
   }
 
   const xep = Object.fromEntries(Object.entries(bang).sort(([a], [b]) => (a < b ? -1 : 1)));
-  await writeFile(BANG, `${JSON.stringify(xep, null, 2)}\n`);
+  await writeFile(BANG, vietJson(xep));
   const giu = new Set(
-    Object.entries(xep).flatMap(([ten, a]) =>
-      a.co.flatMap((c) => ["avif", "webp"].map((d) => `${ten}.${a.ma}-${c}.${d}`)),
-    ),
+    Object.entries(xep).flatMap(([ten, a]) => a.co.flatMap((c) => DUOI_ANH.map((d) => `${ten}.${a.ma}-${c}.${d}`))),
   );
   for (const f of await readdir(RA)) if (!giu.has(f)) await rm(join(RA, f));
   console.log(`anh: ${tep.length} ảnh gốc, ${giu.size} tệp trong ${RA}/`);

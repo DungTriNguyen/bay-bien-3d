@@ -32,16 +32,20 @@ export type ChinhSach = z.infer<typeof chinhSachSchema>;
 
 export type MucDayDu = Omit<z.infer<typeof mucSchema>, "mon"> & { mon: MonDayDu[] };
 export type ChinhSachDayDu = Omit<ChinhSach, "muc"> & { muc: MucDayDu[] };
+
+/** Các con số viết được trong {…}. */
+export const SO_CAM_KET = ["baoLoiNgay", "datCocPhanTram", "suaHinhLan", "giaoHangNgay"] as const;
+
 /** Con số chính sách chỉ nằm ở dieu-khoan.json. Trong bài viết {baoLoiNgay}, web tự điền. */
 export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
-  const so: Record<string, string> = {
+  const so = {
     baoLoiNgay: String(k.baoLoiNgay),
     datCocPhanTram: String(k.datCocPhanTram),
     suaHinhLan: String(k.suaHinhLan),
     giaoHangNgay: hienSoNgay(k.giaoHangNgay, nn),
-  };
+  } satisfies Record<(typeof SO_CAM_KET)[number], string>;
   return chu.replace(/\{(\w+)\}/g, (_, ten: string) => {
-    const x = so[ten];
+    const x = (so as Record<string, string | undefined>)[ten];
     if (x === undefined) throw new Error(`Không có con số {${ten}} trong dieu-khoan.json`);
     return x;
   });

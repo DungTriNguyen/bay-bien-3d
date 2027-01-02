@@ -2,7 +2,7 @@
  * Ghép bản dịch lên bản gốc tiếng Việt (ADR-004). Bản dịch chỉ chứa phần chữ, giá và số liệu lấy ở bản gốc.
  * Thiếu, thừa hoặc lệch số mục thì ném lỗi, build dừng ngay.
  */
-import { laChuViet } from "@/domain/ngon-ngu";
+import { laChuViet } from "./ngon-ngu";
 
 type Nhanh = Record<string, unknown>;
 const laNhanh = (x: unknown): x is Nhanh => typeof x === "object" && x !== null && !Array.isArray(x);

@@ -1,5 +1,6 @@
+import { HOI_TRANG_CHU } from "@/domain/dieu-khoan";
 import { hienCao, hienSoNgay } from "@/domain/gia";
-import type { MonTu } from "@/domain/ke-bay-san";
+import { KE_TRANG_CHU, type MonTu } from "@/domain/ke-bay-san";
 import { trangChungLenGoogle } from "@/domain/len-google";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
@@ -31,7 +32,6 @@ export async function seo(nn: NgonNgu) {
 
 /** Ít món quá thì cái kệ tự xếp chưa có gì để chơi, nên kệ bày sẵn đứng trước. */
 const DU_KHAY = 6;
-const SO_HOI = 4;
 
 /** Bốn bước, mỗi bước một món đứng trên kệ, lấy rải đều trong tủ. */
 const monBuoc = (tu: readonly MonTu[], i: number) => tu[Math.floor((i * tu.length) / 4)]!.mau[0]!;
@@ -69,7 +69,13 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           <h2>{chu.sanh.de}</h2>
           <p>{chu.sanh.ta}</p>
         </div>
-        <LuoiKe ds={dsKe.filter((k) => k.trangChu).slice(0, 5)} mon={tuKe} nn={nn} chu={chu} className="luoi-ke-nha" />
+        <LuoiKe
+          ds={dsKe.filter((k) => k.trangChu).slice(0, KE_TRANG_CHU)}
+          mon={tuKe}
+          nn={nn}
+          chu={chu}
+          className="luoi-ke-nha"
+        />
       </KhiToi>
     </section>
   );
@@ -160,7 +166,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           <NutNhan className="nut nut-vien">{chu.ke.hoiShop}</NutNhan>
         </div>
         <div>
-          <HoiDap ds={hoi.filter((h) => h.trangChu).slice(0, SO_HOI)} />
+          <HoiDap ds={hoi.filter((h) => h.trangChu).slice(0, HOI_TRANG_CHU)} />
           <LienKet href="/hoi-dap" className={`${lk} mt-4`}>
             {t.xemHoi}
           </LienKet>

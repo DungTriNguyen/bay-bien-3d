@@ -19,6 +19,9 @@ export type DieuKhoan = z.infer<typeof dieuKhoanSchema>;
 export const NHOM_HOI = ["dat-hang", "mon", "nhua", "giao-doi"] as const;
 export type NhomHoi = (typeof NHOM_HOI)[number];
 
+/** Trang chủ hiện nhiều nhất chừng này câu. */
+export const HOI_TRANG_CHU = 4;
+
 export const hoiDapSchema = z.object({
   hoi: z.string().min(8).endsWith("?"),
   dap: z.string().min(20),

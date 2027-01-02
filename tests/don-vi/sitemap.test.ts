@@ -55,9 +55,8 @@ describe("sitemap", () => {
   it("đổi con số cam kết thì trang có nêu số đó báo ngày mới, trang khác giữ nguyên", async () => {
     const { ds } = await doc();
     const ngay = (d: string) => ds.find((x) => new URL(x.url).pathname === d)?.lastModified;
-    expect(ngay("/chinh-sach/doi-tra")).toBe("2027-02-01");
-    expect(ngay("/hoi-dap")).toBe("2027-02-01");
-    expect(ngay("/lien-he")).not.toBe("2027-02-01");
+    for (const d of ["/", "/mon/hop-khac", "/chinh-sach/doi-tra", "/hoi-dap"]) expect(ngay(d), d).toBe("2027-02-01");
+    for (const d of ["/mon", "/ke/ke-mot", "/lien-he"]) expect(ngay(d), d).not.toBe("2027-02-01");
   });
   it("toàn món mẫu thì trống", async () => {
     tho = duLieuMau;

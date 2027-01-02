@@ -10,11 +10,19 @@
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   // Đếm lượt xem và lượt nhắn, không lưu gì về khách (ADR-007). Cột và cách xem số ghi ở đó.
   "analytics_engine_datasets": [{ "binding": "DEM", "dataset": "shelf_3d_dem" }],
+  // Đọc sổ đếm cho trang quản trị (ADR-010). Ghi ở đây vì khóa "analytics" bắt có CLOUDFLARE_API_TOKEN mới chạy thử được.
+  "unsafe": { "bindings": [{ "name": "SO_DEM", "type": "analytics" }] },
+  // Tách nền ảnh món ở trang quản trị (ADR-009). Gói miễn phí 5.000 lượt mỗi tháng, hết lượt thì báo lỗi.
+  "images": { "binding": "IMAGES" },
   // Địa chỉ xem thử https://shelf-3d.<tên tài khoản>.workers.dev, đã chặn Google.
   // Đổi thành false khi web chạy trên tên miền thật.
   "workers_dev": true,
   "preview_urls": false,
   // Phải có khối này thì Cloudflare mới dựng thử được nhánh chưa gộp. Bản thử đếm vào sổ riêng.
-  "previews": { "analytics_engine_datasets": [{ "binding": "DEM", "dataset": "shelf_3d_dem_thu" }] },
+  "previews": {
+    "analytics_engine_datasets": [{ "binding": "DEM", "dataset": "shelf_3d_dem_thu" }],
+    "unsafe": { "bindings": [{ "name": "SO_DEM", "type": "analytics" }] },
+    "images": { "binding": "IMAGES" },
+  },
   // SITE_URL và DEPLOY_ENV đọc lúc build, đặt trong .env, không đặt ở đây.
 }

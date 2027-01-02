@@ -83,10 +83,12 @@ type KeTinhProps = {
   chu: ChuKe["ke"];
   dong?: readonly [string, string];
   cap?: Cap;
+  /** Trang quản trị xem trước thì món không phải là link. */
+  khongLink?: boolean;
 };
 
 /** Kệ chỉ để xem, mỗi món là một link. */
-export function KeTinh({ ke, mon, nn, chu, dong, cap }: KeTinhProps) {
+export function KeTinh({ ke, mon, nn, chu, dong, cap, khongLink }: KeTinhProps) {
   const cacCho = choCacMon(ke, taoTu(mon));
   const ds = ke.mon.flatMap((m) => {
     const ban = mon.find((x) => x.ma === m.ma);
@@ -98,9 +100,15 @@ export function KeTinh({ ke, mon, nn, chu, dong, cap }: KeTinhProps) {
       <ul className="ke-ds" aria-label={chu.khuKe}>
         {ds.map(({ m, ban, mau, o }) => (
           <li key={m.id} className="mon-ke" data-tang={m.tang} style={kieuMon(o)}>
-            <LienKet href={`/mon/${ban.slug}`} className="mon-ke-than" aria-label={`${ban.ten}, ${hienGia(ban, nn)}`}>
-              <AnhKe mau={mau} sizes={coAnh(o)} />
-            </LienKet>
+            {khongLink ? (
+              <span className="mon-ke-than">
+                <AnhKe mau={mau} sizes={coAnh(o)} cho />
+              </span>
+            ) : (
+              <LienKet href={`/mon/${ban.slug}`} className="mon-ke-than" aria-label={`${ban.ten}, ${hienGia(ban, nn)}`}>
+                <AnhKe mau={mau} sizes={coAnh(o)} />
+              </LienKet>
+            )}
           </li>
         ))}
       </ul>

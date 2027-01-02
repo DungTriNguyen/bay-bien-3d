@@ -4,10 +4,41 @@ import { z } from "zod";
  * Trang quản trị được làm gì trên GitHub (ADR-008). Máy chủ chỉ chuyển những lời gọi qua được docGoi,
  * nên khóa có lọt vào tay người khác qua trang này thì cũng chỉ sửa được tệp nội dung.
  */
-export const TEP = { shop: "src/content/shop.json", dieuKhoan: "src/content/dieu-khoan.json" } as const;
+export const TEP = {
+  shop: "src/content/shop.json",
+  dieuKhoan: "src/content/dieu-khoan.json",
+  mon: "src/content/mon.json",
+  dip: "src/content/chu-de.json",
+  ke: "src/content/ke.json",
+  mau: "src/content/mau-nhua.json",
+  anh: "src/content/anh.json",
+  hoiDap: "src/content/hoi-dap.json",
+  chinhSach: "src/content/chinh-sach.json",
+  nguonAnh: "src/content/nguon-anh.json",
+  monEn: "src/content/en/mon.json",
+  dipEn: "src/content/en/chu-de.json",
+  keEn: "src/content/en/ke.json",
+  mauEn: "src/content/en/mau-nhua.json",
+  hoiDapEn: "src/content/en/hoi-dap.json",
+  chinhSachEn: "src/content/en/chinh-sach.json",
+  nguonAnhEn: "src/content/en/nguon-anh.json",
+} as const;
+export type TenTep = keyof typeof TEP;
+export const MOI_TEP = Object.keys(TEP) as TenTep[];
+
+/** Mỗi phần của trang quản trị ghi những tệp nào. */
+export const TEP_GHI = {
+  shop: ["shop", "dieuKhoan"],
+  mon: ["mon", "monEn", "anh"],
+  ke: ["ke", "keEn"],
+  hoiDap: ["hoiDap", "hoiDapEn"],
+  chinhSach: ["chinhSach", "chinhSachEn"],
+} as const;
 
 const MA = /^[0-9a-f]{40}$/;
 const TEP_NOI_DUNG = /^src\/content\/(en\/)?[a-z0-9]+(-[a-z0-9]+)*\.json$/;
+/** Ảnh tải lên (ADR-009), tên do duongAnhShop trong anh-shop.ts đặt. */
+const TEP_ANH = /^anh-shop\/[a-z0-9]+(-[a-z0-9]+)*\.s[0-9a-f]{8}\.(jpg|png)$/;
 
 /** Lời gọi đọc. Tham số nào đã kể thì phải có, tham số lạ thì bỏ cả lời gọi. */
 const DOC: { duong: RegExp; hoi: Record<string, RegExp> }[] = [
@@ -19,27 +50,38 @@ const DOC: { duong: RegExp; hoi: Record<string, RegExp> }[] = [
 ];
 
 const ma = z.string().regex(MA);
+const tepThuong = { mode: z.literal("100644"), type: z.literal("blob") };
 const GHI: Record<string, z.ZodType> = {
   // Thiếu base_tree thì GitHub hiểu là xóa mọi tệp khác, nên bắt buộc có.
   "POST git/trees": z.strictObject({
     base_tree: ma,
     tree: z
       .array(
-        z.strictObject({
-          path: z.string().regex(TEP_NOI_DUNG),
-          mode: z.literal("100644"),
-          type: z.literal("blob"),
-          content: z.string().min(2).max(400_000),
-        }),
+        z.union([
+          z.strictObject({
+            path: z.string().regex(TEP_NOI_DUNG),
+            ...tepThuong,
+            content: z.string().min(2).max(400_000),
+          }),
+          z.strictObject({ path: z.string().regex(TEP_ANH), ...tepThuong, sha: ma }),
+        ]),
       )
       .min(1)
-      .max(20),
+      .max(100),
   }),
   "POST git/commits": z.strictObject({ message: z.string().min(5).max(1000), tree: ma, parents: z.tuple([ma]) }),
   "PATCH git/refs/heads/main": z.strictObject({ sha: ma, force: z.literal(false) }),
 };
 
-export type Goi = { duong: string; than?: string };
+export type Goi = { duong: string; than?: string | ArrayBuffer };
+
+/**
+ * Gửi một ảnh, đã mã hóa base64. Máy chủ chuyển nguyên khối vì chỉ có 10 ms xử lý.
+ * Khối chưa được git/trees trỏ tới thì chưa đổi gì trên repo.
+ */
+export const laGuiAnh = (cach: string, duong: string): boolean => cach === "POST" && duong === "git/blobs";
+/** Vừa cho hình trên kệ nặng nhất có thể: 540 × 1100 điểm ảnh, PNG không nén được chút nào. */
+export const KHOI_TOI_DA = 3_200_000;
 
 /** Trả về lời gọi đã kiểm để chuyển tới GitHub, hoặc null nếu không cho. */
 export function docGoi(cach: string, duong: string, hoi: URLSearchParams, than: string): Goi | null {

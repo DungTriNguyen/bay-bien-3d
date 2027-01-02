@@ -290,7 +290,7 @@
   .gap-mo {
     border-bottom: 1px solid var(--vien);
   }
-  .gap-mo summary {
+  .gap-mo > summary {
     display: flex;
     min-height: 56px;
     align-items: center;
@@ -300,10 +300,10 @@
     font-weight: 600;
     list-style: none;
   }
-  .gap-mo summary::-webkit-details-marker {
+  .gap-mo > summary::-webkit-details-marker {
     display: none;
   }
-  .gap-mo summary::after {
+  .gap-mo > summary::after {
     width: 11px;
     height: 11px;
     flex: none;
@@ -313,7 +313,7 @@
     transform: translateY(-3px) rotate(45deg);
     transition: transform 0.18s;
   }
-  .gap-mo[open] summary::after {
+  .gap-mo[open] > summary::after {
     transform: translateY(3px) rotate(-135deg);
   }
   .gap-mo > :not(summary) {
