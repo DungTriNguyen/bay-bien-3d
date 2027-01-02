@@ -51,11 +51,17 @@ function theoKhung(vi: unknown, en: unknown): unknown {
 }
 export const khacMuc = (a: Muc, b: Muc): boolean => !giong(gonHet([a.vi, a.en]), gonHet([b.vi, b.en]));
 
-/** Ô nào chủ shop không đụng tới thì lấy theo bản mới nhất trên web. */
+const laNhom = (x: unknown): x is Tho => !!x && typeof x === "object" && !Array.isArray(x);
+
+/** Ô nào chủ shop không đụng tới thì lấy theo bản mới nhất trên web. Nhóm ô như seo thì xét từng ô, danh sách thì xét cả khối. */
 const gopO = (goc: Tho, soan: Tho, nay: Tho): Tho =>
   Object.fromEntries(
     Object.keys({ ...soan, ...nay })
-      .map((k) => [k, giong(soan[k], goc[k]) ? nay[k] : soan[k]] as const)
+      .map((k) => {
+        const [g, s, n] = [goc[k], soan[k], nay[k]];
+        if (giong(s, g)) return [k, n] as const;
+        return [k, laNhom(g) && laNhom(s) && laNhom(n) ? gopO(g, s, n) : s] as const;
+      })
       .filter(([, x]) => x !== undefined),
   );
 

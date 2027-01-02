@@ -1,6 +1,6 @@
 # ADR-010: Xem số lượt ngay trong trang quản trị
 
-- **Trạng thái:** Đang đề xuất, 02/01/2027. Chốt khi chủ shop gộp PR.
+- **Trạng thái:** Đã chấp nhận, 02/01/2027.
 
 ## Bối cảnh
 

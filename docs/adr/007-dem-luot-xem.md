@@ -1,6 +1,6 @@
 # ADR-007: Đếm lượt xem và lượt nhắn shop
 
-- **Trạng thái:** Đang đề xuất, 01/01/2027. Chốt khi chủ shop gộp PR.
+- **Trạng thái:** Đã chấp nhận, 01/01/2027.
 
 ## Bối cảnh
 
